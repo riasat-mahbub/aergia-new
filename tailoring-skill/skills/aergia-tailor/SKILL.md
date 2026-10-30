@@ -180,6 +180,14 @@ aim for a well-proportioned page, not edge-to-edge density. A meaningful
 improvement to readability or page balance warrants a preview within the
 existing budget; batch related layout adjustments together.
 
+Use typographic flourishes such as italics and bold conservatively, where
+they clarify hierarchy or give a small amount of emphasis. For adjacent
+text elements in the same font and size, a restrained italic treatment can
+distinguish a subtitle or secondary detail from the main text. Apply these
+choices consistently to comparable elements; avoid decorating whole
+paragraphs or emphasizing so many words that nothing stands out. Use the
+supported text styles and inspect the PDF for readability.
+
 Keep the document concise and readable; one page is a preference, subject to
 the user's request and the evidence the job needs. Use paragraphs across
 comparable entries when that suits the CV's dominant style and helps fit the
