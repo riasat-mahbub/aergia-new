@@ -10,9 +10,10 @@ from __future__ import annotations
 from app.scanner.skills import SKILL_ALIASES
 
 
-# Canonical names are the values persisted in requirement explanations.  The
-# aliases cover common spelling, punctuation, and product-name variants only;
-# they are not intended to be a general thesaurus.
+# Canonical names are the values persisted in requirement explanations. The
+# aliases include stable technical identities and bounded paraphrases of
+# recurring responsibilities; they are not intended to infer arbitrary
+# semantic equivalence.
 HARD_SKILL_ALIASES: dict[str, tuple[str, ...]] = SKILL_ALIASES
 
 # Technical topics and practices help parse requirements, but their labels
@@ -21,7 +22,12 @@ TECHNICAL_CONCEPT_ALIASES: dict[str, tuple[str, ...]] = {
     "rest api": ("rest api", "restful api", "rest apis", "restful apis", "rest"),
     "ci/cd": ("ci/cd", "ci cd", "continuous integration", "continuous delivery", "continuous deployment"),
     "microservices": ("microservices", "micro services"),
-    "distributed systems": ("distributed systems", "distributed system"),
+    "distributed systems": (
+        "distributed systems",
+        "distributed system",
+        "distributed software systems",
+        "distributed software system",
+    ),
     "cloud native": ("cloud native", "cloud-native"),
     "system design": ("system design", "systems design"),
     "data structures": ("data structures", "data structure"),
@@ -32,6 +38,69 @@ TECHNICAL_CONCEPT_ALIASES: dict[str, tuple[str, ...]] = {
     "test automation": ("test automation", "automated testing"),
     "security": ("security", "cybersecurity", "cyber security"),
     "performance optimization": ("performance optimization", "performance tuning", "optimization"),
+    "system scalability": (
+        "system scalability",
+        "software scalability",
+        "scalable systems",
+        "scalable software systems",
+        "scalable applications",
+        "large-scale software systems",
+    ),
+    "code quality": ("code quality", "software quality", "quality of code"),
+    "large language models": ("large language model", "large language models", "LLM", "LLMs"),
+    "large language model pipelines": (
+        "large language model pipelines",
+        "large language model based pipelines",
+        "LLM pipelines",
+        "LLM-based pipelines",
+        "LLM based pipelines",
+    ),
+    "retrieval-augmented generation": (
+        "retrieval-augmented generation",
+        "retrieval augmented generation",
+        "RAG",
+    ),
+    "agentic AI": ("agentic AI", "agentic workflows", "agentic workflow", "AI agents", "AI agent"),
+    "parameter-efficient fine-tuning": (
+        "parameter-efficient fine-tuning",
+        "parameter efficient fine-tuning",
+        "parameter-efficient fine tuning",
+        "PEFT",
+    ),
+    "LoRA": ("LoRA", "low-rank adaptation", "low rank adaptation"),
+    "QLoRA": (
+        "QLoRA",
+        "quantized low-rank adaptation",
+        "quantised low-rank adaptation",
+        "quantized low rank adaptation",
+    ),
+    "responsible AI": ("responsible AI", "responsible artificial intelligence"),
+    "AI governance": ("AI governance", "artificial intelligence governance", "governance of AI systems"),
+    "prompt and response guardrails": (
+        "prompt and response guardrails",
+        "prompt/response guardrails",
+        "prompt and output guardrails",
+        "input and output guardrails",
+        "prompt and response safeguards",
+    ),
+    "model integration": (
+        "model integration",
+        "integrate AI models",
+        "integrating AI models",
+        "AI model integration",
+        "integrating language models",
+    ),
+    "AI-assisted development": (
+        "AI-assisted development",
+        "AI assisted development",
+        "AI-assisted coding",
+        "AI coding assistance",
+        "AI coding assistant",
+        "AI-powered coding assistant",
+    ),
+    "generative AI": ("generative AI", "GenAI", "Gen AI"),
+    "databricks": ("Databricks",),
+    "unity catalog": ("Unity Catalog",),
 }
 
 RESPONSIBILITY_ALIASES: dict[str, tuple[str, ...]] = {
@@ -47,7 +116,48 @@ RESPONSIBILITY_ALIASES: dict[str, tuple[str, ...]] = {
     "team leadership": ("team leadership", "lead a team", "leading a team"),
     "mentoring": ("mentoring", "mentor", "coaching"),
     "stakeholder management": ("stakeholder management", "stakeholder communication"),
-    "communication": ("communication", "communicate", "written communication"),
+    "communication": (
+        "communication",
+        "communication skills",
+        "communicate",
+        "written communication",
+        "communicating technical findings",
+        "present complex technical findings",
+        "present technical findings",
+        "convey complex technical concepts",
+        "explain technical findings",
+        "share technical findings",
+        "communicate technical results",
+    ),
+    "ownership": (
+        "ownership",
+        "take ownership",
+        "taking ownership",
+        "own",
+        "owns",
+        "owned",
+        "owning",
+    ),
+    "product outcomes": (
+        "product outcomes",
+        "product goals",
+        "achieving product goals",
+        "product impact",
+        "improve product outcomes",
+    ),
+    "deadline adherence": (
+        "adherence to deadlines",
+        "meet deadlines",
+        "meeting deadlines",
+        "deadline management",
+        "deliver on time",
+        "on-time delivery",
+    ),
+    "resource allocation": (
+        "resource allocation",
+        "allocate resources",
+        "efficient resource allocation",
+    ),
     "documentation": ("documentation", "technical documentation", "documenting"),
     "code review": ("code review", "code reviews", "review code"),
     "debugging": ("debugging", "debug", "troubleshooting"),
@@ -55,6 +165,80 @@ RESPONSIBILITY_ALIASES: dict[str, tuple[str, ...]] = {
     "agile": ("agile", "agile methodology"),
     "scrum": ("scrum",),
     "kanban": ("kanban",),
+    "software development lifecycle": (
+        "software development lifecycle",
+        "software development life cycle",
+        "software delivery lifecycle",
+        "software delivery life cycle",
+        "SDLC",
+        "software development process",
+        "end-to-end software delivery process",
+        "end to end software delivery process",
+    ),
+    "requirements translation": (
+        "requirements translation",
+        "stakeholder requirements into technical specifications",
+        "translate business to technical requirements",
+        "translate business requirements into technical requirements",
+        "translate business requirements into software",
+        "translate client needs into technical specifications",
+        "convert customer goals into implementation-ready software specifications",
+        "customer goals into implementation-ready software specifications",
+        "turn customer requirements into software features",
+        "business-to-software requirements translation",
+    ),
+    "technical execution": (
+        "technical execution",
+        "technical delivery",
+        "hands-on technical delivery",
+        "end-to-end technical implementation",
+        "end to end technical delivery",
+        "technical implementation",
+        "execute technical work",
+    ),
+    "data-driven decision making": (
+        "data-driven decision making",
+        "data driven decision making",
+        "data-driven decisions",
+        "data driven decisions",
+        "data-informed decisions",
+        "data informed decision-making",
+        "evidence-based choices",
+        "evidence-based decision-making",
+        "use data to inform decisions",
+    ),
+    "pipeline design": (
+        "pipeline design",
+        "design pipeline",
+        "design pipelines",
+        "designing pipeline",
+        "designing pipelines",
+        "design of pipelines",
+    ),
+    "pipeline development": (
+        "pipeline development",
+        "develop pipeline",
+        "develop pipelines",
+        "developing pipeline",
+        "developing pipelines",
+        "build pipeline",
+        "build pipelines",
+        "building pipeline",
+        "building pipelines",
+        "implement pipeline",
+        "implement pipelines",
+        "implementing pipeline",
+        "implementing pipelines",
+    ),
+    "pipeline deployment": (
+        "pipeline deployment",
+        "deploy pipeline",
+        "deploy pipelines",
+        "deploying pipeline",
+        "deploying pipelines",
+        "deployment of pipeline",
+        "deployment of pipelines",
+    ),
 }
 
 CERTIFICATION_ALIASES: dict[str, tuple[str, ...]] = {

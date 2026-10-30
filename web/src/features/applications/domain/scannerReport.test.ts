@@ -243,6 +243,18 @@ test("keeps badge states explicit for current, stale, and not-scanned applicatio
   assert.equal(scannerBadgeState(application(null)).label, "Analyze CV");
 });
 
+test("does not describe unevaluable components as missing candidate evidence", () => {
+  const result = makeResult();
+  const entry = result.semantic.requirements.find((item) => item.requirement_id === "req-all")!;
+  entry.expression.children[1].status = "unverifiable";
+  const report = buildScannerReportViewModel(result, application(result));
+  const requirement = report.requirements.find((item) => item.id === "req-all")!;
+  assert.equal(requirement.status, "partial");
+  assert.match(requirement.explanation, /could not evaluate Docker/);
+  assert.doesNotMatch(requirement.explanation, /Docker still needs evidence/);
+  assert.equal(requirement.components.find((item) => item.title === "Docker")?.status, "unverifiable");
+});
+
 test("maps ATS guidance into explainable common and platform findings", () => {
   const result = makeResult();
   result.ats_guidance = {

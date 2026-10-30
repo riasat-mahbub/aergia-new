@@ -504,6 +504,14 @@ function classificationLabel(requirement: ScannerRequirement): string {
 function requirementExplanation(status: ScannerEvidenceStatus, components: ScannerComponentViewModel[]): string {
   if (status === "supported") return "Your CV provides evidence for this requirement.";
   if (status === "partial") {
+    const unevaluable = components.filter((component) => !component.optional && !component.illustrative && component.status === "unverifiable");
+    if (unevaluable.length > 0) {
+      const missing = components.filter((component) => !component.optional && !component.illustrative && component.status === "not_evidenced");
+      const uncertainty = `Your CV supports part of this requirement; the scanner could not evaluate ${unevaluable.map((component) => component.title).join(", ")}.`;
+      return missing.length > 0
+        ? `${uncertainty} ${missing.map((component) => component.title).join(", ")} still needs evidence.`
+        : uncertainty;
+    }
     if (components.some((component) => component.evidence.some((item) => item.identityMatch))) {
       return "The skill is found in this CV. Review the separate conditions or other parts of the requirement.";
     }

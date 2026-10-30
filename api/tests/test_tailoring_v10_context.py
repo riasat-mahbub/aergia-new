@@ -18,7 +18,7 @@ from app.models.cv import CV
 from app.models.library import Library, LibraryEntry
 from app.models.template import Template
 from app.models.user import User
-from app.scanner.extraction import extract_requirements_from_entities
+from app.scanner.extraction import SCANNER_EXTRACTOR_VERSION, extract_requirements_from_entities
 from app.scanner.service import ScannerService
 from app.services import pdf as pdf_service_module
 from app.services import tailoring as tailoring_service_module
@@ -47,7 +47,7 @@ async def _context_case(*, monkeypatch, include_source_cv: bool = True):
     monkeypatch.setattr(
         tailoring_service_module,
         "configured_extractor_version",
-        lambda: "gliner2.5-structured-v11",
+        lambda: SCANNER_EXTRACTOR_VERSION,
     )
     suffix = uuid4().hex
     capability = f"v10-context-{suffix}"
@@ -232,6 +232,25 @@ async def test_context_without_source_cv_has_no_source_scan_or_source_revision(m
     assert context.scanner_context.source_scan is None
     assert "## Readable source CV" not in context.dossier
     assert "Platform Engineer" in context.job.role
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("changed_contract", ["extractor", "matcher"])
+async def test_scanner_upgrade_requires_new_session_without_rewriting_snapshot(monkeypatch, changed_contract):
+    case = await _context_case(monkeypatch=monkeypatch)
+    async with async_session() as db:
+        session = await db.get(tailoring_service_module.TailoringSession, case["session_id"])
+        snapshot = deepcopy(session.context_snapshot)
+        frozen_hash = session.context_hash
+        if changed_contract == "extractor":
+            monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "upgraded-extractor")
+        else:
+            monkeypatch.setattr("app.scanner.service.MATCHER_VERSION", "upgraded-matcher")
+
+        with pytest.raises(TailoringStaleError, match="scanner contract changed"):
+            await TailoringService(db).context(case["capability"])
+        assert session.context_snapshot == snapshot
+        assert session.context_hash == frozen_hash
 
 
 def test_candidate_headline_is_editable_while_fixed_contacts_are_injected():

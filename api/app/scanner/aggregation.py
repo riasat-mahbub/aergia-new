@@ -7,7 +7,7 @@ remain separate so that weak matches cannot accumulate into accidental proof.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 
 from app.scanner.requirements import (
     AllExpression,
@@ -145,16 +145,25 @@ def _examples_status(
 def evaluate_expression(
     expression: ExpressionNode,
     evidence_by_node: Mapping[str, Sequence[Evidence]],
+    *,
+    unverifiable_node_ids: Collection[str] = (),
 ) -> ExpressionEvaluation:
     """Evaluate leaves and recursively apply ALL/ANY semantics.
 
     Evidence from separate bundles is never merged here. A matcher may bundle
-    multiple CV locations when they jointly establish one coherent fact.
+    multiple CV locations when they jointly establish one coherent fact. The
+    matcher may also mark a structurally unassessable leaf without attaching
+    fabricated CV evidence or locations.
     """
 
     if isinstance(expression, RequirementLeaf):
         evidence = tuple(evidence_by_node.get(expression.id, ()))
-        status = _evidence_status(expression, evidence)
+        if evidence:
+            status = _evidence_status(expression, evidence)
+        elif expression.id in unverifiable_node_ids:
+            status = EvidenceStatus.UNVERIFIABLE
+        else:
+            status = EvidenceStatus.NOT_EVIDENCED
         relevant_ids = [item.id for item in evidence if item.id]
         optional = expression.modifiers.optional
         return ExpressionEvaluation(
@@ -167,8 +176,15 @@ def evaluate_expression(
         )
 
     if isinstance(expression, ExamplesExpression):
-        subject = evaluate_expression(expression.subject, evidence_by_node)
-        examples = [evaluate_expression(item, evidence_by_node) for item in expression.examples]
+        subject = evaluate_expression(
+            expression.subject,
+            evidence_by_node,
+            unverifiable_node_ids=unverifiable_node_ids,
+        )
+        examples = [
+            evaluate_expression(item, evidence_by_node, unverifiable_node_ids=unverifiable_node_ids)
+            for item in expression.examples
+        ]
         children = [subject, *examples]
         optional = expression.modifiers.optional
         status = _examples_status(subject, examples, expression.min_supporting_examples)
@@ -182,7 +198,10 @@ def evaluate_expression(
             children=children,
         )
 
-    child_evaluations = [evaluate_expression(child, evidence_by_node) for child in expression.children]
+    child_evaluations = [
+        evaluate_expression(child, evidence_by_node, unverifiable_node_ids=unverifiable_node_ids)
+        for child in expression.children
+    ]
     if isinstance(expression, AllExpression):
         status = _all_status(child_evaluations)
         mandatory_total = sum(child.mandatory_total for child in child_evaluations if not child.optional)
@@ -211,10 +230,16 @@ def evaluate_expression(
 def evaluate_requirement(
     requirement: Requirement,
     evidence_by_node: Mapping[str, Sequence[Evidence]],
+    *,
+    unverifiable_node_ids: Collection[str] = (),
 ) -> RequirementEvaluation:
     """Return one parent result without multiplying its source requirement weight."""
 
-    expression = evaluate_expression(requirement.expression, evidence_by_node)
+    expression = evaluate_expression(
+        requirement.expression,
+        evidence_by_node,
+        unverifiable_node_ids=unverifiable_node_ids,
+    )
     return RequirementEvaluation(
         requirement_id=requirement.id,
         status=expression.status,

@@ -1,0 +1,644 @@
+[
+  {
+    "requirement_id": "req-001",
+    "status": "partial",
+    "expression": {
+      "node_id": "req-001-all-3",
+      "status": "partial",
+      "optional": false,
+      "mandatory_total": 2,
+      "mandatory_supported": 1,
+      "evidence_ids": [
+        "ev-req-001-component-01-001",
+        "ev-req-001-component-01-002",
+        "ev-req-001-component-02-001",
+        "ev-req-001-component-02-002",
+        "ev-req-001-component-02-003",
+        "ev-req-001-component-02-004"
+      ],
+      "children": [
+        {
+          "node_id": "req-001-component-01",
+          "status": "partial",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 0,
+          "evidence_ids": [
+            "ev-req-001-component-01-001",
+            "ev-req-001-component-01-002"
+          ],
+          "children": []
+        },
+        {
+          "node_id": "req-001-component-02",
+          "status": "supported",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 1,
+          "evidence_ids": [
+            "ev-req-001-component-02-001",
+            "ev-req-001-component-02-002",
+            "ev-req-001-component-02-003",
+            "ev-req-001-component-02-004"
+          ],
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "requirement_id": "req-002",
+    "status": "partial",
+    "expression": {
+      "node_id": "req-002-component-01",
+      "status": "partial",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [
+        "ev-req-002-component-01-001"
+      ],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-003",
+    "status": "not_evidenced",
+    "expression": {
+      "node_id": "req-003-component-01",
+      "status": "not_evidenced",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-004",
+    "status": "not_evidenced",
+    "expression": {
+      "node_id": "req-004-component-01",
+      "status": "not_evidenced",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-005",
+    "status": "not_evidenced",
+    "expression": {
+      "node_id": "req-005-component-01",
+      "status": "not_evidenced",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-006",
+    "status": "not_evidenced",
+    "expression": {
+      "node_id": "req-006-component-01",
+      "status": "not_evidenced",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-007",
+    "status": "not_evidenced",
+    "expression": {
+      "node_id": "req-007-component-01",
+      "status": "not_evidenced",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-008",
+    "status": "supported",
+    "expression": {
+      "node_id": "req-008-component-01",
+      "status": "supported",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 1,
+      "evidence_ids": [
+        "ev-req-008-component-01-001",
+        "ev-req-008-component-01-002",
+        "ev-req-008-component-01-003"
+      ],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-009",
+    "status": "not_evidenced",
+    "expression": {
+      "node_id": "req-009-any-5",
+      "status": "not_evidenced",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [],
+      "children": [
+        {
+          "node_id": "req-009-component-01",
+          "status": "not_evidenced",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 0,
+          "evidence_ids": [],
+          "children": []
+        },
+        {
+          "node_id": "req-009-all-5",
+          "status": "not_evidenced",
+          "optional": false,
+          "mandatory_total": 2,
+          "mandatory_supported": 0,
+          "evidence_ids": [],
+          "children": [
+            {
+              "node_id": "req-009-component-02",
+              "status": "not_evidenced",
+              "optional": false,
+              "mandatory_total": 1,
+              "mandatory_supported": 0,
+              "evidence_ids": [],
+              "children": []
+            },
+            {
+              "node_id": "req-009-component-03",
+              "status": "not_evidenced",
+              "optional": false,
+              "mandatory_total": 1,
+              "mandatory_supported": 0,
+              "evidence_ids": [],
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "requirement_id": "req-010",
+    "status": "not_evidenced",
+    "expression": {
+      "node_id": "req-010-component-01",
+      "status": "not_evidenced",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-011",
+    "status": "partial",
+    "expression": {
+      "node_id": "req-011-component-01",
+      "status": "partial",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [
+        "ev-req-011-component-01-001"
+      ],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-012",
+    "status": "partial",
+    "expression": {
+      "node_id": "req-012-component-01",
+      "status": "partial",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [
+        "ev-req-012-component-01-001"
+      ],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-013",
+    "status": "partial",
+    "expression": {
+      "node_id": "req-013-all-5",
+      "status": "partial",
+      "optional": false,
+      "mandatory_total": 3,
+      "mandatory_supported": 2,
+      "evidence_ids": [
+        "ev-req-013-component-01-001",
+        "ev-req-013-component-01-002",
+        "ev-req-013-component-01-003",
+        "ev-req-013-component-01-004",
+        "ev-req-013-component-03-001",
+        "ev-req-013-component-03-002"
+      ],
+      "children": [
+        {
+          "node_id": "req-013-component-01",
+          "status": "supported",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 1,
+          "evidence_ids": [
+            "ev-req-013-component-01-001",
+            "ev-req-013-component-01-002",
+            "ev-req-013-component-01-003",
+            "ev-req-013-component-01-004"
+          ],
+          "children": []
+        },
+        {
+          "node_id": "req-013-component-02",
+          "status": "not_evidenced",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 0,
+          "evidence_ids": [],
+          "children": []
+        },
+        {
+          "node_id": "req-013-component-03",
+          "status": "supported",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 1,
+          "evidence_ids": [
+            "ev-req-013-component-03-001",
+            "ev-req-013-component-03-002"
+          ],
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "requirement_id": "req-014",
+    "status": "not_evidenced",
+    "expression": {
+      "node_id": "req-014-component-01",
+      "status": "not_evidenced",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-015",
+    "status": "partial",
+    "expression": {
+      "node_id": "req-015-all-3",
+      "status": "partial",
+      "optional": false,
+      "mandatory_total": 2,
+      "mandatory_supported": 1,
+      "evidence_ids": [
+        "ev-req-015-component-01-001",
+        "ev-req-015-component-01-002",
+        "ev-req-015-component-01-003"
+      ],
+      "children": [
+        {
+          "node_id": "req-015-component-01",
+          "status": "supported",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 1,
+          "evidence_ids": [
+            "ev-req-015-component-01-001",
+            "ev-req-015-component-01-002",
+            "ev-req-015-component-01-003"
+          ],
+          "children": []
+        },
+        {
+          "node_id": "req-015-component-02",
+          "status": "not_evidenced",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 0,
+          "evidence_ids": [],
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "requirement_id": "req-016",
+    "status": "partial",
+    "expression": {
+      "node_id": "req-016-all",
+      "status": "partial",
+      "optional": false,
+      "mandatory_total": 2,
+      "mandatory_supported": 0,
+      "evidence_ids": [
+        "ev-req-016-component-01-001",
+        "ev-req-016-component-01-002",
+        "ev-req-016-component-02-001",
+        "ev-req-016-component-02-002"
+      ],
+      "children": [
+        {
+          "node_id": "req-016-component-01",
+          "status": "partial",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 0,
+          "evidence_ids": [
+            "ev-req-016-component-01-001",
+            "ev-req-016-component-01-002"
+          ],
+          "children": []
+        },
+        {
+          "node_id": "req-016-component-02",
+          "status": "partial",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 0,
+          "evidence_ids": [
+            "ev-req-016-component-02-001",
+            "ev-req-016-component-02-002"
+          ],
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "requirement_id": "req-017",
+    "status": "supported",
+    "expression": {
+      "node_id": "req-017-all-3",
+      "status": "supported",
+      "optional": false,
+      "mandatory_total": 2,
+      "mandatory_supported": 2,
+      "evidence_ids": [
+        "ev-req-017-component-01-001",
+        "ev-req-017-component-01-002",
+        "ev-req-017-component-01-003",
+        "ev-req-017-component-01-004",
+        "ev-req-017-component-02-001",
+        "ev-req-017-component-02-002"
+      ],
+      "children": [
+        {
+          "node_id": "req-017-component-01",
+          "status": "supported",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 1,
+          "evidence_ids": [
+            "ev-req-017-component-01-001",
+            "ev-req-017-component-01-002",
+            "ev-req-017-component-01-003",
+            "ev-req-017-component-01-004"
+          ],
+          "children": []
+        },
+        {
+          "node_id": "req-017-component-02",
+          "status": "supported",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 1,
+          "evidence_ids": [
+            "ev-req-017-component-02-001",
+            "ev-req-017-component-02-002"
+          ],
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "requirement_id": "req-018",
+    "status": "partial",
+    "expression": {
+      "node_id": "req-018-examples",
+      "status": "partial",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [
+        "ev-req-018-component-02-001",
+        "ev-req-018-component-02-002",
+        "ev-req-018-component-02-003",
+        "ev-req-018-component-02-004"
+      ],
+      "children": [
+        {
+          "node_id": "req-018-component-01",
+          "status": "not_evidenced",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 0,
+          "evidence_ids": [],
+          "children": []
+        },
+        {
+          "node_id": "req-018-component-02",
+          "status": "supported",
+          "optional": true,
+          "mandatory_total": 0,
+          "mandatory_supported": 0,
+          "evidence_ids": [
+            "ev-req-018-component-02-001",
+            "ev-req-018-component-02-002",
+            "ev-req-018-component-02-003",
+            "ev-req-018-component-02-004"
+          ],
+          "children": []
+        },
+        {
+          "node_id": "req-018-component-03",
+          "status": "not_evidenced",
+          "optional": true,
+          "mandatory_total": 0,
+          "mandatory_supported": 0,
+          "evidence_ids": [],
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "requirement_id": "req-019",
+    "status": "not_evidenced",
+    "expression": {
+      "node_id": "req-019-all-3",
+      "status": "not_evidenced",
+      "optional": false,
+      "mandatory_total": 2,
+      "mandatory_supported": 0,
+      "evidence_ids": [],
+      "children": [
+        {
+          "node_id": "req-019-component-01",
+          "status": "not_evidenced",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 0,
+          "evidence_ids": [],
+          "children": []
+        },
+        {
+          "node_id": "req-019-component-02",
+          "status": "not_evidenced",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 0,
+          "evidence_ids": [],
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "requirement_id": "req-020",
+    "status": "not_evidenced",
+    "expression": {
+      "node_id": "req-020-all-3",
+      "status": "not_evidenced",
+      "optional": false,
+      "mandatory_total": 2,
+      "mandatory_supported": 0,
+      "evidence_ids": [],
+      "children": [
+        {
+          "node_id": "req-020-component-01",
+          "status": "not_evidenced",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 0,
+          "evidence_ids": [],
+          "children": []
+        },
+        {
+          "node_id": "req-020-component-02",
+          "status": "not_evidenced",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 0,
+          "evidence_ids": [],
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "requirement_id": "req-021",
+    "status": "partial",
+    "expression": {
+      "node_id": "req-021-all-3",
+      "status": "partial",
+      "optional": false,
+      "mandatory_total": 2,
+      "mandatory_supported": 1,
+      "evidence_ids": [
+        "ev-req-021-component-02-001"
+      ],
+      "children": [
+        {
+          "node_id": "req-021-component-01",
+          "status": "not_evidenced",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 0,
+          "evidence_ids": [],
+          "children": []
+        },
+        {
+          "node_id": "req-021-component-02",
+          "status": "supported",
+          "optional": false,
+          "mandatory_total": 1,
+          "mandatory_supported": 1,
+          "evidence_ids": [
+            "ev-req-021-component-02-001"
+          ],
+          "children": []
+        }
+      ]
+    }
+  },
+  {
+    "requirement_id": "req-022",
+    "status": "not_evidenced",
+    "expression": {
+      "node_id": "req-022-component-01",
+      "status": "not_evidenced",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-023",
+    "status": "not_evidenced",
+    "expression": {
+      "node_id": "req-023-component-01",
+      "status": "not_evidenced",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-024",
+    "status": "partial",
+    "expression": {
+      "node_id": "req-024-component-01",
+      "status": "partial",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [
+        "ev-req-024-component-01-001"
+      ],
+      "children": []
+    }
+  },
+  {
+    "requirement_id": "req-025",
+    "status": "not_evidenced",
+    "expression": {
+      "node_id": "req-025-component-01",
+      "status": "not_evidenced",
+      "optional": false,
+      "mandatory_total": 1,
+      "mandatory_supported": 0,
+      "evidence_ids": [],
+      "children": []
+    }
+  }
+]

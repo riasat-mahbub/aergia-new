@@ -1,0 +1,2100 @@
+{
+  "status": "evaluated",
+  "source_hash": "c580641ebacdc7dfeb1e364204be2464f3a389d335c8316947c7d513095e631b",
+  "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11",
+  "requirements": [
+    {
+      "id": "req-001",
+      "source": {
+        "original_text": "We are seeking a highly skilled LLM Engineer with 1-4 years of experience in software development and 1-2 years in LLM solution development,.",
+        "source_start": 852,
+        "source_end": 993,
+        "section": {
+          "title": "LLM Engineer - Forward Deployment",
+          "purpose": "unknown",
+          "confidence": 0.45,
+          "source_start": 814,
+          "source_end": 1383
+        },
+        "candidate_signals": [
+          {
+            "kind": "requirement_model_span",
+            "polarity": "supports",
+            "confidence": 0.6190770268440247,
+            "source_text": "highly skilled LLM Engineer"
+          },
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "We are seeking"
+          }
+        ],
+        "extraction_confidence": 0.9314338648319245,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "unknown",
+      "importance_confidence": 0.45,
+      "importance_evidence": [],
+      "family": "experience",
+      "weight": 1,
+      "expression": {
+        "kind": "all",
+        "id": "req-001-all-3",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "req-001-component-01",
+            "concept": {
+              "name": "1-4 years",
+              "canonical_id": null,
+              "family": "experience",
+              "source_text": "1-4 years",
+              "confidence": 0.5093212127685547
+            },
+            "expectation": {
+              "kind": "prior_experience",
+              "qualifier": "ineer with 1-4 years of experience in software development and 1-2 years in LLM solution developme",
+              "source_text": "experience",
+              "confidence": 0.9
+            },
+            "constraints": [
+              {
+                "id": "req-001-component-01-duration",
+                "source_text": "1-4 years",
+                "confidence": 0.9,
+                "kind": "experience_duration",
+                "min_years": 1,
+                "max_years": 4,
+                "min_operator": "gte",
+                "max_operator": "lte",
+                "approximate": false,
+                "allowed_evidence_sources": []
+              }
+            ],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.5093212127685547
+          },
+          {
+            "kind": "leaf",
+            "id": "req-001-component-02",
+            "concept": {
+              "name": "software development",
+              "canonical_id": "software development",
+              "family": "responsibility",
+              "source_text": "software development",
+              "confidence": 0.68
+            },
+            "expectation": {
+              "kind": "prior_experience",
+              "qualifier": "ineer with 1-4 years of experience in software development and 1-2 years in LLM solution developme",
+              "source_text": "experience",
+              "confidence": 0.9
+            },
+            "constraints": [
+              {
+                "id": "req-001-component-02-duration",
+                "source_text": "1-4 years",
+                "confidence": 0.9,
+                "kind": "experience_duration",
+                "min_years": 1,
+                "max_years": 4,
+                "min_operator": "gte",
+                "max_operator": "lte",
+                "approximate": false,
+                "allowed_evidence_sources": []
+              }
+            ],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.68
+          }
+        ],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.9314338648319245
+      },
+      "classification": "candidate_requirement",
+      "concept_group_id": "software development",
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-002",
+      "source": {
+        "original_text": "Take ownership of architecture design and development of scalable and distributed software systems",
+        "source_start": 1404,
+        "source_end": 1502,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.8132,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "responsibility",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-002-component-01",
+        "concept": {
+          "name": "architecture",
+          "canonical_id": "architecture",
+          "family": "responsibility",
+          "source_text": "architecture",
+          "confidence": 0.68
+        },
+        "expectation": {
+          "kind": "ability_to_perform",
+          "qualifier": "nership of architecture design and development of scalable and distributed software systems",
+          "source_text": "design",
+          "confidence": 0.78
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.68
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": "architecture",
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-003",
+      "source": {
+        "original_text": "Translate business to technical requirements",
+        "source_start": 1507,
+        "source_end": 1551,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.8132,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "responsibility",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-003-component-01",
+        "concept": {
+          "name": "Translate business to technical requirements",
+          "canonical_id": null,
+          "family": "other",
+          "source_text": "Translate business to technical requirements",
+          "confidence": 0.38
+        },
+        "expectation": {
+          "kind": "other",
+          "qualifier": null,
+          "source_text": "Translate business to technical requirements",
+          "confidence": 0.35
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.38
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-004",
+      "source": {
+        "original_text": "Own technical execution, ensuring code quality, adherence to deadlines, and efficient resource allocation",
+        "source_start": 1556,
+        "source_end": 1661,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.76,
+            "source_text": "Own"
+          },
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.955168,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "responsibility",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-004-component-01",
+        "concept": {
+          "name": "Own technical execution, ensuring code quality, adherence to deadlines, and efficient resource allocation",
+          "canonical_id": null,
+          "family": "other",
+          "source_text": "Own technical execution, ensuring code quality, adherence to deadlines, and efficient resource allocation",
+          "confidence": 0.38
+        },
+        "expectation": {
+          "kind": "other",
+          "qualifier": null,
+          "source_text": "Own technical execution, ensuring code quality, adherence to deadlines, and efficient resource allocation",
+          "confidence": 0.35
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.38
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-005",
+      "source": {
+        "original_text": "Data driven decision making skills with focus on achieving product goals",
+        "source_start": 1666,
+        "source_end": 1738,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.8132,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "responsibility",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-005-component-01",
+        "concept": {
+          "name": "Data driven decision making skills with focus on achieving product goals",
+          "canonical_id": null,
+          "family": "other",
+          "source_text": "Data driven decision making skills with focus on achieving product goals",
+          "confidence": 0.38
+        },
+        "expectation": {
+          "kind": "other",
+          "qualifier": null,
+          "source_text": "Data driven decision making skills with focus on achieving product goals",
+          "confidence": 0.35
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.38
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-006",
+      "source": {
+        "original_text": "Design, develop and deploy LLM based pipelines involving patterns like RAG, Agentic workflows, PEFT (e.g.",
+        "source_start": 1743,
+        "source_end": 1848,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.76,
+            "source_text": "Design"
+          },
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.955168,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "responsibility",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-006-component-01",
+        "concept": {
+          "name": "Design, develop and deploy LLM based pipelines involving patterns like RAG, Agentic workflows, PEFT (e.g.",
+          "canonical_id": null,
+          "family": "other",
+          "source_text": "Design, develop and deploy LLM based pipelines involving patterns like RAG, Agentic workflows, PEFT (e.g.",
+          "confidence": 0.38
+        },
+        "expectation": {
+          "kind": "ability_to_perform",
+          "qualifier": "Design, develop and deploy LLM based pipelines involving patterns like",
+          "source_text": "Design",
+          "confidence": 0.78
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.38
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-007",
+      "source": {
+        "original_text": "LORA, QLORA, etc.)",
+        "source_start": 1849,
+        "source_end": 1867,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.8132,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "responsibility",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-007-component-01",
+        "concept": {
+          "name": "LORA, QLORA, etc.)",
+          "canonical_id": null,
+          "family": "other",
+          "source_text": "LORA, QLORA, etc.)",
+          "confidence": 0.38
+        },
+        "expectation": {
+          "kind": "other",
+          "qualifier": null,
+          "source_text": "LORA, QLORA, etc.)",
+          "confidence": 0.35
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.38
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-008",
+      "source": {
+        "original_text": "Responsible for the complete software development lifecycle, including requirements analysis, design, coding, testing, and deployment.",
+        "source_start": 1872,
+        "source_end": 2006,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.8132,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "responsibility",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-008-component-01",
+        "concept": {
+          "name": "software development",
+          "canonical_id": "software development",
+          "family": "responsibility",
+          "source_text": "software development",
+          "confidence": 0.68
+        },
+        "expectation": {
+          "kind": "ability_to_perform",
+          "qualifier": "requirements analysis, design, coding, testing, and deployment.",
+          "source_text": "design",
+          "confidence": 0.78
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.68
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": "software development",
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-009",
+      "source": {
+        "original_text": "Utilize AWS services/ Azure services like IAM, Monitoring, Load Balancing, Autoscaling, Database, Networking, storage, ECR, AKS, ACR etc.",
+        "source_start": 2011,
+        "source_end": 2148,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.8132,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "technical_skill",
+      "weight": 1,
+      "expression": {
+        "kind": "any",
+        "id": "req-009-any-5",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "req-009-component-01",
+            "concept": {
+              "name": "aws",
+              "canonical_id": "aws",
+              "family": "hard_skill",
+              "source_text": "AWS",
+              "confidence": 0.68
+            },
+            "expectation": {
+              "kind": "other",
+              "qualifier": null,
+              "source_text": "Utilize AWS services/ Azure services like IAM, Monitoring, Load Balancing, Autoscaling, Database, Networking, storage, ECR, AKS, ACR etc.",
+              "confidence": 0.35
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.68
+          },
+          {
+            "kind": "all",
+            "id": "req-009-all-5",
+            "children": [
+              {
+                "kind": "leaf",
+                "id": "req-009-component-02",
+                "concept": {
+                  "name": "azure",
+                  "canonical_id": "azure",
+                  "family": "hard_skill",
+                  "source_text": "Azure",
+                  "confidence": 0.68
+                },
+                "expectation": {
+                  "kind": "other",
+                  "qualifier": null,
+                  "source_text": "Utilize AWS services/ Azure services like IAM, Monitoring, Load Balancing, Autoscaling, Database, Networking, storage, ECR, AKS, ACR etc.",
+                  "confidence": 0.35
+                },
+                "constraints": [],
+                "modifiers": {
+                  "optional": false,
+                  "list_semantics": "unknown",
+                  "scope": null
+                },
+                "confidence": 0.68
+              },
+              {
+                "kind": "leaf",
+                "id": "req-009-component-03",
+                "concept": {
+                  "name": "monitoring",
+                  "canonical_id": "scanner:monitoring",
+                  "family": "technical_skill",
+                  "source_text": "Monitoring",
+                  "confidence": 0.72
+                },
+                "expectation": {
+                  "kind": "other",
+                  "qualifier": null,
+                  "source_text": "Utilize AWS services/ Azure services like IAM, Monitoring, Load Balancing, Autoscaling, Database, Networking, storage, ECR, AKS, ACR etc.",
+                  "confidence": 0.35
+                },
+                "constraints": [],
+                "modifiers": {
+                  "optional": false,
+                  "list_semantics": "unknown",
+                  "scope": null
+                },
+                "confidence": 0.72
+              }
+            ],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.8132
+          }
+        ],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.8132
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-010",
+      "source": {
+        "original_text": "Utilize Databricks capabilities, esp.",
+        "source_start": 2153,
+        "source_end": 2190,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.8132,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "responsibility",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-010-component-01",
+        "concept": {
+          "name": "Utilize Databricks capabilities, esp.",
+          "canonical_id": null,
+          "family": "other",
+          "source_text": "Utilize Databricks capabilities, esp.",
+          "confidence": 0.38
+        },
+        "expectation": {
+          "kind": "other",
+          "qualifier": null,
+          "source_text": "Utilize Databricks capabilities, esp.",
+          "confidence": 0.35
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.38
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-011",
+      "source": {
+        "original_text": "Unity Catalog and be able to architect the governance layer from data all-the-way to the AI model output",
+        "source_start": 2191,
+        "source_end": 2295,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.8132,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "technical_skill",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-011-component-01",
+        "concept": {
+          "name": "AI-assisted development",
+          "canonical_id": "scanner:ai-assisted_development",
+          "family": "technical_skill",
+          "source_text": "AI",
+          "confidence": 0.72
+        },
+        "expectation": {
+          "kind": "ability_to_perform",
+          "qualifier": "Unity Catalog and be able to architect the governance layer from data all-the-way to the AI",
+          "source_text": "able to",
+          "confidence": 0.9
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.72
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": "scanner:ai-assisted_development",
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-012",
+      "source": {
+        "original_text": "Design, develop and deploy prompt and response guardrails to enable responsible AI requirements",
+        "source_start": 2300,
+        "source_end": 2395,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.76,
+            "source_text": "Design"
+          },
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.955168,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "technical_skill",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-012-component-01",
+        "concept": {
+          "name": "AI-assisted development",
+          "canonical_id": "scanner:ai-assisted_development",
+          "family": "technical_skill",
+          "source_text": "AI",
+          "confidence": 0.72
+        },
+        "expectation": {
+          "kind": "ability_to_perform",
+          "qualifier": "Design, develop and deploy prompt and response guardrails to enable responsible",
+          "source_text": "develop",
+          "confidence": 0.78
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.72
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": "scanner:ai-assisted_development",
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-013",
+      "source": {
+        "original_text": "Implement DevOps practices using tools like Docker, Kubernetes to ensure continuous integration and delivery.",
+        "source_start": 2400,
+        "source_end": 2509,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.76,
+            "source_text": "Implement"
+          },
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.955168,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "technical_skill",
+      "weight": 1,
+      "expression": {
+        "kind": "all",
+        "id": "req-013-all-5",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "req-013-component-01",
+            "concept": {
+              "name": "docker",
+              "canonical_id": "docker",
+              "family": "hard_skill",
+              "source_text": "Docker",
+              "confidence": 0.68
+            },
+            "expectation": {
+              "kind": "practical_use",
+              "qualifier": "lement DevOps practices using tools like Docker, Kubernetes to ensure continuous integration",
+              "source_text": "using",
+              "confidence": 0.84
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.68
+          },
+          {
+            "kind": "leaf",
+            "id": "req-013-component-02",
+            "concept": {
+              "name": "kubernetes",
+              "canonical_id": "kubernetes",
+              "family": "hard_skill",
+              "source_text": "Kubernetes",
+              "confidence": 0.68
+            },
+            "expectation": {
+              "kind": "practical_use",
+              "qualifier": "lement DevOps practices using tools like Docker, Kubernetes to ensure continuous integration",
+              "source_text": "using",
+              "confidence": 0.84
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.68
+          },
+          {
+            "kind": "leaf",
+            "id": "req-013-component-03",
+            "concept": {
+              "name": "ci/cd",
+              "canonical_id": "ci/cd",
+              "family": "hard_skill",
+              "source_text": "continuous integration",
+              "confidence": 0.68
+            },
+            "expectation": {
+              "kind": "practical_use",
+              "qualifier": "lement DevOps practices using tools like Docker, Kubernetes to ensure continuous integration",
+              "source_text": "using",
+              "confidence": 0.84
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.68
+          }
+        ],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.955168
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-014",
+      "source": {
+        "original_text": "Develop DevOps scripts for automation and monitoring.",
+        "source_start": 2510,
+        "source_end": 2563,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.76,
+            "source_text": "Develop"
+          },
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.955168,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "technical_skill",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-014-component-01",
+        "concept": {
+          "name": "monitoring",
+          "canonical_id": "scanner:monitoring",
+          "family": "technical_skill",
+          "source_text": "monitoring",
+          "confidence": 0.72
+        },
+        "expectation": {
+          "kind": "ability_to_perform",
+          "qualifier": "Develop DevOps scripts for automation and monitoring.",
+          "source_text": "Develop",
+          "confidence": 0.78
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.72
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": "scanner:monitoring",
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-015",
+      "source": {
+        "original_text": "Collaborate with cross-functional teams, conduct code reviews, and provide guidance on software design and best practices.",
+        "source_start": 2568,
+        "source_end": 2690,
+        "section": {
+          "title": "What You\u2019ll Do",
+          "purpose": "candidate_responsibilities",
+          "confidence": 0.82,
+          "source_start": 1383,
+          "source_end": 2692
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.76,
+            "source_text": "Collaborate"
+          },
+          {
+            "kind": "section_context",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "What You\u2019ll Do"
+          }
+        ],
+        "extraction_confidence": 0.955168,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.574,
+      "importance_evidence": [
+        {
+          "kind": "section_context",
+          "interpretation": "required",
+          "source_text": "What You\u2019ll Do",
+          "confidence": 0.82
+        }
+      ],
+      "family": "behavioral",
+      "weight": 1,
+      "expression": {
+        "kind": "all",
+        "id": "req-015-all-3",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "req-015-component-01",
+            "concept": {
+              "name": "collaboration",
+              "canonical_id": "collaboration",
+              "family": "responsibility",
+              "source_text": "Collaborate",
+              "confidence": 0.68
+            },
+            "expectation": {
+              "kind": "ability_to_perform",
+              "qualifier": "de guidance on software design and best practices.",
+              "source_text": "design",
+              "confidence": 0.78
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.68
+          },
+          {
+            "kind": "leaf",
+            "id": "req-015-component-02",
+            "concept": {
+              "name": "code review",
+              "canonical_id": "code review",
+              "family": "responsibility",
+              "source_text": "code reviews",
+              "confidence": 0.68
+            },
+            "expectation": {
+              "kind": "ability_to_perform",
+              "qualifier": "de guidance on software design and best practices.",
+              "source_text": "design",
+              "confidence": 0.78
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.68
+          }
+        ],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.955168
+      },
+      "classification": "job_responsibility",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-016",
+      "source": {
+        "original_text": "Bachelor\u2019s degree in computer science, Information Technology, or a related field (or equivalent work experience).",
+        "source_start": 2716,
+        "source_end": 2830,
+        "section": {
+          "title": "What You'll Bring",
+          "purpose": "unknown",
+          "confidence": 0.45,
+          "source_start": 2692,
+          "source_end": 4599
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "Bachelor\u2019s degree"
+          }
+        ],
+        "extraction_confidence": 0.82,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "unknown",
+      "importance_confidence": 0.45,
+      "importance_evidence": [],
+      "family": "education",
+      "weight": 1,
+      "expression": {
+        "kind": "all",
+        "id": "req-016-all",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "req-016-component-01",
+            "concept": {
+              "name": "Bachelor\u2019s degree",
+              "canonical_id": null,
+              "family": "education",
+              "source_text": "Bachelor\u2019s degree",
+              "confidence": 0.8859089612960815
+            },
+            "expectation": {
+              "kind": "knowledge",
+              "qualifier": "Bachelor\u2019s degree",
+              "source_text": "Bachelor\u2019s degree",
+              "confidence": 0.86
+            },
+            "constraints": [
+              {
+                "id": "req-016-component-01-degree",
+                "source_text": "Bachelor\u2019s",
+                "confidence": 0.9,
+                "kind": "degree",
+                "level": "bachelor",
+                "field_of_study": null
+              }
+            ],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.82
+          },
+          {
+            "kind": "leaf",
+            "id": "req-016-component-02",
+            "concept": {
+              "name": "computer science, Information Technology, or a related field",
+              "canonical_id": null,
+              "family": "education",
+              "source_text": "computer science, Information Technology, or a related field",
+              "confidence": 0.9186277985572815
+            },
+            "expectation": {
+              "kind": "knowledge",
+              "qualifier": "computer science, Information Technology, or a related field",
+              "source_text": "computer science, Information Technology, or a related field",
+              "confidence": 0.86
+            },
+            "constraints": [
+              {
+                "id": "req-016-component-02-degree",
+                "source_text": "Bachelor\u2019s",
+                "confidence": 0.9,
+                "kind": "degree",
+                "level": "bachelor",
+                "field_of_study": null
+              }
+            ],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.82
+          }
+        ],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.82
+      },
+      "classification": "candidate_requirement",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-017",
+      "source": {
+        "original_text": "Strong coding skills with proficiency in Python and Javascript",
+        "source_start": 2942,
+        "source_end": 3004,
+        "section": {
+          "title": "What You'll Bring",
+          "purpose": "unknown",
+          "confidence": 0.45,
+          "source_start": 2692,
+          "source_end": 4599
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "Strong coding skills"
+          }
+        ],
+        "extraction_confidence": 0.82,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "unknown",
+      "importance_confidence": 0.45,
+      "importance_evidence": [],
+      "family": "technical_skill",
+      "weight": 1,
+      "expression": {
+        "kind": "all",
+        "id": "req-017-all-3",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "req-017-component-01",
+            "concept": {
+              "name": "python",
+              "canonical_id": "python",
+              "family": "hard_skill",
+              "source_text": "Python",
+              "confidence": 0.7007819414138794
+            },
+            "expectation": {
+              "kind": "proficiency",
+              "qualifier": "rong coding skills with proficiency in Python and Javascript",
+              "source_text": "proficiency",
+              "confidence": 0.92
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.7007819414138794
+          },
+          {
+            "kind": "leaf",
+            "id": "req-017-component-02",
+            "concept": {
+              "name": "javascript",
+              "canonical_id": "javascript",
+              "family": "hard_skill",
+              "source_text": "Javascript",
+              "confidence": 0.7160513401031494
+            },
+            "expectation": {
+              "kind": "proficiency",
+              "qualifier": "rong coding skills with proficiency in Python and Javascript",
+              "source_text": "proficiency",
+              "confidence": 0.92
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.7160513401031494
+          }
+        ],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.82
+      },
+      "classification": "candidate_requirement",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-018",
+      "source": {
+        "original_text": "Experience with API frameworks both stateless and stateful such as Fast API, Django",
+        "source_start": 3009,
+        "source_end": 3092,
+        "section": {
+          "title": "What You'll Bring",
+          "purpose": "unknown",
+          "confidence": 0.45,
+          "source_start": 2692,
+          "source_end": 4599
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "Experience with"
+          }
+        ],
+        "extraction_confidence": 0.82,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "unknown",
+      "importance_confidence": 0.45,
+      "importance_evidence": [],
+      "family": "technical_skill",
+      "weight": 1,
+      "expression": {
+        "kind": "examples",
+        "id": "req-018-examples",
+        "subject": {
+          "kind": "leaf",
+          "id": "req-018-component-01",
+          "concept": {
+            "name": "API frameworks both stateless and stateful",
+            "canonical_id": "scanner:umbrella_api_frameworks_both_stateless_and_stateful",
+            "family": "hard_skill",
+            "source_text": "API frameworks both stateless and stateful",
+            "confidence": 0.6399092042446137
+          },
+          "expectation": {
+            "kind": "prior_experience",
+            "qualifier": "Experience with API frameworks both stateless and stateful such as Fast AP",
+            "source_text": "Experience",
+            "confidence": 0.9
+          },
+          "constraints": [],
+          "modifiers": {
+            "optional": false,
+            "list_semantics": "unknown",
+            "scope": null
+          },
+          "confidence": 0.6399092042446137
+        },
+        "examples": [
+          {
+            "kind": "leaf",
+            "id": "req-018-component-02",
+            "concept": {
+              "name": "fastapi",
+              "canonical_id": "fastapi",
+              "family": "hard_skill",
+              "source_text": "Fast API",
+              "confidence": 0.5998184084892273
+            },
+            "expectation": {
+              "kind": "prior_experience",
+              "qualifier": "Experience with API frameworks both stateless and stateful such as Fast AP",
+              "source_text": "Experience",
+              "confidence": 0.9
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": true,
+              "list_semantics": "examples",
+              "scope": null
+            },
+            "confidence": 0.5998184084892273
+          },
+          {
+            "kind": "leaf",
+            "id": "req-018-component-03",
+            "concept": {
+              "name": "django",
+              "canonical_id": "django",
+              "family": "hard_skill",
+              "source_text": "Django",
+              "confidence": 0.68
+            },
+            "expectation": {
+              "kind": "prior_experience",
+              "qualifier": "Experience with API frameworks both stateless and stateful such as Fast AP",
+              "source_text": "Experience",
+              "confidence": 0.9
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": true,
+              "list_semantics": "examples",
+              "scope": null
+            },
+            "confidence": 0.68
+          }
+        ],
+        "min_supporting_examples": 2,
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "examples",
+          "scope": null
+        },
+        "confidence": 0.82
+      },
+      "classification": "candidate_requirement",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-019",
+      "source": {
+        "original_text": "Proficient in cloud platforms, specifically AWS, Databricks and Azure",
+        "source_start": 3097,
+        "source_end": 3166,
+        "section": {
+          "title": "What You'll Bring",
+          "purpose": "unknown",
+          "confidence": 0.45,
+          "source_start": 2692,
+          "source_end": 4599
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "Proficient in"
+          }
+        ],
+        "extraction_confidence": 0.82,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "unknown",
+      "importance_confidence": 0.45,
+      "importance_evidence": [],
+      "family": "technical_skill",
+      "weight": 1,
+      "expression": {
+        "kind": "all",
+        "id": "req-019-all-3",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "req-019-component-01",
+            "concept": {
+              "name": "aws",
+              "canonical_id": "aws",
+              "family": "hard_skill",
+              "source_text": "AWS",
+              "confidence": 0.68
+            },
+            "expectation": {
+              "kind": "proficiency",
+              "qualifier": "Proficient in cloud platforms, specifically AWS, Databricks and Azure",
+              "source_text": "Proficient",
+              "confidence": 0.92
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.68
+          },
+          {
+            "kind": "leaf",
+            "id": "req-019-component-02",
+            "concept": {
+              "name": "azure",
+              "canonical_id": "azure",
+              "family": "hard_skill",
+              "source_text": "Azure",
+              "confidence": 0.68
+            },
+            "expectation": {
+              "kind": "proficiency",
+              "qualifier": "Proficient in cloud platforms, specifically AWS, Databricks and Azure",
+              "source_text": "Proficient",
+              "confidence": 0.92
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.68
+          }
+        ],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.82
+      },
+      "classification": "candidate_requirement",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-020",
+      "source": {
+        "original_text": "Proficient in Infra-as-Code, esp. focused on developing Terraform scripts and Cloudformation",
+        "source_start": 3171,
+        "source_end": 3263,
+        "section": {
+          "title": "What You'll Bring",
+          "purpose": "unknown",
+          "confidence": 0.45,
+          "source_start": 2692,
+          "source_end": 4599
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "Proficient in"
+          }
+        ],
+        "extraction_confidence": 0.82,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "unknown",
+      "importance_confidence": 0.45,
+      "importance_evidence": [],
+      "family": "experience",
+      "weight": 1,
+      "expression": {
+        "kind": "all",
+        "id": "req-020-all-3",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "req-020-component-01",
+            "concept": {
+              "name": "terraform",
+              "canonical_id": "terraform",
+              "family": "hard_skill",
+              "source_text": "Terraform",
+              "confidence": 0.68
+            },
+            "expectation": {
+              "kind": "proficiency",
+              "qualifier": "Proficient in Infra-as-Code, esp. focused on developing Terraform scripts",
+              "source_text": "Proficient",
+              "confidence": 0.92
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.68
+          },
+          {
+            "kind": "leaf",
+            "id": "req-020-component-02",
+            "concept": {
+              "name": "Cloudformation",
+              "canonical_id": null,
+              "family": "experience",
+              "source_text": "Cloudformation",
+              "confidence": 0.6130838394165039
+            },
+            "expectation": {
+              "kind": "proficiency",
+              "qualifier": "Proficient in Infra-as-Code, esp. focused on developing Terraform scripts",
+              "source_text": "Proficient",
+              "confidence": 0.92
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.6130838394165039
+          }
+        ],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.82
+      },
+      "classification": "candidate_requirement",
+      "concept_group_id": "terraform",
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-021",
+      "source": {
+        "original_text": "Experience in production deployments involving thousands of users, esp with capabilities like Redis, Vector Search, etc.",
+        "source_start": 3793,
+        "source_end": 3913,
+        "section": {
+          "title": "What You'll Bring",
+          "purpose": "unknown",
+          "confidence": 0.45,
+          "source_start": 2692,
+          "source_end": 4599
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "Experience in"
+          }
+        ],
+        "extraction_confidence": 0.82,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "unknown",
+      "importance_confidence": 0.45,
+      "importance_evidence": [],
+      "family": "technical_skill",
+      "weight": 1,
+      "expression": {
+        "kind": "all",
+        "id": "req-021-all-3",
+        "children": [
+          {
+            "kind": "leaf",
+            "id": "req-021-component-01",
+            "concept": {
+              "name": "redis",
+              "canonical_id": "redis",
+              "family": "hard_skill",
+              "source_text": "Redis",
+              "confidence": 0.7479652762413025
+            },
+            "expectation": {
+              "kind": "prior_experience",
+              "qualifier": "Experience in production deployments involving thousands of users, esp wit",
+              "source_text": "Experience",
+              "confidence": 0.9
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.7479652762413025
+          },
+          {
+            "kind": "leaf",
+            "id": "req-021-component-02",
+            "concept": {
+              "name": "Vector Search",
+              "canonical_id": null,
+              "family": "technical_skill",
+              "source_text": "Vector Search",
+              "confidence": 0.8695698380470276
+            },
+            "expectation": {
+              "kind": "prior_experience",
+              "qualifier": "Experience in production deployments involving thousands of users, esp wit",
+              "source_text": "Experience",
+              "confidence": 0.9
+            },
+            "constraints": [],
+            "modifiers": {
+              "optional": false,
+              "list_semantics": "unknown",
+              "scope": null
+            },
+            "confidence": 0.82
+          }
+        ],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.82
+      },
+      "classification": "candidate_requirement",
+      "concept_group_id": "redis",
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-022",
+      "source": {
+        "original_text": "Strong communication skills, with the ability to effectively convey complex technical concepts to a diverse audience.",
+        "source_start": 4203,
+        "source_end": 4320,
+        "section": {
+          "title": "What You'll Bring",
+          "purpose": "unknown",
+          "confidence": 0.45,
+          "source_start": 2692,
+          "source_end": 4599
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "Strong communication skills"
+          }
+        ],
+        "extraction_confidence": 0.82,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "unknown",
+      "importance_confidence": 0.78,
+      "importance_evidence": [
+        {
+          "kind": "sentence_classifier",
+          "interpretation": "unknown",
+          "source_text": "communication skills",
+          "confidence": 0.78
+        }
+      ],
+      "family": "technical_skill",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-022-component-01",
+        "concept": {
+          "name": "communication skills",
+          "canonical_id": null,
+          "family": "technical_skill",
+          "source_text": "communication skills",
+          "confidence": 0.5646568536758423
+        },
+        "expectation": {
+          "kind": "ability_to_perform",
+          "qualifier": "Strong communication skills, with the ability to effectively convey complex technical conce",
+          "source_text": "communication skills",
+          "confidence": 0.78
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.5646568536758423
+      },
+      "classification": "candidate_requirement",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-023",
+      "source": {
+        "original_text": "Experience of SDLC and best practices while development",
+        "source_start": 4325,
+        "source_end": 4380,
+        "section": {
+          "title": "What You'll Bring",
+          "purpose": "unknown",
+          "confidence": 0.45,
+          "source_start": 2692,
+          "source_end": 4599
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "Experience of"
+          }
+        ],
+        "extraction_confidence": 0.82,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "unknown",
+      "importance_confidence": 0.45,
+      "importance_evidence": [],
+      "family": "other",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-023-component-01",
+        "concept": {
+          "name": "Experience of SDLC and best practices while development",
+          "canonical_id": null,
+          "family": "other",
+          "source_text": "Experience of SDLC and best practices while development",
+          "confidence": 0.38
+        },
+        "expectation": {
+          "kind": "prior_experience",
+          "qualifier": "Experience of SDLC and best practices while development",
+          "source_text": "Experience",
+          "confidence": 0.9
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.38
+      },
+      "classification": "candidate_requirement",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-024",
+      "source": {
+        "original_text": "Experience with Agile methodology for continuous product development and delivery",
+        "source_start": 4385,
+        "source_end": 4466,
+        "section": {
+          "title": "What You'll Bring",
+          "purpose": "unknown",
+          "confidence": 0.45,
+          "source_start": 2692,
+          "source_end": 4599
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.82,
+            "source_text": "Experience with"
+          }
+        ],
+        "extraction_confidence": 0.82,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "unknown",
+      "importance_confidence": 0.45,
+      "importance_evidence": [],
+      "family": "responsibility",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-024-component-01",
+        "concept": {
+          "name": "agile",
+          "canonical_id": "agile",
+          "family": "responsibility",
+          "source_text": "Agile",
+          "confidence": 0.5617214441299438
+        },
+        "expectation": {
+          "kind": "prior_experience",
+          "qualifier": "Experience with Agile methodology for continuous product development and d",
+          "source_text": "Experience",
+          "confidence": 0.9
+        },
+        "constraints": [],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.5617214441299438
+      },
+      "classification": "candidate_requirement",
+      "concept_group_id": "agile",
+      "contextual_modifiers": []
+    },
+    {
+      "id": "req-025",
+      "source": {
+        "original_text": "Candidates must possess or be able to obtain work authorization for their intended country of employment.",
+        "source_start": 7412,
+        "source_end": 7517,
+        "section": {
+          "title": "To complete your application",
+          "purpose": "unknown",
+          "confidence": 0.45,
+          "source_start": 7382,
+          "source_end": 7661
+        },
+        "candidate_signals": [
+          {
+            "kind": "candidate_directed_language",
+            "polarity": "supports",
+            "confidence": 0.9,
+            "source_text": "Candidates must possess"
+          },
+          {
+            "kind": "sentence_classifier",
+            "polarity": "supports",
+            "confidence": 0.88,
+            "source_text": "work authorization"
+          }
+        ],
+        "extraction_confidence": 0.9,
+        "extractor_version": "fastino/gliner2.5-small-v1@cab1bddfd30fda7b803a4691c41f90378a2d517a+gliner2.5-structured-v11"
+      },
+      "importance": "required",
+      "importance_confidence": 0.94,
+      "importance_evidence": [
+        {
+          "kind": "explicit_required",
+          "interpretation": "required",
+          "source_text": "must",
+          "confidence": 0.94
+        }
+      ],
+      "family": "eligibility",
+      "weight": 1,
+      "expression": {
+        "kind": "leaf",
+        "id": "req-025-component-01",
+        "concept": {
+          "name": "work authorization for their intended country of employment",
+          "canonical_id": null,
+          "family": "certification",
+          "source_text": "work authorization for their intended country of employment",
+          "confidence": 0.6791527271270752
+        },
+        "expectation": {
+          "kind": "ability_to_perform",
+          "qualifier": "ates must possess or be able to obtain work authorization for their intended country of employm",
+          "source_text": "able to",
+          "confidence": 0.9
+        },
+        "constraints": [
+          {
+            "id": "req-025-component-01-certification",
+            "source_text": "work authorization for their intended country of employment",
+            "confidence": 0.6791527271270752,
+            "kind": "certification",
+            "name": "work authorization for their intended country of employment"
+          }
+        ],
+        "modifiers": {
+          "optional": false,
+          "list_semantics": "unknown",
+          "scope": null
+        },
+        "confidence": 0.6791527271270752
+      },
+      "classification": "candidate_requirement",
+      "concept_group_id": null,
+      "contextual_modifiers": []
+    }
+  ],
+  "warnings": [
+    "concept_spans_not_promoted:1206",
+    "concept_spans_not_promoted:2835",
+    "concept_spans_not_promoted:3268",
+    "concept_spans_not_promoted:3377",
+    "concept_spans_not_promoted:3514",
+    "concept_spans_not_promoted:3608",
+    "concept_spans_not_promoted:3918",
+    "concept_spans_not_promoted:4070",
+    "concept_spans_not_promoted:6919"
+  ]
+}

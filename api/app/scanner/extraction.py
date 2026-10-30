@@ -59,8 +59,13 @@ from app.services.requirement_extractor import (
 
 logger = logging.getLogger(__name__)
 
-SCANNER_EXTRACTOR_VERSION = "gliner2.5-structured-v11"
+SCANNER_EXTRACTOR_VERSION = "gliner2.5-structured-v12"
 _EXAMPLE_LIST_RE = re.compile(r"(?<!\w)(?:such\s+as|e\.g\.?|for\s+example)(?!\w)", re.I)
+_LIKE_EXAMPLE_RE = re.compile(
+    r"\b(?:patterns?|tools?|frameworks?|methods?|approaches?|technologies|platforms?|"
+    r"languages?|services?|libraries|providers)\s+(?P<marker>like)\b",
+    re.I,
+)
 _INCLUDING_LIST_RE = re.compile(r"\bincluding\b", re.I)
 _SCOPED_DOMAIN_RE = re.compile(
     r"\b(?P<head>(?:industry\s+)?(?:trends?|developments?|advances?|issues?|topics?|areas?|domains?|fields?|practices?))"
@@ -80,8 +85,10 @@ _CONCEPT_LABELS = frozenset(
     }
 )
 _BULLET_RE = re.compile(r"(?m)^[ \t]*[-*•▪‣][ \t]+")
+_NUMBERED_BULLET_RE = re.compile(r"(?m)^[ \t]*\d+[.)][ \t]+")
 _INDENTED_BULLET_RE = re.compile(r"(?m)^[ \t]{2,}(?=\S)")
 _SENTENCE_BOUNDARY_RE = re.compile(r"(?<=[.!?])[ \t\r\n]+(?=[A-Z0-9])")
+_ABBREVIATION_END_RE = re.compile(r"(?<!\w)(?:e\.g|i\.e|esp)\.$", re.I)
 _NORMALIZE_RE = re.compile(r"[^\w+#./-]+", re.UNICODE)
 
 _REQUIRED_RE = re.compile(
@@ -143,12 +150,12 @@ _CANDIDATE_JOB_ACTION_RE = re.compile(
     r"^\s*(?:as\s+(?:a|an|the)\s+[^,.;]{2,80},\s*)?"
     r"you(?:['’]ll|\s+will|\s+would)\s+"
     r"(?:assist|use|pair[- ]program|write|help|participate|design|build|"
-    r"develop|test|debug|investigate|maintain|operate|lead|own|collaborate|"
+    r"develop|deploy|test|debug|investigate|maintain|operate|lead|own|collaborate|"
     r"communicate|implement|create|work|contribute|support|deliver|manage)\b",
     re.I,
 )
 _CANDIDATE_CAPABILITY_RE = re.compile(
-    r"^\s*you\s+can\s+(?:assist|write|design|build|develop|test|debug|"
+    r"^\s*you\s+can\s+(?:assist|write|design|build|develop|deploy|test|debug|"
     r"investigate|maintain|operate|lead|collaborate|communicate|implement|"
     r"create|solve|manage)\b",
     re.I,
@@ -167,7 +174,7 @@ _DIRECTED_PATTERNS: tuple[tuple[re.Pattern[str], float], ...] = (
                 r"demonstrated\s+interest|willing\s+to|(?:bachelor(?:['’]s)?|master(?:['’]s)?|doctoral)\s+degree|"
                 r"certification\s+in|licensed\s+to)\b", re.I), 0.82),
     (re.compile(r"^\s*(?:assist|use|pair[- ]program|write|help|participate|design|"
-                r"build|develop|test|debug|investigate|maintain|operate|lead|own|"
+                r"build|develop|deploy|test|debug|investigate|maintain|operate|lead|own|"
                 r"collaborate|communicate|implement|create)\b", re.I), 0.76),
 )
 
@@ -187,7 +194,7 @@ _EXPECTATION_CUES: tuple[tuple[re.Pattern[str], ExpectationKind, float], ...] = 
     (re.compile(r"\bability\s+to\b|\bable\s+to\b|\bcapable\s+of\b", re.I), ExpectationKind.ABILITY_TO_PERFORM, 0.90),
     (re.compile(r"\b(?:use|using|integrat(?:e|ing))\b", re.I), ExpectationKind.PRACTICAL_USE, 0.84),
     (re.compile(r"\b(?:participate|pair[- ]program|attend)\b", re.I), ExpectationKind.PARTICIPATION, 0.86),
-    (re.compile(r"\b(?:write|build|design|develop|test|debug|investigate|maintain|implement|assist|help)\b", re.I), ExpectationKind.ABILITY_TO_PERFORM, 0.78),
+    (re.compile(r"\b(?:write|build|design|develop|deploy|test|debug|investigate|maintain|implement|assist|help)\b", re.I), ExpectationKind.ABILITY_TO_PERFORM, 0.78),
     (re.compile(r"\bcommunication\s+skills\b", re.I), ExpectationKind.ABILITY_TO_PERFORM, 0.78),
 )
 _CONTEXTUAL_MODIFIER_PATTERNS: tuple[tuple[ContextualModifierKind, re.Pattern[str], float], ...] = (
@@ -224,6 +231,11 @@ _DEGREE_RE = re.compile(
     r"bachelor(?:['’]s)?|bsc|b\.?s\.?|b\.?a\.?|undergraduate|associate(?:['’]s)?)\b",
     re.IGNORECASE,
 )
+_EQUIVALENT_EXPERIENCE_RE = re.compile(
+    r"\bequivalent\s+(?:(?:practical|professional|work|relevant)\s+)?experience\b|"
+    r"\bequivalent\s+combination\s+of\s+(?:education\s+and\s+)?experience\b",
+    re.I,
+)
 _LANGUAGE_RE = re.compile(r"\b(?:bilingual|fluent|proficient|native|conversational)\b", re.I)
 _LANGUAGE_NAMES = {"english", "french", "spanish", "german", "portuguese", "mandarin", "chinese", "arabic", "japanese"}
 _CUSTOM_TERMS: tuple[tuple[str, str, str], ...] = (
@@ -255,8 +267,6 @@ _CUSTOM_TERMS: tuple[tuple[str, str, str], ...] = (
     ("implementing with ai", "AI-assisted development", "technical_skill"),
     ("ai-assisted development", "AI-assisted development", "technical_skill"),
     ("ai tools", "AI tools", "technical_skill"),
-    ("genai", "GenAI", "technical_skill"),
-    ("ai", "AI-assisted development", "technical_skill"),
     ("containerization", "containerization", "technical_skill"),
     ("containerisation", "containerization", "technical_skill"),
     ("monitoring", "monitoring", "technical_skill"),
@@ -286,6 +296,18 @@ _CUSTOM_TERMS: tuple[tuple[str, str, str], ...] = (
 )
 _ACTION_LIST_RE = re.compile(r"\b(?:assist\s+in|help)\s+(?P<actions>[^.;]+?)\s+(?P<object>software\s+features?|bugs?|issues?)\b", re.I)
 _ACTION_WORD_RE = re.compile(r"\b(?:design(?:ing)?|cod(?:e|ing)|test(?:ing)?|debug(?:ging)?|investigat(?:e|ing)|reproduc(?:e|ing)|resolv(?:e|ing))\b", re.I)
+_PIPELINE_ACTION_TOKEN = r"(?:design|develop|deploy)(?:s|ed|ing)?"
+_PIPELINE_ACTION_LIST_RE = re.compile(
+    rf"\b(?P<actions>{_PIPELINE_ACTION_TOKEN}"
+    rf"(?:(?:\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+){_PIPELINE_ACTION_TOKEN})*)"
+    rf"\s+(?=(?:LLM|large\s+language\s+model)(?:[- ]based)?\s+pipelines?\b)",
+    re.I,
+)
+_PIPELINE_ACTION_RE = re.compile(rf"\b{_PIPELINE_ACTION_TOKEN}\b", re.I)
+_SCALABILITY_ATTRIBUTE_RE = re.compile(
+    r"\bscalable\b(?=.{0,80}\b(?:software|systems?|applications?)\b)",
+    re.I,
+)
 _ACTION_NAMES = {
     "design": "software feature design",
     "designing": "software feature design",
@@ -388,7 +410,10 @@ def _purpose_for_heading(value: str | None) -> tuple[SectionPurpose, float]:
     if normalized in {"what youll do", "responsibilities", "key responsibilities", "your responsibilities", "what you will do", "duties", "about the role"}:
         return SectionPurpose.CANDIDATE_RESPONSIBILITIES, 0.82 if normalized != "about the role" else 0.62
     if normalized in {
+        "what youll bring",
         "what you bring",
+        "what youll do",
+        "what you will do",
         "what you bring to the team",
         "qualifications",
         "qualifications and experience",
@@ -473,9 +498,28 @@ def _trimmed_range(source: str, start: int, end: int, *, strip_bullet: bool = Tr
         start += 1
         while start < end and source[start].isspace():
             start += 1
+    elif strip_bullet:
+        numbered_bullet = re.match(r"\d+[.)][ \t]+", source[start:end])
+        if numbered_bullet:
+            start += numbered_bullet.end()
     while end > start and source[end - 1].isspace():
         end -= 1
     return start, end
+
+
+def _continues_previous_line(source: str, position: int, lower_bound: int) -> bool:
+    previous_end = position - 1
+    previous_start = source.rfind("\n", lower_bound, previous_end) + 1
+    previous = source[previous_start:previous_end].rstrip()
+    if not previous.strip():
+        return False
+    return bool(
+        re.search(
+            r"(?:[,;:(/]|\b(?:and|or|with|including|like|e\.g\.?|i\.e\.?|esp\.))$",
+            previous,
+            re.I,
+        )
+    )
 
 
 def _sentence_ranges(source: str, section: _Section) -> list[_Sentence]:
@@ -487,7 +531,12 @@ def _sentence_ranges(source: str, section: _Section) -> list[_Sentence]:
             ),
             *(
                 match.start()
+                for match in _NUMBERED_BULLET_RE.finditer(source, section.content_start, section.end)
+            ),
+            *(
+                match.start()
                 for match in _INDENTED_BULLET_RE.finditer(source, section.content_start, section.end)
+                if not _continues_previous_line(source, match.start(), section.content_start)
             ),
         }
     )
@@ -499,6 +548,11 @@ def _sentence_ranges(source: str, section: _Section) -> list[_Sentence]:
         block = source[block_start:block_end]
         cursor = 0
         for boundary in _SENTENCE_BOUNDARY_RE.finditer(block):
+            prefix = block[: boundary.start()]
+            if _ABBREVIATION_END_RE.search(prefix):
+                continue
+            if prefix.count("(") > prefix.count(")"):
+                continue
             start, end = _trimmed_range(source, block_start + cursor, block_start + boundary.start())
             if start < end:
                 sentences.append(_Sentence(source[start:end], start, end, section))
@@ -514,6 +568,23 @@ def _all_sentences(source: str) -> list[_Sentence]:
     for section in _sections(source):
         result.extend(_sentence_ranges(source, section))
     return result
+
+
+def _example_marker(text: str) -> re.Match[str] | None:
+    matches = [
+        match
+        for pattern in (_EXAMPLE_LIST_RE, _LIKE_EXAMPLE_RE, _INCLUDING_LIST_RE)
+        if (match := pattern.search(text)) is not None
+    ]
+    return min(matches, key=lambda match: match.start("marker") if "marker" in match.re.groupindex else match.start()) if matches else None
+
+
+def _example_marker_start(marker: re.Match[str]) -> int:
+    return marker.start("marker") if "marker" in marker.re.groupindex else marker.start()
+
+
+def _example_marker_end(marker: re.Match[str]) -> int:
+    return marker.end("marker") if "marker" in marker.re.groupindex else marker.end()
 
 
 def _coerce_confidence(value: Any) -> float:
@@ -580,19 +651,47 @@ def _coerce_spans(source: str, raw: Mapping[str, Any] | Sequence[Any]) -> list[_
 
     spans = []
     for raw_span in raw:
-        label = getattr(raw_span, "label", None)
-        text = getattr(raw_span, "text", None)
-        start = getattr(raw_span, "start", None)
-        end = getattr(raw_span, "end", None)
-        confidence = getattr(raw_span, "confidence", 0.0)
+        if isinstance(raw_span, Mapping):
+            label = raw_span.get("label")
+            text = raw_span.get("text")
+            start = raw_span.get("start")
+            end = raw_span.get("end")
+            confidence = raw_span.get("confidence", raw_span.get("score", 0.0))
+        else:
+            label = getattr(raw_span, "label", None)
+            text = getattr(raw_span, "text", None)
+            start = getattr(raw_span, "start", None)
+            end = getattr(raw_span, "end", None)
+            confidence = getattr(raw_span, "confidence", 0.0)
         if not isinstance(label, str) or not isinstance(text, str):
             continue
-        if start is not None and end is not None:
-            try:
-                start, end = int(start), int(end)
-            except (TypeError, ValueError):
-                start = end = None
-        spans.append(_EntitySpan(label.casefold().replace("-", "_"), text, start, end, _coerce_confidence(confidence)))
+        try:
+            start, end = int(start), int(end)
+        except (TypeError, ValueError):
+            start = end = -1
+        if (
+            start < 0
+            or end <= start
+            or end > len(source)
+            or _normalize(source[start:end]) != _normalize(text)
+        ):
+            found_start, found_end = _find_span(source, text)
+            start, end = (
+                (found_start, found_end)
+                if found_start is not None and found_end is not None
+                else (None, None)
+            )
+        else:
+            text = source[start:end]
+        spans.append(
+            _EntitySpan(
+                label.casefold().replace("-", "_"),
+                source[start:end] if start is not None and end is not None else text.strip(),
+                start,
+                end,
+                _coerce_confidence(confidence),
+            )
+        )
     return spans
 
 
@@ -1010,6 +1109,71 @@ def _action_components(sentence: _Sentence, *, ignore_before: int = 0) -> list[_
     return components
 
 
+def _pipeline_delivery_components(
+    sentence: _Sentence,
+    *,
+    ignore_before: int = 0,
+) -> list[_Component]:
+    delivery_list = _PIPELINE_ACTION_LIST_RE.search(sentence.text)
+    if delivery_list is None:
+        return []
+    components: list[_Component] = []
+    for match in _PIPELINE_ACTION_RE.finditer(delivery_list.group("actions")):
+        start = delivery_list.start("actions") + match.start()
+        end = delivery_list.start("actions") + match.end()
+        if start < ignore_before:
+            continue
+        verb = match.group(0).casefold()
+        canonical = (
+            "pipeline design"
+            if verb.startswith("design")
+            else "pipeline development"
+            if verb.startswith("develop")
+            else "pipeline deployment"
+        )
+        components.append(
+            _Component(
+                concept=Concept(
+                    name=canonical,
+                    canonical_id=canonical,
+                    family="responsibility",
+                    source_text=match.group(0),
+                    confidence=0.82,
+                ),
+                start=sentence.start + start,
+                end=sentence.start + end,
+                label="pipeline_delivery_action",
+            )
+        )
+    return components
+
+
+def _qualified_semantic_components(
+    sentence: _Sentence,
+    *,
+    ignore_before: int = 0,
+) -> list[_Component]:
+    components: list[_Component] = []
+    for match in _SCALABILITY_ATTRIBUTE_RE.finditer(sentence.text):
+        if match.start() < ignore_before:
+            continue
+        components.append(
+            _Component(
+                concept=Concept(
+                    name="system scalability",
+                    canonical_id="system scalability",
+                    family="hard_skill",
+                    source_text=match.group(0),
+                    confidence=0.78,
+                ),
+                start=sentence.start + match.start(),
+                end=sentence.start + match.end(),
+                label="qualified_semantic_attribute",
+            )
+        )
+    return components
+
+
 def _derived_component(
     sentence: _Sentence,
     name: str,
@@ -1035,30 +1199,55 @@ def _derived_component(
 
 
 def _education_components(sentence: _Sentence, *, ignore_before: int = 0) -> list[_Component]:
-    """Extract the field alternatives from a post-secondary education phrase."""
+    """Extract fields from degree and post-secondary education phrases."""
 
-    match = re.search(
-        r"\bpost[- ]secondary\s+education\s+in\s+(?P<fields>.+?)"
-        r"(?:,?\s+or\s+equivalent\s+practical\s+experience|\.)",
-        sentence.text,
-        re.I,
+    text = sentence.text
+    post_secondary = re.search(r"\bpost[- ]secondary\s+education\s+in\s+", text, re.I)
+    if post_secondary is not None:
+        region_start = post_secondary.end()
+    else:
+        degree = _DEGREE_RE.search(text)
+        if degree is None:
+            return []
+        suffix = text[degree.end() :]
+        field_intro = re.match(r"\s+(?:degree\s+)?in\s+", suffix, re.I)
+        if field_intro is None:
+            field_intro = re.match(
+                r"\s+of\s+(?:arts|science|engineering|business\s+administration)\s+in\s+",
+                suffix,
+                re.I,
+            )
+        if field_intro is None:
+            return []
+        region_start = degree.end() + field_intro.end()
+
+    equivalent = _EQUIVALENT_EXPERIENCE_RE.search(text, region_start)
+    punctuation = re.search(r"[.!?;]", text[region_start:])
+    region_end = equivalent.start() if equivalent is not None else (
+        region_start + punctuation.start() if punctuation is not None else len(text)
     )
-    if match is None:
+    region = text[region_start:region_end].rstrip(" \t,:;()")
+    if not region:
         return []
-    region = match.group("fields")
+
     components: list[_Component] = []
     cursor = 0
     for part in re.split(r",|\bor\b", region, flags=re.I):
-        value = part.strip(" \t,:;()")
-        value = re.sub(r"^(?:a|an)\s+", "", value, flags=re.I)
-        if not value:
-            continue
         local = region.casefold().find(part.casefold(), cursor)
         if local < 0:
             continue
         cursor = local + len(part)
-        leading = len(part) - len(part.lstrip())
-        start = sentence.start + match.start("fields") + local + leading
+        left = len(part) - len(part.lstrip(" \t,:;()"))
+        right = len(part.rstrip(" \t,:;()"))
+        value = part[left:right]
+        article = re.match(r"(?:a|an)\s+", value, re.I)
+        if article is not None:
+            left += article.end()
+            value = value[article.end() :]
+        value = value.strip()
+        if not value:
+            continue
+        start = sentence.start + region_start + local + left
         end = start + len(value)
         if start < sentence.start + ignore_before:
             continue
@@ -1183,6 +1372,8 @@ def _components_for(sentence: _Sentence, spans: Sequence[_EntitySpan]) -> list[_
     ]
     components = [
         *_action_components(sentence, ignore_before=ignore_before),
+        *_pipeline_delivery_components(sentence, ignore_before=ignore_before),
+        *_qualified_semantic_components(sentence, ignore_before=ignore_before),
         *_education_components(sentence, ignore_before=ignore_before),
         *_compound_behavior_components(sentence),
     ]
@@ -1271,7 +1462,7 @@ def _components_for(sentence: _Sentence, spans: Sequence[_EntitySpan]) -> list[_
                     name=fallback_text,
                     family=family,
                     source_text=fallback_text,
-                    confidence=0.38,
+                    confidence=0.25,
                 ),
                 start=sentence.start + fallback_start,
                 end=sentence.end,
@@ -1429,6 +1620,34 @@ def _expectation_for(sentence: _Sentence, component: _Component) -> Expectation:
     for pattern, kind, confidence in _EXPECTATION_CUES:
         for match in pattern.finditer(sentence.text):
             cues.append((match.start(), match.end(), kind, confidence, match.group(0)))
+    if component.concept.name in {
+        "software development lifecycle",
+        "requirements translation",
+        "technical execution",
+        "data-driven decision making",
+        "communication",
+        "ownership",
+        "system scalability",
+        "distributed systems",
+        "product outcomes",
+        "code quality",
+        "deadline adherence",
+        "resource allocation",
+        "pipeline design",
+        "pipeline development",
+        "pipeline deployment",
+    }:
+        cue = (
+            min(cues, key=lambda item: min(abs(relative_start - item[0]), abs(relative_start - item[1])))
+            if cues
+            else None
+        )
+        return Expectation(
+            kind=cue[2] if cue else ExpectationKind.ABILITY_TO_PERFORM,
+            qualifier=sentence.text[:500],
+            source_text=cue[4] if cue else sentence.text,
+            confidence=cue[3] if cue else 0.58,
+        )
     if cues:
         cue = min(cues, key=lambda item: min(abs(relative_start - item[0]), abs(relative_start - item[1])))
         qualifier = sentence.text[max(0, cue[0] - 24) : min(len(sentence.text), cue[1] + 64)].strip()
@@ -1436,6 +1655,7 @@ def _expectation_for(sentence: _Sentence, component: _Component) -> Expectation:
     if component.concept.family == "responsibility":
         return Expectation(
             kind=ExpectationKind.ABILITY_TO_PERFORM,
+            qualifier=sentence.text[:500],
             source_text=sentence.text,
             confidence=0.58,
         )
@@ -1557,6 +1777,11 @@ def _constraint_for(sentence: _Sentence, component: _Component, node_id: str) ->
                 id=f"{node_id}-degree",
                 kind="degree",
                 level=level,
+                field_of_study=(
+                    component.concept.name
+                    if component.concept.name.casefold() != "education degree"
+                    else None
+                ),
                 source_text=degree.group(0),
                 confidence=0.90,
             )
@@ -1689,7 +1914,7 @@ def _relation_tree(
     if len(component_nodes) == 1:
         return component_nodes[0]
     explicit_one_of = bool(re.search(r"\b(?:at\s+least\s+one|one\s+of|either)\b", sentence.text, re.I))
-    has_example_marker = _EXAMPLE_LIST_RE.search(sentence.text) is not None
+    has_example_marker = _example_marker(sentence.text) is not None
     if explicit_one_of:
         return AnyExpression(
             kind="any",
@@ -1835,6 +2060,11 @@ def _requirement_family(sentence: _Sentence, components: Sequence[_Component]) -
         return RequirementFamily.EDUCATION
     if "experience" in families:
         return RequirementFamily.EXPERIENCE
+    if (
+        "responsibility" in families
+        and sentence.section.purpose is SectionPurpose.CANDIDATE_RESPONSIBILITIES
+    ):
+        return RequirementFamily.RESPONSIBILITY
     if "technical_skill" in families or "hard_skill" in families:
         return RequirementFamily.TECHNICAL_SKILL
     if "behavioral" in families or any(word in sentence.text.casefold() for word in ("communication", "collaborat", "curiosity", "interest")):
@@ -1896,7 +2126,7 @@ def _example_subject_component(
     marker: re.Match[str],
     examples: Sequence[_Component],
 ) -> _Component | None:
-    marker_start = marker.start()
+    marker_start = _example_marker_start(marker)
     cue_ends = [
         match.end()
         for pattern, _kind, _confidence in _EXPECTATION_CUES
@@ -1943,10 +2173,11 @@ def _examples_expression(
     requirement_id: str,
     confidence: float,
 ) -> tuple[ExpressionNode, list[_Component]] | None:
-    marker = _EXAMPLE_LIST_RE.search(sentence.text) or _INCLUDING_LIST_RE.search(sentence.text)
+    marker = _example_marker(sentence.text)
     if marker is None or re.search(r"\b(?:at\s+least\s+one|one\s+of|either)\b", sentence.text, re.I):
         return None
-    marker_end = sentence.start + marker.end()
+    marker_start = sentence.start + _example_marker_start(marker)
+    marker_end = sentence.start + _example_marker_end(marker)
     example_components = [item for item in components if item.start >= marker_end]
     if not example_components:
         return None
@@ -1956,7 +2187,7 @@ def _examples_expression(
     subject_candidates = [
         item
         for item in components
-        if item.end <= sentence.start + marker.start()
+        if item.end <= marker_start
         and item.start >= subject_component.start
         and not any(item.start < example.end and item.end > example.start for example in example_components)
     ]
@@ -1969,7 +2200,7 @@ def _examples_expression(
     leading_components = [
         item
         for item in components
-        if item.end <= sentence.start + marker.start()
+        if item.end <= marker_start
         and not (
             item.start < subject_component.end
             and item.end > subject_component.start
@@ -1977,10 +2208,72 @@ def _examples_expression(
     ]
     next_index = len(leading_components) + 1
     subject_node = _component_node(sentence, subject_component, requirement_id, next_index, confidence)
-    example_nodes = [
-        _component_node(sentence, item, requirement_id, next_index + index, confidence, is_example=True)
-        for index, item in enumerate(example_components, start=1)
-    ]
+    nested_groups: dict[int, list[_Component]] = {}
+    for nested_marker in _EXAMPLE_LIST_RE.finditer(sentence.text):
+        if nested_marker.start() < _example_marker_end(marker):
+            continue
+        opening = sentence.text.rfind("(", _example_marker_end(marker), nested_marker.start())
+        closing = sentence.text.find(")", nested_marker.end())
+        if opening < 0 or closing < 0:
+            continue
+        parent_candidates = [
+            item
+            for item in example_components
+            if item.start >= marker_end and item.end <= sentence.start + opening
+        ]
+        nested_children = [
+            item
+            for item in example_components
+            if item.start >= sentence.start + nested_marker.end()
+            and item.end <= sentence.start + closing
+        ]
+        if parent_candidates and nested_children:
+            parent = max(parent_candidates, key=lambda item: (item.end, item.start))
+            nested_groups[id(parent)] = nested_children
+
+    nested_children = {id(child) for children in nested_groups.values() for child in children}
+    example_nodes: list[ExpressionNode] = []
+    node_index = next_index
+    for item in example_components:
+        if id(item) in nested_children:
+            continue
+        node_index += 1
+        item_node = _component_node(
+            sentence,
+            item,
+            requirement_id,
+            node_index,
+            confidence,
+            is_example=True,
+        )
+        children = nested_groups.get(id(item))
+        if children:
+            nested_nodes: list[ExpressionNode] = []
+            for child in children:
+                node_index += 1
+                nested_nodes.append(
+                    _component_node(
+                        sentence,
+                        child,
+                        requirement_id,
+                        node_index,
+                        confidence,
+                        is_example=True,
+                    )
+                )
+            example_nodes.append(
+                ExamplesExpression(
+                    kind="examples",
+                    id=f"{requirement_id}-nested-examples-{node_index}",
+                    subject=item_node,
+                    examples=nested_nodes,
+                    min_supporting_examples=1,
+                    modifiers=ExpressionModifiers(list_semantics="examples"),
+                    confidence=confidence,
+                )
+            )
+        else:
+            example_nodes.append(item_node)
     examples_expression = ExamplesExpression(
         kind="examples",
         id=f"{requirement_id}-examples",
@@ -2010,12 +2303,12 @@ def _examples_expression(
 
 
 def _equivalent_experience_component(sentence: _Sentence) -> _Component | None:
-    match = re.search(r"\bequivalent\s+practical\s+experience\b", sentence.text, re.I)
+    match = _EQUIVALENT_EXPERIENCE_RE.search(sentence.text)
     if match is None:
         return None
     return _derived_component(
         sentence,
-        "equivalent practical experience",
+        match.group(0),
         "experience",
         sentence.start + match.start(),
         sentence.start + match.end(),
@@ -2031,30 +2324,41 @@ def _education_expression(
 ) -> tuple[ExpressionNode, list[_Component]] | None:
     fields = _education_components(sentence)
     equivalent = _equivalent_experience_component(sentence)
-    if len(fields) < 2 or equivalent is None:
+    if len(fields) < 2 and equivalent is None:
         return None
     field_nodes = [
         _component_node(sentence, item, requirement_id, index, confidence)
         for index, item in enumerate(fields, start=1)
     ]
-    field_alternatives = AnyExpression(
-        kind="any",
-        id=f"{requirement_id}-education-any",
-        children=field_nodes,
-        modifiers=ExpressionModifiers(list_semantics="unknown"),
-        confidence=confidence,
-    )
-    equivalent_node = _component_node(sentence, equivalent, requirement_id, len(fields) + 1, confidence)
-    return (
-        AnyExpression(
+    field_alternatives: ExpressionNode | None
+    if not field_nodes:
+        field_alternatives = None
+    elif len(field_nodes) == 1:
+        field_alternatives = field_nodes[0]
+    else:
+        field_alternatives = AnyExpression(
             kind="any",
-            id=f"{requirement_id}-education-or-experience",
-            children=[field_alternatives, equivalent_node],
+            id=f"{requirement_id}-education-any",
+            children=field_nodes,
             modifiers=ExpressionModifiers(list_semantics="unknown"),
             confidence=confidence,
-        ),
-        [*fields, equivalent],
-    )
+        )
+
+    if equivalent is None:
+        return field_alternatives, fields
+    equivalent_node = _component_node(sentence, equivalent, requirement_id, len(fields) + 1, confidence)
+    choices = [node for node in (field_alternatives, equivalent_node) if node is not None]
+    if len(choices) == 1:
+        expression = choices[0]
+    else:
+        expression = AnyExpression(
+            kind="any",
+            id=f"{requirement_id}-education-or-experience",
+            children=choices,
+            modifiers=ExpressionModifiers(list_semantics="unknown"),
+            confidence=confidence,
+        )
+    return expression, [*fields, equivalent]
 
 
 def _concept_group_id(components: Sequence[_Component]) -> str | None:
@@ -2066,9 +2370,17 @@ def _concept_group_id(components: Sequence[_Component]) -> str | None:
     return next(iter(canonical_ids)) if len(canonical_ids) == 1 else None
 
 
-def _build_requirement(sentence: _Sentence, spans: Sequence[_EntitySpan], index: int, version: str, confidence: float, signals: list[CandidateFacingSignal]) -> Requirement:
+def _build_requirement(
+    sentence: _Sentence,
+    spans: Sequence[_EntitySpan],
+    index: int,
+    version: str,
+    confidence: float,
+    signals: list[CandidateFacingSignal],
+    components: Sequence[_Component] | None = None,
+) -> Requirement:
     requirement_id = f"req-{index:03d}"
-    components = list(_components_for(sentence, spans))
+    components = list(components if components is not None else _components_for(sentence, spans))
     education_result = _education_expression(sentence, requirement_id, confidence)
     if education_result is not None:
         expression, family_components = education_result
@@ -2143,7 +2455,20 @@ def extract_requirements_from_entities(
             if any(span.label in _CONCEPT_LABELS and _overlaps(span, sentence) for span in spans):
                 warnings.append(f"concept_spans_not_promoted:{sentence.start}")
             continue
-        requirements.append(_build_requirement(sentence, spans, len(requirements) + 1, extractor_version, confidence, signals))
+        components = _components_for(sentence, spans)
+        if any(component.label == "derived_source_phrase" for component in components):
+            warnings.append(f"uncertain_concept_fallback:{sentence.start}")
+        requirements.append(
+            _build_requirement(
+                sentence,
+                spans,
+                len(requirements) + 1,
+                extractor_version,
+                confidence,
+                signals,
+                components,
+            )
+        )
     return RequirementExtraction(
         status="evaluated",
         source_hash=hashlib.sha256(source.encode("utf-8")).hexdigest(),

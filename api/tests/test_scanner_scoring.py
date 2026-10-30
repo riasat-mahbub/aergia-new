@@ -234,6 +234,50 @@ def test_any_uses_best_complete_alternative_without_penalizing_other_options() -
     assert summary.scorable_fraction == 1.0
 
 
+def test_any_partial_composite_alternative_does_not_claim_full_scorable_coverage() -> None:
+    language_and_delivery = AllExpression(
+        kind="all",
+        id="python-delivery",
+        confidence=0.9,
+        children=[_leaf("python", "Python"), _leaf("deployment", "production deployment")],
+    )
+    expression = AnyExpression(
+        kind="any",
+        id="language-and-delivery-choice",
+        confidence=0.9,
+        children=[language_and_delivery, _leaf("java", "Java")],
+    )
+    requirement = _requirement("language-and-delivery", expression)
+    partial_alternative = ExpressionEvaluation(
+        node_id=language_and_delivery.id,
+        status=EvidenceStatus.PARTIAL,
+        mandatory_total=2,
+        mandatory_supported=1,
+        children=[
+            _leaf_result(language_and_delivery.children[0], EvidenceStatus.SUPPORTED),
+            _leaf_result(language_and_delivery.children[1], EvidenceStatus.UNVERIFIABLE),
+        ],
+    )
+    evaluation = ExpressionEvaluation(
+        node_id=expression.id,
+        status=EvidenceStatus.PARTIAL,
+        mandatory_total=1,
+        mandatory_supported=0,
+        children=[
+            partial_alternative,
+            _leaf_result(expression.children[1], EvidenceStatus.NOT_EVIDENCED),
+        ],
+    )
+
+    summary = score_semantic_analysis(_semantic([requirement], [evaluation]), [requirement])
+
+    # The first alternative is fully supported only on its scorable half. The
+    # unassessable deployment component must remain in the ANY denominator.
+    assert summary.evidence_scorable_fraction == 0.75
+    assert summary.unverifiable_component_count == 1
+    assert summary.status is ScoreStatus.AVAILABLE
+
+
 def test_optional_components_are_excluded_from_mandatory_score() -> None:
     required = _leaf("python", "Python")
     optional = _leaf("ruby", "Ruby", optional=True)

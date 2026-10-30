@@ -50,15 +50,53 @@ from app.scanner.skills import find_skill, is_known_skill
 _DASHES = str.maketrans({char: "-" for char in "‐‑‒–—―−﹘﹣－"})
 _WORD_RE = re.compile(r"[a-z0-9+#./-]+", re.I)
 _PREDICATE_ACTION_RE = re.compile(
-    r"\b(?:built|build|developed|develop|wrote|write|implemented|implement|shipped|"
-    r"delivered|created|maintained|deployed|provisioned|extended|diagnosed|investigated|"
-    r"resolved|tested|used|integrated|designed|led|participated|collaborated|"
-    r"contributed|configured|authored|co-authored|documented|documenting|published|"
-    r"worked|partnered|automated)\b",
+    r"\b(?:build|built|develop|developed|write|wrote|implement|implemented|ship|shipped|"
+    r"deliver|delivered|create|created|maintain|maintained|deploy|deployed|provision|"
+    r"provisioned|extend|extended|diagnose|diagnosed|investigate|investigated|resolve|"
+    r"resolved|test|tested|use|used|integrate|integrated|design|designed|lead|led|"
+    r"participate|participated|collaborate|collaborated|contribute|contributed|configure|"
+    r"configured|author|authored|document|documented|publish|published|work|worked|"
+    r"partner|partnered|automate|automated|translat\w*|convert\w*|map\w*|refin\w*|"
+    r"transform\w*|interpret\w*|communicat\w*|convey\w*|explain\w*|present\w*|"
+    r"analy[sz]\w*|inform\w*|guide\w*|coordinate\w*|facilitat\w*|recommend\w*|"
+    r"prioriti[sz]\w*|assess\w*|evaluat\w*|measure\w*|gather\w*|elicit\w*|"
+    r"own\w*|manage\w*|mentor\w*|spearhead\w*)\b",
+    re.I,
+)
+_NON_CANDIDATE_ACTIVITY_RE = re.compile(
+    r"\b(?:was|were|is|are|has\s+been|have\s+been)\s+"
+    r"(?:listed|mentioned|required|requested|preferred|sought|included|specified|expected|"
+    r"taught|covered)\b|"
+    r"\b(?:job|role|position|posting|course|curriculum|syllabus|outline|requirement|"
+    r"qualification)\b.{0,70}\b(?:requires?|required|requests?|requested|prefers?|preferred|"
+    r"seeks?|sought|lists?|listed|mentions?|mentioned|includes?|included|teaches?|taught|"
+    r"covers?|covered)\b",
+    re.I,
+)
+_NEGATION_RE = re.compile(
+    r"\b(?:never|without|did\s+not|didn't|does\s+not|doesn't|do\s+not|don't|"
+    r"was\s+not|wasn't|were\s+not|weren't|has\s+not|hasn't|have\s+not|haven't|"
+    r"had\s+not|hadn't|not\s+yet|failed\s+to)\b",
+    re.I,
+)
+_FUTURE_INTENT_RE = re.compile(
+    r"\b(?:plan(?:s|ned|ning)?|intend(?:s|ed|ing)?|hope(?:s|d|ful)?|aim(?:s|ed|ing)?|"
+    r"will|would|may|might|could|expect(?:s|ed|ing)?|look\s+forward\s+to)\b"
+    r"(?:\s+\w+){0,7}\s*$",
+    re.I,
+)
+_FUTURE_COMPLETION_RE = re.compile(
+    r"\b(?:next\s+(?:year|quarter|month|week)|in\s+the\s+future|in\s+coming\s+"
+    r"months?|planned\s+for\s+later)\b",
     re.I,
 )
 _INTEREST_LANGUAGE_RE = re.compile(
     r"\b(?:interest(?:ed)?|keen|enthusiastic|passionate|motivated)\b",
+    re.I,
+)
+_BEHAVIORAL_LABEL_RE = re.compile(
+    r"\b(?:communication(?:\s+skills?)?|interpersonal\s+skills|collaboration|"
+    r"stakeholder\s+communication|teamwork|leadership|adaptability|problem\s+solving)\b",
     re.I,
 )
 _CURIOSITY_EVIDENCE_RE = re.compile(
@@ -274,6 +312,137 @@ _SEMANTIC_ALIASES: dict[str, tuple[_AliasHint, ...]] = {
 }
 
 _SEMANTIC_PATTERNS: dict[str, tuple[tuple[re.Pattern[str], EvidenceStatus], ...]] = {
+    "technical execution": (
+        (
+            re.compile(
+                r"\b(?:own\w*|lead\w*|deliver\w*|build\w*|develop\w*|implement\w*|"
+                r"design\w*|engineer\w*)\b.{0,100}\b(?:architecture|technical\s+delivery|"
+                r"implementation|software\s+systems?|platforms?|features?|applications?)\b",
+                re.I,
+            ),
+            EvidenceStatus.SUPPORTED,
+        ),
+    ),
+    "pipeline design": (
+        (
+            re.compile(r"\b(?:design\w*|architect\w*|plan\w*)\b.{0,80}\bpipelines?\b", re.I),
+            EvidenceStatus.SUPPORTED,
+        ),
+        (
+            re.compile(r"\bpipelines?\b.{0,70}\b(?:design\w*|architect\w*)\b", re.I),
+            EvidenceStatus.SUPPORTED,
+        ),
+    ),
+    "pipeline development": (
+        (
+            re.compile(r"\b(?:build\w*|develop\w*|implement\w*|creat\w*|engineer\w*)\b.{0,80}\bpipelines?\b", re.I),
+            EvidenceStatus.SUPPORTED,
+        ),
+        (
+            re.compile(r"\bpipelines?\b.{0,70}\b(?:built|developed|implemented|created|engineered)\b", re.I),
+            EvidenceStatus.SUPPORTED,
+        ),
+    ),
+    "pipeline deployment": (
+        (
+            re.compile(r"\b(?:deploy\w*|release\w*|ship\w*|operat\w*)\b.{0,80}\bpipelines?\b", re.I),
+            EvidenceStatus.SUPPORTED,
+        ),
+        (
+            re.compile(r"\bpipelines?\b.{0,70}\b(?:deployed|released|shipped|operated)\b", re.I),
+            EvidenceStatus.SUPPORTED,
+        ),
+    ),
+    "large language model pipelines": (
+        (
+            re.compile(r"\b(?:rag|retrieval[- ]augmented generation)\b.{0,50}\bpipelines?\b|\bpipelines?\b.{0,50}\b(?:rag|retrieval[- ]augmented generation)\b", re.I),
+            EvidenceStatus.PARTIAL,
+        ),
+    ),
+    "requirements translation": (
+        (
+            re.compile(
+                r"\b(?:translat\w*|convert\w*|turn\w*|map\w*|refin\w*|transform\w*|"
+                r"interpret\w*)\b.{0,100}\b(?:business|client|customer|user|product)?\s*"
+                r"(?:needs?|goals?|requirements?|requests?)\b.{0,110}\b(?:technical|software|"
+                r"engineering|implementation|development|api|database|features?|solutions?|"
+                r"specifications?|workflows?)\b",
+                re.I,
+            ),
+            EvidenceStatus.SUPPORTED,
+        ),
+        (
+            re.compile(
+                r"\b(?:translat\w*|convert\w*|turn\w*|map\w*|refin\w*|transform\w*)\b"
+                r".{0,100}\b(?:technical|software|engineering|implementation-ready)\s+"
+                r"(?:requirements?|specifications?|workflows?|features?)\b.{0,80}\b"
+                r"(?:business|client|customer|user)\b",
+                re.I,
+            ),
+            EvidenceStatus.SUPPORTED,
+        ),
+    ),
+    "software development lifecycle": (
+        (
+            re.compile(
+                r"\b(?:sdlc|software\s+(?:development|delivery)\s+life\s*cycle)\b",
+                re.I,
+            ),
+            EvidenceStatus.SUPPORTED,
+        ),
+    ),
+    "communication": (
+        (
+            re.compile(
+                r"\b(?:communicat\w*|convey\w*|explain\w*|present\w*|share\w*)\b"
+                r".{0,100}\b(?:technical\s+)?(?:findings?|results?|insights?|concepts?|"
+                r"decisions?|recommendations?|information|complex\s+topics?)\b"
+                r"(?:.{0,100}\b(?:audiences?|disciplines?|stakeholders?|teams?|partners?)\b)?",
+                re.I,
+            ),
+            EvidenceStatus.SUPPORTED,
+        ),
+        (
+            re.compile(
+                r"\b(?:technical\s+)?(?:findings?|results?|insights?|concepts?|decisions?|"
+                r"recommendations?|information)\b.{0,90}\b(?:communicat\w*|convey\w*|"
+                r"explain\w*|present\w*|share\w*)\b.{0,80}\b"
+                r"(?:audiences?|disciplines?|stakeholders?|teams?|partners?)\b",
+                re.I,
+            ),
+            EvidenceStatus.SUPPORTED,
+        ),
+    ),
+    "data-driven decision making": (
+        (
+            re.compile(
+                r"\b(?:data[- ]driven|data[- ]informed|evidence[- ]based|metric[- ]based)\b"
+                r".{0,80}\b(?:decision|choice|priorit\w*|direction|recommendation)s?\b",
+                re.I,
+            ),
+            EvidenceStatus.SUPPORTED,
+        ),
+        (
+            re.compile(
+                r"\b(?:analy[sz]\w*|evaluat\w*|measur\w*|review\w*|investigat\w*|"
+                r"compar\w*)\b.{0,100}\b(?:data|metrics?|evidence|repositories|records|"
+                r"results?|usage|performance)\b.{0,100}\b(?:inform\w*|guid\w*|shape\w*|"
+                r"support\w*|improv\w*)\b.{0,100}\b(?:decision|choice|priorit\w*|"
+                r"direction|code[- ]quality|refactor\w*)\b",
+                re.I,
+            ),
+            EvidenceStatus.SUPPORTED,
+        ),
+        (
+            re.compile(
+                r"\b(?:analy[sz]\w*|evaluat\w*|measur\w*|review\w*|investigat\w*)\b"
+                r".{0,100}\b(?:to\s+)?(?:inform|guide|shape|support)\b.{0,90}\b"
+                r"(?:decision|choice|priorit\w*|direction)s?\b",
+                re.I,
+            ),
+            EvidenceStatus.SUPPORTED,
+        ),
+    ),
     "software feature design": (
         (re.compile(r"\b(?:design(?:ed|ing)?|architect(?:ed|ing)?)\b.{0,70}\b(?:software\s+)?features?\b", re.I), EvidenceStatus.SUPPORTED),
     ),
@@ -480,15 +649,25 @@ def _contains_phrase(haystack: str, needle: str) -> bool:
     return re.search(rf"(?<![\w]){re.escape(normalized_needle)}(?![\w])", normalized_haystack) is not None
 
 
+def _canonical_concept(concept: object) -> str | None:
+    canonical_id = _value(concept, "canonical_id")
+    if canonical_id is not None:
+        canonical = str(canonical_id).strip()
+        if canonical in TAXONOMY:
+            return canonical
+        mapped = ALIAS_TO_CANONICAL.get(_normalize(canonical))
+        if mapped:
+            return mapped
+    return ALIAS_TO_CANONICAL.get(_normalize(str(_value(concept, "name", ""))))
+
+
 def _concept_aliases(concept: object) -> tuple[_AliasHint, ...]:
     name = str(_value(concept, "name", ""))
     normalized = _normalize(name)
     if normalized in _SEMANTIC_ALIASES:
         specific = _SEMANTIC_ALIASES[normalized]
     else:
-        canonical_id = _value(concept, "canonical_id")
-        canonical = str(canonical_id) if canonical_id is not None else None
-        canonical = canonical if canonical in TAXONOMY else ALIAS_TO_CANONICAL.get(normalized)
+        canonical = _canonical_concept(concept)
         aliases = TAXONOMY.get(canonical, ("", ()))[1] if canonical else ()
         specific = tuple(
             _AliasHint(alias, EvidenceStatus.SUPPORTED, EvidenceMethod.TAXONOMY if _normalize(alias) != normalized else EvidenceMethod.EXACT)
@@ -507,7 +686,9 @@ def _concept_aliases(concept: object) -> tuple[_AliasHint, ...]:
 
 
 def _semantic_pattern_hit(text: str, concept: object) -> _ConceptHit | None:
-    normalized_name = _normalize(str(_value(concept, "name", "")))
+    normalized_name = _canonical_concept(concept) or _normalize(str(_value(concept, "name", "")))
+    if re.fullmatch(r"(?:(?:strong|effective|excellent|good)\s+)?communication(?:\s+skills?)?", normalized_name):
+        normalized_name = "communication"
     for pattern, status in _SEMANTIC_PATTERNS.get(normalized_name, ()):
         match = pattern.search(text)
         if match:
@@ -609,6 +790,138 @@ def _is_experience_context(fields: Sequence[CVTextField]) -> bool:
     return any(field.section_type in {"experience", "work_experience", "projects", "project"} for field in fields)
 
 
+def _period_is_abbreviation(text: str, position: int) -> bool:
+    before = text[max(0, position - 7) : position + 1].casefold()
+    after = text[position + 1 : position + 5]
+    if position > 0 and position + 1 < len(text) and text[position - 1].isdigit() and text[position + 1].isdigit():
+        return True
+    if re.search(r"\b(?:e|i|esp|etc|vs|fig|no|approx)\.$", before):
+        return True
+    if re.match(r"net\b|js\b|com\b|org\b", after, re.I) and (position == 0 or text[position - 1] in {" ", "/", "("}):
+        return True
+    if re.search(r"(?:\b[a-z]\.){2,}$", before):
+        return True
+    return False
+
+
+def _context_around_match(text: str, start: int, end: int) -> str:
+    boundaries = [index for index, char in enumerate(text) if char in "!?;\n"]
+    boundaries.extend(
+        index for index, char in enumerate(text)
+        if char == "." and not _period_is_abbreviation(text, index)
+    )
+    left = max((position + 1 for position in boundaries if position < start), default=0)
+    right = min((position for position in boundaries if position >= end), default=len(text))
+    return text[left:right].strip()
+
+
+def _matched_polarity(
+    context: str,
+    matched_text: str,
+) -> tuple[bool, bool]:
+    match = re.search(re.escape(matched_text), context, re.I)
+    if not match:
+        return False, False
+    prefix = context[max(0, match.start() - 65) : match.start()]
+    suffix = context[match.end() : match.end() + 65]
+    negative_prefix = bool(_NEGATION_RE.search(prefix)) and not re.search(r"\bnot\s+only\b", prefix, re.I)
+    negative_suffix = bool(re.match(r"\W*(?:(?:is|are|was|were|has\s+been|have\s+been)\s+)?(?:not|never|without)\b", suffix, re.I))
+    future_prefix = bool(_FUTURE_INTENT_RE.search(prefix))
+    future_suffix = bool(
+        re.match(r"\W*(?:(?:is|are|was|were)\s+)?(?:planned|scheduled|expected)\b", suffix, re.I)
+        or _FUTURE_COMPLETION_RE.search(suffix)
+    )
+    return negative_prefix or negative_suffix, future_prefix or future_suffix
+
+
+def _is_non_candidate_context(context: str) -> bool:
+    return _NON_CANDIDATE_ACTIVITY_RE.search(context) is not None
+
+
+def _has_active_predicate(context: str, matched_text: str) -> bool:
+    match = re.search(re.escape(matched_text), context, re.I)
+    if match is None or _is_non_candidate_context(context):
+        return False
+    negated, future_only = _matched_polarity(context, matched_text)
+    if negated or future_only:
+        return False
+    actions = list(_PREDICATE_ACTION_RE.finditer(context))
+    return any(
+        abs(action.start() - match.start()) <= 150
+        or abs(action.end() - match.end()) <= 150
+        for action in actions
+    )
+
+
+def _qualifier_scope_satisfied(concept: object, qualifier: str, text: str) -> bool:
+    canonical = _canonical_concept(concept)
+    taxonomy_family = TAXONOMY.get(canonical, (None, ()))[0] if canonical else None
+    if taxonomy_family != "responsibility" and canonical != "large language model pipelines":
+        return True
+
+    missing: list[bool] = []
+    if re.search(r"\b(?:scalable|scalability|at scale|large[- ]scale)\b", qualifier, re.I):
+        missing.append(re.search(r"\b(?:scalable|scalability|scale|scaling|scaled)\b", text, re.I) is None)
+    if re.search(r"\bdistributed\b", qualifier, re.I):
+        missing.append(re.search(r"\bdistributed\b|\b(?:multi[- ]region|clustered|sharded)\b", text, re.I) is None)
+    if re.search(r"\b(?:thousands?|millions?)\s+of\s+(?:users|customers|requests|transactions)\b", qualifier, re.I):
+        missing.append(re.search(r"\b\d[\d,.+]*\s+(?:users|customers|requests|transactions)\b", text, re.I) is None)
+    if re.search(r"\bresource\s+allocation\b|\ballocat\w*\s+(?:engineering\s+)?resources?\b|\bcapacity\s+planning\b|\bstaffing\b", qualifier, re.I):
+        missing.append(re.search(r"\bresource\s+allocation\b|\ballocat\w*\s+(?:engineering\s+)?resources?\b|\bcapacity\s+planning\b|\bstaffing\b|\bbudget\w*\b", text, re.I) is None)
+    if re.search(r"\b(?:product|business|customer|client|user)\s+(?:goals?|outcomes?|objectives?)\b", qualifier, re.I):
+        missing.append(re.search(
+            r"\b(?:product|business|customer|client|user)\s+(?:goals?|outcomes?|objectives?|impact)\b|"
+            r"\b(?:improv\w*|increas\w*|reduc\w*)\s+(?:customer|client|user|product)\s+"
+            r"(?:experience|satisfaction|adoption|retention|outcomes?)\b",
+            text,
+            re.I,
+        ) is None)
+    if re.search(r"\bdeadlines?\b|\badherence\s+to\s+(?:delivery\s+)?dates\b", qualifier, re.I):
+        missing.append(re.search(r"\bdeadlines?\b|\bsprint\s+(?:delivery|schedule|planning)\b|\brelease\s+(?:dates?|schedule|timeline)\b", text, re.I) is None)
+    if re.search(r"\bcode[- ]quality\b", qualifier, re.I):
+        missing.append(re.search(r"\bcode[- ]quality\b|\bmaintainability\b|\btest\s+coverage\b", text, re.I) is None)
+    if re.search(r"\b(?:take|takes|took|own|owns|owned|ownership)\b.{0,45}\b(?:architecture|technical|delivery|execution|systems?)\b", qualifier, re.I):
+        missing.append(re.search(r"\b(?:own\w*|lead\w*|manag\w*|responsible\s+for)\b", text, re.I) is None)
+
+    if canonical == "large language model pipelines":
+        stage_patterns = {
+            "design": r"\b(?:design\w*|architect\w*)\b.{0,80}\bpipelines?\b|\bpipelines?\b.{0,70}\b(?:designed|architected)\b",
+            "develop": r"\b(?:build\w*|develop\w*|implement\w*|creat\w*)\b.{0,80}\bpipelines?\b|\bpipelines?\b.{0,70}\b(?:built|developed|implemented|created)\b",
+            "deploy": r"\b(?:deploy\w*|release\w*|ship\w*|operat\w*)\b.{0,80}\bpipelines?\b|\bpipelines?\b.{0,70}\b(?:deployed|released|shipped|operated)\b",
+        }
+        for stage, pattern in stage_patterns.items():
+            if re.search(rf"\b{stage}\w*\b", qualifier, re.I):
+                missing.append(re.search(pattern, text, re.I) is None)
+
+    return not any(missing)
+
+
+def _is_unassessable_fallback(leaf: RequirementLeaf) -> bool:
+    concept = leaf.concept
+    if _canonical_concept(concept) or is_known_skill(concept.name):
+        return False
+    if concept.confidence > 0.45:
+        return False
+    name = concept.name.strip()
+    tokens = _WORD_RE.findall(_normalize(name))
+    sentence_cues = len(tokens) >= 8 and (
+        re.search(r"\b(?:experience|ability|responsible|demonstrated|translate|deliver|manage|"
+                  r"develop|support|work|while|across|into)\b", name, re.I)
+        or sum(token.endswith(("ed", "ing")) for token in tokens) >= 2
+    )
+    return sentence_cues and len(name) >= 45
+
+
+def _fallback_assessment_field(fields: Sequence[CVTextField]) -> CVTextField | None:
+    preferred = [
+        field for field in fields
+        if field.section_type in {"experience", "work_experience", "projects", "project", "profile"}
+        and field.field_key.casefold() not in {"start_date", "end_date", "current", "position", "title"}
+    ]
+    candidates = preferred or list(fields)
+    return candidates[0] if candidates else None
+
+
 def _matched_contexts(fields: Sequence[CVTextField], hit: _ConceptHit) -> tuple[list[CVTextField], list[str]]:
     matched_fields: list[CVTextField] = []
     contexts: list[str] = []
@@ -619,15 +932,7 @@ def _matched_contexts(fields: Sequence[CVTextField], hit: _ConceptHit) -> tuple[
             continue
         matched_fields.append(field)
         for match in matches:
-            left = max(
-                field.text.rfind(".", 0, match.start()),
-                field.text.rfind("!", 0, match.start()),
-                field.text.rfind("?", 0, match.start()),
-                field.text.rfind("\n", 0, match.start()),
-            ) + 1
-            endings = [position for char in ".!?\n" if (position := field.text.find(char, match.end())) >= 0]
-            right = min(endings) if endings else len(field.text)
-            context = field.text[left:right].strip()
+            context = _context_around_match(field.text, match.start(), match.end())
             if context:
                 contexts.append(context)
     if matched_fields:
@@ -640,22 +945,47 @@ def _matched_contexts(fields: Sequence[CVTextField], hit: _ConceptHit) -> tuple[
 def _expectation_support(expectation: Expectation, concept: object, fields: Sequence[CVTextField], concept_hit: _ConceptHit | None) -> tuple[EvidenceStatus, list[CVTextField]]:
     if concept_hit is None:
         return EvidenceStatus.NOT_EVIDENCED, []
-    matched_fields, contexts = _matched_contexts(fields, concept_hit)
+    matched_fields, raw_contexts = _matched_contexts(fields, concept_hit)
+    contexts = [context for context in raw_contexts if not _is_non_candidate_context(context)]
+    if raw_contexts and not contexts:
+        return EvidenceStatus.NOT_EVIDENCED, []
     text = "\n".join(contexts)
     kind = expectation.kind
     experience = _is_experience_context(matched_fields)
-    has_action = bool(_PREDICATE_ACTION_RE.search(text))
-    normalized_concept = _normalize(str(_value(concept, "name", "")))
+    normalized_concept = _canonical_concept(concept) or _normalize(str(_value(concept, "name", "")))
     qualifier = _normalize(expectation.qualifier or "")
-
+    active_contexts = [
+        context for context in contexts
+        if not _matched_polarity(context, concept_hit.matched_text)[0]
+    ]
+    if contexts and not active_contexts:
+        return EvidenceStatus.NOT_EVIDENCED, []
+    if kind not in {
+        ExpectationKind.INTEREST,
+        ExpectationKind.DEVELOPMENTAL_INTEREST,
+        ExpectationKind.WILLINGNESS_TO_LEARN,
+    } and contexts and all(
+        _matched_polarity(context, concept_hit.matched_text)[1]
+        for context in contexts
+    ):
+        return EvidenceStatus.NOT_EVIDENCED, []
+    has_action = any(
+        _has_active_predicate(context, concept_hit.matched_text)
+        for context in active_contexts
+    )
     if concept_hit.status is EvidenceStatus.PARTIAL:
         return EvidenceStatus.PARTIAL, matched_fields
+
+    scope_satisfied = _qualifier_scope_satisfied(concept, qualifier, text)
+
+    def supported_if_scoped(status: EvidenceStatus) -> EvidenceStatus:
+        return EvidenceStatus.PARTIAL if status is EvidenceStatus.SUPPORTED and not scope_satisfied else status
 
     if normalized_concept in {"proactive blocker communication", "open progress sharing", "asking thoughtful questions"}:
         if re.search(r"\b(?:blockers?|risks?|delays?)\b", text, re.I) and re.search(
             r"\b(?:early|proactively|escalat|raise|share)\b", text, re.I
         ):
-            return EvidenceStatus.SUPPORTED, matched_fields
+            return supported_if_scoped(EvidenceStatus.SUPPORTED), matched_fields
         return EvidenceStatus.NOT_EVIDENCED, []
 
     if normalized_concept == "documentation" and re.search(
@@ -676,44 +1006,52 @@ def _expectation_support(expectation: Expectation, concept: object, fields: Sequ
     if any(field.section_type == "education" for field in matched_fields) and normalized_concept not in {
         "equivalent practical experience",
     }:
-        return EvidenceStatus.SUPPORTED, matched_fields
+        return supported_if_scoped(EvidenceStatus.SUPPORTED), matched_fields
 
     if kind is ExpectationKind.FAMILIARITY:
         if any(field.section_type == "skills" for field in matched_fields):
-            return EvidenceStatus.SUPPORTED, matched_fields
+            return supported_if_scoped(EvidenceStatus.SUPPORTED), matched_fields
         if any(field.field_key.casefold() not in {"position", "title", "start_date", "end_date"} for field in matched_fields):
-            return EvidenceStatus.SUPPORTED, matched_fields
+            return supported_if_scoped(EvidenceStatus.SUPPORTED), matched_fields
         return EvidenceStatus.PARTIAL, matched_fields
     if kind is ExpectationKind.PROFICIENCY:
         explicit_level = bool(re.search(r"\b(?:advanced|fluent|native|professional|proficient|expert)\b", text, re.I))
-        return (EvidenceStatus.SUPPORTED if explicit_level or experience and has_action else EvidenceStatus.PARTIAL), matched_fields
+        status = EvidenceStatus.SUPPORTED if explicit_level or experience and has_action else EvidenceStatus.PARTIAL
+        return supported_if_scoped(status), matched_fields
     if kind is ExpectationKind.PRIOR_EXPERIENCE:
-        return (EvidenceStatus.SUPPORTED if experience and has_action else EvidenceStatus.PARTIAL), matched_fields
+        status = EvidenceStatus.SUPPORTED if experience and has_action else EvidenceStatus.PARTIAL
+        return supported_if_scoped(status), matched_fields
     if kind is ExpectationKind.PRACTICAL_USE:
         if normalized_concept in {"genai", "ai tools", "ai-assisted development"}:
-            return (EvidenceStatus.SUPPORTED, matched_fields) if _AI_CODING_USE_RE.search(text) else (EvidenceStatus.NOT_EVIDENCED, [])
-        return (EvidenceStatus.SUPPORTED if experience and has_action else EvidenceStatus.PARTIAL), matched_fields
+            status = EvidenceStatus.SUPPORTED if _AI_CODING_USE_RE.search(text) else EvidenceStatus.NOT_EVIDENCED
+            return supported_if_scoped(status), matched_fields if status is not EvidenceStatus.NOT_EVIDENCED else []
+        status = EvidenceStatus.SUPPORTED if experience and has_action else EvidenceStatus.PARTIAL
+        return supported_if_scoped(status), matched_fields
     if kind is ExpectationKind.ABILITY_TO_PERFORM:
         if normalized_concept in {"genai", "ai tools", "ai-assisted development"}:
-            return (EvidenceStatus.SUPPORTED, matched_fields) if _AI_CODING_USE_RE.search(text) else (EvidenceStatus.NOT_EVIDENCED, [])
-        return (EvidenceStatus.SUPPORTED if experience and has_action else EvidenceStatus.PARTIAL), matched_fields
+            status = EvidenceStatus.SUPPORTED if _AI_CODING_USE_RE.search(text) else EvidenceStatus.NOT_EVIDENCED
+            return supported_if_scoped(status), matched_fields if status is not EvidenceStatus.NOT_EVIDENCED else []
+        status = EvidenceStatus.SUPPORTED if experience and has_action else EvidenceStatus.PARTIAL
+        return supported_if_scoped(status), matched_fields
     if kind is ExpectationKind.DEMONSTRATED_APPLICATION:
         if normalized_concept in {"genai", "ai tools", "ai-assisted development"} or re.search(
             r"\b(?:day[- ]to[- ]day|daily)\s+work\b", qualifier
         ):
-            return (EvidenceStatus.SUPPORTED, matched_fields) if _AI_CODING_USE_RE.search(text) else (EvidenceStatus.NOT_EVIDENCED, [])
-        return (EvidenceStatus.SUPPORTED if experience and has_action else EvidenceStatus.PARTIAL), matched_fields
+            status = EvidenceStatus.SUPPORTED if _AI_CODING_USE_RE.search(text) else EvidenceStatus.NOT_EVIDENCED
+            return supported_if_scoped(status), matched_fields if status is not EvidenceStatus.NOT_EVIDENCED else []
+        status = EvidenceStatus.SUPPORTED if experience and has_action else EvidenceStatus.PARTIAL
+        return supported_if_scoped(status), matched_fields
     if kind is ExpectationKind.PARTICIPATION:
         if _PARTICIPATION_RE.search(text) and experience:
-            return EvidenceStatus.SUPPORTED, matched_fields
+            return supported_if_scoped(EvidenceStatus.SUPPORTED), matched_fields
         return EvidenceStatus.PARTIAL, matched_fields
     if kind is ExpectationKind.KNOWLEDGE:
         if any(field.section_type == "skills" for field in matched_fields) or experience and has_action:
-            return EvidenceStatus.SUPPORTED, matched_fields
+            return supported_if_scoped(EvidenceStatus.SUPPORTED), matched_fields
         return EvidenceStatus.PARTIAL, matched_fields
     if kind is ExpectationKind.INTEREST:
         if _INTEREST_LANGUAGE_RE.search(text):
-            return EvidenceStatus.SUPPORTED, matched_fields
+            return supported_if_scoped(EvidenceStatus.SUPPORTED), matched_fields
         # A related personal project is some evidence of interest, but does
         # not establish a general motivational trait.
         if any(field.section_type in {"projects", "project"} for field in matched_fields):
@@ -721,11 +1059,11 @@ def _expectation_support(expectation: Expectation, concept: object, fields: Sequ
         return EvidenceStatus.NOT_EVIDENCED, []
     if kind is ExpectationKind.DEVELOPMENTAL_INTEREST:
         if _INTEREST_LANGUAGE_RE.search(text) or _LEARNING_RE.search(text):
-            return EvidenceStatus.SUPPORTED, matched_fields
+            return supported_if_scoped(EvidenceStatus.SUPPORTED), matched_fields
         # Demonstrated practical use is stronger evidence than a statement of
         # interest when the JD frames use of a tool as a junior learning goal.
         if experience and has_action:
-            return EvidenceStatus.SUPPORTED, matched_fields
+            return supported_if_scoped(EvidenceStatus.SUPPORTED), matched_fields
         if any(field.section_type in {"projects", "project"} for field in matched_fields):
             return EvidenceStatus.PARTIAL, matched_fields
         return EvidenceStatus.NOT_EVIDENCED, []
@@ -735,10 +1073,14 @@ def _expectation_support(expectation: Expectation, concept: object, fields: Sequ
         return EvidenceStatus.NOT_EVIDENCED, []
     if kind is ExpectationKind.WILLINGNESS_TO_LEARN:
         if _LEARNING_RE.search(text):
-            return EvidenceStatus.SUPPORTED, matched_fields
+            return supported_if_scoped(EvidenceStatus.SUPPORTED), matched_fields
         if experience and has_action:
-            return EvidenceStatus.SUPPORTED, matched_fields
+            return supported_if_scoped(EvidenceStatus.SUPPORTED), matched_fields
         return EvidenceStatus.NOT_EVIDENCED, []
+    if kind is ExpectationKind.OTHER:
+        if has_action and not any(field.section_type == "skills" for field in matched_fields):
+            return supported_if_scoped(EvidenceStatus.SUPPORTED), matched_fields
+        return EvidenceStatus.PARTIAL, matched_fields
     if concept_hit.status is EvidenceStatus.SUPPORTED:
         return EvidenceStatus.PARTIAL, matched_fields
     return EvidenceStatus.NOT_EVIDENCED, []
@@ -813,6 +1155,37 @@ def _merged_years(intervals: Sequence[tuple[date, date]]) -> float:
     return sum((end - start).days for start, end in merged) / 365.25
 
 
+_DEGREE_TITLE_FIELDS = frozenset({"degree", "title", "credential", "qualification"})
+_DEGREE_STUDY_FIELDS = frozenset({
+    "field", "field_of_study", "major", "program", "specialization", "concentration",
+})
+_DEGREE_FIELD_STOP_WORDS = frozenset({
+    "a", "an", "and", "degree", "in", "of", "the", "bachelor", "bachelors",
+    "master", "masters", "associate", "undergraduate", "doctoral", "doctorate",
+})
+
+
+def _degree_field_tokens(value: str) -> set[str]:
+    return {
+        token
+        for token in re.findall(r"[a-z0-9]+", _normalize(value))
+        if token not in _DEGREE_FIELD_STOP_WORDS
+    }
+
+
+def _degree_field_matches(required: str, entry_text: str) -> tuple[bool, bool]:
+    candidate_tokens = _degree_field_tokens(entry_text)
+    if not candidate_tokens:
+        return False, False
+    alternatives = re.split(r"\s+or\s+|[;/,]", required, flags=re.I)
+    required_token_sets = [_degree_field_tokens(item) for item in alternatives]
+    required_token_sets = [tokens for tokens in required_token_sets if tokens]
+    if not required_token_sets:
+        return False, False
+    has_field_text = any(candidate_tokens & tokens for tokens in required_token_sets)
+    return any(tokens <= candidate_tokens for tokens in required_token_sets), has_field_text
+
+
 def _constraint_result(constraint: Constraint, fields: Sequence[CVTextField], concept: object, as_of: date) -> _ConstraintResult:
     status = EvidenceStatus.UNVERIFIABLE
     evidence_text: str | None = None
@@ -866,21 +1239,44 @@ def _constraint_result(constraint: Constraint, fields: Sequence[CVTextField], co
             status = EvidenceStatus.UNVERIFIABLE
             observation = "duration_unknown"
     elif isinstance(constraint, DegreeConstraint):
-        candidates = [
+        degree_fields = [
             field
             for field in fields
-            if field.section_type == "education" and field.field_key.casefold() in {"degree", "title", "credential", "qualification"}
+            if field.section_type == "education" and field.field_key.casefold() in _DEGREE_TITLE_FIELDS
+        ]
+        study_fields = [
+            field
+            for field in fields
+            if field.section_type == "education" and field.field_key.casefold() in _DEGREE_STUDY_FIELDS
         ]
         required_rank = _degree_rank(constraint.level)
-        degree_fields = [(field, _degree_rank(field.text)) for field in candidates]
-        degree_fields = [(field, rank) for field, rank in degree_fields if rank > 0]
-        if degree_fields:
-            matched_fields = [field for field, _rank in degree_fields]
-            rank = max(value for _field, value in degree_fields)
-            status = EvidenceStatus.SUPPORTED if rank >= required_rank else EvidenceStatus.CONFLICTING
-            evidence_text = max((field.text for field, value in degree_fields if value == rank), key=len)
-        else:
+        ranked_degrees = [(field, _degree_rank(field.text)) for field in degree_fields]
+        ranked_degrees = [(field, rank) for field, rank in ranked_degrees if rank > 0]
+        if not ranked_degrees:
             status = EvidenceStatus.NOT_EVIDENCED
+        else:
+            matched_fields = [field for field, _rank in ranked_degrees] + study_fields
+            rank = max(value for _field, value in ranked_degrees)
+            entry_text = " ".join([field.text for field, _rank in ranked_degrees] + [field.text for field in study_fields])
+            level_met = rank >= required_rank
+            if not level_met:
+                status = EvidenceStatus.CONFLICTING
+                observation = "degree_level_below_requirement"
+            elif constraint.field_of_study:
+                field_met, field_present = _degree_field_matches(constraint.field_of_study, entry_text)
+                if field_met:
+                    status = EvidenceStatus.SUPPORTED
+                    observation = "degree_level_and_field_match"
+                elif field_present:
+                    status = EvidenceStatus.CONFLICTING
+                    observation = "degree_field_mismatch"
+                else:
+                    status = EvidenceStatus.NOT_EVIDENCED
+                    observation = "degree_field_not_documented"
+            else:
+                status = EvidenceStatus.SUPPORTED
+                observation = "degree_level_match"
+            evidence_text = entry_text[:2_000]
     elif isinstance(constraint, CertificationConstraint):
         candidates = [field for field in fields if field.section_type in {"certifications", "education", "experience", "projects"}]
         matched_fields = [field for field in candidates if _contains_phrase(field.text, constraint.name)]
@@ -948,6 +1344,20 @@ def _degree_rank(value: str) -> int:
     if re.search(r"\bassociate(?:'s)?\b", normalized):
         return 1
     return 0
+
+
+def _degree_concept_hit(concept: object, fields: Sequence[CVTextField]) -> _ConceptHit | None:
+    title_fields = [
+        field for field in fields
+        if field.section_type == "education" and field.field_key.casefold() in _DEGREE_TITLE_FIELDS
+    ]
+    required_rank = _degree_rank(str(_value(concept, "name", "")))
+    if not title_fields or required_rank == 0:
+        return None
+    for field in title_fields:
+        if _degree_rank(field.text) >= required_rank:
+            return _ConceptHit(EvidenceStatus.SUPPORTED, EvidenceMethod.STRUCTURED, field.text)
+    return None
 
 
 def _walk_leaves(node: object) -> list[RequirementLeaf]:
@@ -1125,6 +1535,18 @@ def _ordinary_skill_leaf(leaf: RequirementLeaf, requirement: Requirement) -> boo
     if is_known_skill(name):
         return True
     normalized = _normalize(name)
+    canonical = _canonical_concept(leaf.concept)
+    taxonomy_family = TAXONOMY.get(canonical, (None, ()))[0] if canonical else None
+    responsibility_or_practice = (
+        taxonomy_family == "responsibility"
+        or canonical in RESPONSIBILITY_ALIASES
+        or canonical in TECHNICAL_CONCEPT_ALIASES
+        or leaf.concept.family in {"responsibility", "behavioral"}
+        or requirement.family in {RequirementFamily.RESPONSIBILITY, RequirementFamily.BEHAVIORAL}
+        or _BEHAVIORAL_LABEL_RE.search(name) is not None
+    )
+    if responsibility_or_practice:
+        return False
     # An unknown product can still self-match. Avoid routing ordinary
     # behavioral nouns from a broadly classified requirement through skills.
     typed_technical = leaf.concept.family in {"hard_skill", "technical_skill"}

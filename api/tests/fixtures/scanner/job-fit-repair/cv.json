@@ -1,0 +1,146 @@
+{
+  "sections": [
+    {
+      "id": "profile",
+      "type": "profile",
+      "title": "Profile",
+      "enabled": true,
+      "data": {
+        "title": "Software Engineer | LLM Applications & Retrieval",
+        "summary": "Software engineer focused on LLM applications, combining Python/FastAPI, RAG and hybrid search with SDLC delivery. Translates business needs into tested software through cross-functional collaboration and clear technical communication."
+      }
+    },
+    {
+      "id": "projects",
+      "type": "projects",
+      "title": "Projects",
+      "enabled": true,
+      "data": [
+        {
+          "id": "mbuddy",
+          "name": "Retrieval Demo",
+          "subtitle": "RAG pipeline, hybrid search and natural-language recommendations",
+          "url": "https://example.test/mbuddy",
+          "link_text": "example.test/mbuddy",
+          "start_date": "2026-08",
+          "description": "Designed a retrieval-augmented generation (RAG) pipeline across 289,000+ titles and five databases. Combined semantic embeddings, metadata and textual search for hybrid retrieval and vector search in a Python/FastAPI application using Hugging Face, SQLite-vector and Docker."
+        },
+        {
+          "id": "aergia",
+          "name": "Document Platform",
+          "subtitle": "Application architecture and AI-assisted document workflows",
+          "url": "https://example.test/aergia",
+          "link_text": "example.test/aergia",
+          "start_date": "2026-04",
+          "description": "Owned architecture design and implementation of a self-hosted React/FastAPI platform, translating user requirements into API and database workflows. Built GLiNER2 requirement analysis and synchronized document preview/PDF rendering with SQLAlchemy, SQLite, Playwright and Docker."
+        },
+        {
+          "id": "tracker",
+          "name": "Agent Context Tool",
+          "subtitle": "Context retrieval and knowledge graphs for agentic workflows",
+          "url": "https://example.test/tracker",
+          "link_text": "example.test/tracker",
+          "start_date": "2026-01",
+          "description": "Built Python tooling for agentic workflows and AI-assisted development, linking project tasks, decisions and dependencies in a persistent knowledge graph. Added BM25, fuzzy and exact-phrase retrieval with Codex and Claude Code integrations."
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "type": "experience",
+      "title": "Experience",
+      "enabled": true,
+      "data": [
+        {
+          "id": "dal",
+          "position": "Research Assistant",
+          "company": "Example University",
+          "start_date": "2023-09",
+          "end_date": "2025-10",
+          "current": false,
+          "description": "Analyzed 482 repositories to inform data-driven code-quality and refactoring decisions. Improved C#/.NET simulation software in collaboration with civil engineers, planners and architects, communicating technical findings across disciplines. Co-authored research presented at IEEE SCAM 2024 and TRB 2026."
+        },
+        {
+          "id": "brain",
+          "position": "Associate Software Engineer",
+          "company": "Example Software Company",
+          "start_date": "2022-07",
+          "end_date": "2023-08",
+          "current": false,
+          "description": "Translated client business requirements into Angular, Laravel and Ionic features in a 20-person team using Agile and Scrum. Worked across the software development lifecycle (SDLC): implementation, unit/integration testing, Linux provisioning and Docker deployment with Git and CI/CD. Coordinated sprint delivery against release deadlines."
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "type": "skills",
+      "title": "Technical Skills",
+      "enabled": true,
+      "data": [
+        {
+          "id": "languages",
+          "category": "Languages & APIs",
+          "items": [
+            "Python",
+            "JavaScript",
+            "TypeScript",
+            "SQL",
+            "FastAPI"
+          ]
+        },
+        {
+          "id": "retrieval",
+          "category": "AI & Retrieval",
+          "items": [
+            "RAG",
+            "Hybrid Search",
+            "BM25",
+            "pgvector",
+            "Qdrant",
+            "PyTorch",
+            "Hugging Face",
+            "Ollama"
+          ]
+        },
+        {
+          "id": "delivery",
+          "category": "Full Stack & DevOps",
+          "items": [
+            "React",
+            "Next.js",
+            "Tailwind CSS",
+            "Docker",
+            "CI/CD",
+            "Git",
+            "GitHub Actions",
+            "Linux"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "type": "education",
+      "title": "Education",
+      "enabled": true,
+      "data": [
+        {
+          "id": "masters",
+          "degree": "Master of Computer Science",
+          "institution": "Example University",
+          "start_date": "2023-09",
+          "end_date": "2025-10",
+          "current": false
+        },
+        {
+          "id": "bachelors",
+          "degree": "Bachelor of Computer Science and Engineering",
+          "institution": "Example Institute",
+          "start_date": "2018-01",
+          "end_date": "2022-01",
+          "current": false
+        }
+      ]
+    }
+  ]
+}

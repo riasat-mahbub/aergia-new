@@ -36,7 +36,7 @@ from app.scanner.results import (
 )
 
 
-SEMANTIC_SCORE_VERSION = "job-fit-v4"
+SEMANTIC_SCORE_VERSION = "job-fit-v5"
 CLASSIFICATION_WARNING_VERSION = "classification-coverage-warning-v1"
 LEXICAL_SCORE_VERSION = "term-visibility-v2"
 PDF_SCORE_VERSION = "pdf-recovery-score-v1"
@@ -130,9 +130,21 @@ def _expression_projection(
         if not children:
             return _ScoreProjection(earned=0.0, scorable_units=0.0, total_units=0.0)
         best = max(scores, default=0.0)
-        # One complete alternative fully establishes an ANY expression. Until
-        # then, coverage records the share of alternatives the CV can assess.
-        coverage = 1.0 if best >= 1.0 else sum(item.scorable_fraction for item in children) / len(children)
+        # A perfect score over only the assessable pieces is not a complete
+        # alternative when mandatory pieces remain unverifiable.
+        has_complete_supported_alternative = any(
+            item.score is not None
+            and item.score >= 1.0
+            and item.scorable_fraction >= 1.0
+            for item in children
+        )
+        # One fully assessed, fully supported alternative establishes ANY.
+        # Until then, coverage records the share of alternatives the CV can assess.
+        coverage = (
+            1.0
+            if has_complete_supported_alternative
+            else sum(item.scorable_fraction for item in children) / len(children)
+        )
         return _ScoreProjection(earned=best * coverage, scorable_units=coverage, total_units=1.0)
 
     raise TypeError(f"Unsupported expression node: {type(expression).__name__}")
