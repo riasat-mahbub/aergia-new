@@ -62,7 +62,7 @@ def test_configured_model_version_includes_requirement_normalization_contract(mo
 
     result = ScannerRequirementExtractor().extract("What You Bring\nFamiliarity with Python.")
 
-    assert SCANNER_EXTRACTOR_VERSION == "gliner2.5-structured-v12"
+    assert SCANNER_EXTRACTOR_VERSION == "gliner2.5-structured-v13"
     assert result.extractor_version == f"example/model@abc123+{SCANNER_EXTRACTOR_VERSION}"
 
 

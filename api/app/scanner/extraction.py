@@ -59,7 +59,7 @@ from app.services.requirement_extractor import (
 
 logger = logging.getLogger(__name__)
 
-SCANNER_EXTRACTOR_VERSION = "gliner2.5-structured-v12"
+SCANNER_EXTRACTOR_VERSION = "gliner2.5-structured-v13"
 _EXAMPLE_LIST_RE = re.compile(r"(?<!\w)(?:such\s+as|e\.g\.?|for\s+example)(?!\w)", re.I)
 _LIKE_EXAMPLE_RE = re.compile(
     r"\b(?:patterns?|tools?|frameworks?|methods?|approaches?|technologies|platforms?|"
@@ -228,7 +228,7 @@ _DURATION_RE = re.compile(
 _YEAR_RE = _DURATION_RE
 _DEGREE_RE = re.compile(
     r"\b(?P<degree>ph\.?d\.?|doctorate|doctoral|master(?:['’]s)?|msc|m\.?s\.?|mba|"
-    r"bachelor(?:['’]s)?|bsc|b\.?s\.?|b\.?a\.?|undergraduate|associate(?:['’]s)?)\b",
+    r"bachelor(?:['’]s)?|bsc|b\.?s\.?|b\.?a\.?|undergraduate|associate(?:['’]s)?|(?:college\s+|cegep\s+)?diploma)\b",
     re.IGNORECASE,
 )
 _EQUIVALENT_EXPERIENCE_RE = re.compile(
@@ -305,7 +305,7 @@ _PIPELINE_ACTION_LIST_RE = re.compile(
 )
 _PIPELINE_ACTION_RE = re.compile(rf"\b{_PIPELINE_ACTION_TOKEN}\b", re.I)
 _SCALABILITY_ATTRIBUTE_RE = re.compile(
-    r"\bscalable\b(?=.{0,80}\b(?:software|systems?|applications?)\b)",
+    r"\bscalable\b(?=.{0,80}\b(?:software|systems?|applications?|pipelines?)\b)",
     re.I,
 )
 _ACTION_NAMES = {
@@ -407,9 +407,16 @@ def _purpose_for_heading(value: str | None) -> tuple[SectionPurpose, float]:
         return SectionPurpose.UNKNOWN, 0.35
     normalized = re.sub(r"[^\w]+", " ", _normalize(value)).strip()
     normalized = normalized.replace(" you ll ", " youll ").replace(" you re ", " youre ")
-    if normalized in {"what youll do", "responsibilities", "key responsibilities", "your responsibilities", "what you will do", "duties", "about the role"}:
+    if normalized in {"what youll do", "responsibilities", "key responsibilities", "your responsibilities", "what you will do", "what will you do", "duties", "about the role"}:
         return SectionPurpose.CANDIDATE_RESPONSIBILITIES, 0.82 if normalized != "about the role" else 0.62
     if normalized in {
+        "education", "education eligibility", "education and eligibility",
+        "education and experience", "education requirements",
+        "technical skills", "core capabilities technical skills",
+        "core capabilities and technical skills", "core competencies",
+        "skills and qualifications", "skills and experience",
+        "must have", "must haves", "what youll need", "what you need",
+        "what do you need to succeed",
         "what youll bring",
         "what you bring",
         "what youll do",
@@ -433,11 +440,11 @@ def _purpose_for_heading(value: str | None) -> tuple[SectionPurpose, float]:
         return SectionPurpose.CANDIDATE_EXPECTATIONS, 0.80
     if normalized in {"preferred qualifications", "preferred skills", "nice to have", "nice to haves", "bonus qualifications", "desired qualifications", "preferred requirements"}:
         return SectionPurpose.CANDIDATE_PREFERENCES, 0.88
-    if normalized in {"benefits", "benefits and perks", "perks", "compensation", "salary", "total rewards", "your financial security", "financial security", "retirement benefits", "pension"}:
+    if normalized in {"benefits", "benefits and perks", "perks", "compensation", "salary", "total rewards", "your financial security", "financial security", "retirement benefits", "pension", "what s in it for you", "whats in it for you", "what is in it for you"}:
         return SectionPurpose.BENEFITS, 0.90
     if normalized in {"location", "locations", "location and work model", "work model", "work arrangement", "remote work", "where you work"}:
         return SectionPurpose.LOGISTICS, 0.90
-    if normalized in {"application process", "how to apply", "ready to join us", "apply", "application", "what happens once you apply", "what happens after you apply", "what happens when you apply"}:
+    if normalized in {"application process", "applying is simple", "how to apply", "ready to join us", "apply", "application", "what happens once you apply", "what happens after you apply", "what happens when you apply"}:
         return SectionPurpose.APPLICATION_PROCESS, 0.88
     if normalized in {"legal", "equal opportunity", "equal employment opportunity", "privacy", "accessibility", "accommodation"}:
         return SectionPurpose.LEGAL, 0.88
@@ -777,6 +784,12 @@ def _candidate_facing_kind(sentence: _Sentence) -> CandidateFacingKind:
 def _is_hard_non_candidate(sentence: _Sentence) -> bool:
     return bool(
         _APPLICATION_STEP_RE.search(sentence.text)
+        or re.search(
+            r"\b(?:this|our|the)\s+program\s+(?:prepares|equips|supports|offers)\s+you\b|"
+            r"\b(?:accelerate|broaden)\s+your\s+(?:growth|career)\b|"
+            r"\b(?:attend(?:ing)?|join)\b.{0,80}\b(?:networking|exclusive\s+events)\b",
+            sentence.text, re.I,
+        )
         or (
             (_EMPLOYER_SUBJECT_RE.search(sentence.text) or _EMPLOYER_PROSE_RE.search(sentence.text))
             and not _CANDIDATE_RECRUITMENT_RE.search(sentence.text)
@@ -1218,7 +1231,15 @@ def _education_components(sentence: _Sentence, *, ignore_before: int = 0) -> lis
                 re.I,
             )
         if field_intro is None:
-            return []
+            shared = re.search(r"\b(?:degree|diploma)\s+in\s+", suffix, re.I)
+            credential_words = set(re.findall(r"\w+", suffix[:shared.start()].casefold())) if shared else set()
+            if shared is None or not credential_words <= {
+                'degree', 'master', 'masters', 'bachelor', 'bachelors', 'college',
+                'cegep', 'diploma', 'associate', 'doctorate', 'doctoral', 'phd',
+                's', 'or', 'and', 'a', 'an',
+            }:
+                return []
+            field_intro = shared
         region_start = degree.end() + field_intro.end()
 
     equivalent = _EQUIVALENT_EXPERIENCE_RE.search(text, region_start)
@@ -1770,8 +1791,17 @@ def _constraint_for(sentence: _Sentence, component: _Component, node_id: str) ->
             )
     degree = _DEGREE_RE.search(sentence.text)
     if degree and component.concept.family == "education":
-        raw_degree = degree.group("degree").casefold().replace("’", "'").replace(".", "")
-        level = "doctorate" if "ph" in raw_degree or "doctor" in raw_degree else "master" if any(word in raw_degree for word in ("master", "msc", "ms", "mba")) else "bachelor" if any(word in raw_degree for word in ("bachelor", "bsc", "bs", "ba", "undergraduate")) else "associate"
+        levels = []
+        credential_region = re.split(r"\bin\b", sentence.text, maxsplit=1, flags=re.I)[0]
+        credentials = list(_DEGREE_RE.finditer(credential_region)) or [degree]
+        for credential in credentials:
+            raw_degree = credential.group("degree").casefold().replace("’", "'").replace(".", "")
+            levels.append("doctorate" if "ph" in raw_degree or "doctor" in raw_degree else "master" if any(word in raw_degree for word in ("master", "msc", "ms", "mba")) else "bachelor" if any(word in raw_degree for word in ("bachelor", "bsc", "bs", "ba", "undergraduate")) else "associate")
+        level = (
+            min(levels, key=lambda value: ['associate', 'bachelor', 'master', 'doctorate'].index(value))
+            if len(levels) > 1 and re.search(r"\bor\b", credential_region, re.I)
+            else levels[0]
+        )
         constraints.append(
             DegreeConstraint(
                 id=f"{node_id}-degree",
@@ -1926,7 +1956,12 @@ def _relation_tree(
 
     gaps: list[str] = []
     for left, right in zip(components, components[1:], strict=False):
-        gaps.append(sentence.text[left.end - sentence.start : right.start - sentence.start])
+        gap = sentence.text[left.end - sentence.start : right.start - sentence.start]
+        # The alternative in "visualization tools or libraries to communicate"
+        # qualifies the means; communication is a purpose, not an alternative
+        # that can bypass the tools obligation.
+        gap = re.sub(r"\bor\b(?=\s+(?:tools?|libraries|frameworks?|platforms?)\s+(?:to|for)\s*$)", 'and', gap, flags=re.I)
+        gaps.append(gap)
     explicit_or = any(re.search(r"\bor\b", gap, re.I) for gap in gaps)
     explicit_and = any(re.search(r"\band\b", gap, re.I) for gap in gaps)
 
@@ -2176,6 +2211,34 @@ def _examples_expression(
     marker = _example_marker(sentence.text)
     if marker is None or re.search(r"\b(?:at\s+least\s+one|one\s+of|either)\b", sentence.text, re.I):
         return None
+    # A conjunction outside a closed parenthetical example list belongs to
+    # the requirement, not to its illustrative members: tools (e.g. Jira)
+    # OR Agile is satisfied by either branch.
+    opening = sentence.text.rfind('(', 0, _example_marker_start(marker))
+    if opening >= 0:
+        depth = 1
+        closing = None
+        for offset in range(opening + 1, len(sentence.text)):
+            depth += (sentence.text[offset] == '(') - (sentence.text[offset] == ')')
+            if depth == 0:
+                closing = offset
+                break
+        tail = re.match(r'\s*,?\s*(or|and)\b', sentence.text[closing + 1:], re.I) if closing is not None else None
+        if tail:
+            left_components = [item for item in components if item.end <= sentence.start + closing + 1]
+            right_components = [item for item in components if item.start >= sentence.start + closing + 1 + tail.end()]
+            left_sentence = replace(sentence, text=sentence.text[:closing + 1], end=sentence.start + closing + 1)
+            left_result = _examples_expression(left_sentence, left_components, requirement_id + '-scope', confidence)
+            if left_result is not None and right_components:
+                right_nodes = [_component_node(sentence, item, requirement_id + '-tail', index, confidence)
+                               for index, item in enumerate(right_components, start=1)]
+                right = _relation_tree(sentence, right_components, right_nodes, requirement_id + '-tail', confidence)
+                expression_type = AnyExpression if tail.group(1).casefold() == 'or' else AllExpression
+                return expression_type(
+                    kind='any' if expression_type is AnyExpression else 'all',
+                    id=requirement_id + '-parenthetical-scope',
+                    children=[left_result[0], right], confidence=confidence,
+                ), [*left_result[1], *right_components]
     marker_start = sentence.start + _example_marker_start(marker)
     marker_end = sentence.start + _example_marker_end(marker)
     example_components = [item for item in components if item.start >= marker_end]

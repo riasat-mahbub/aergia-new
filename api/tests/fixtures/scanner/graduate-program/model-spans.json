@@ -1,0 +1,231 @@
+{
+  "model": "fastino/gliner2.5-small-v1",
+  "revision": "cab1bddfd30fda7b803a4691c41f90378a2d517a",
+  "inference_path": "long",
+  "spans": [
+    {
+      "label": "candidate_requirement",
+      "text": "Eligible for Bell's Graduate Program",
+      "start": 3241,
+      "end": 3277,
+      "confidence": 0.8541081547737122
+    },
+    {
+      "label": "candidate_requirement",
+      "text": "Students & Graduates website",
+      "start": 3297,
+      "end": 3325,
+      "confidence": 0.5085613131523132
+    },
+    {
+      "label": "hard_skill",
+      "text": "cutting-edge technology",
+      "start": 356,
+      "end": 379,
+      "confidence": 0.5869206190109253
+    },
+    {
+      "label": "hard_skill",
+      "text": "AI tools",
+      "start": 381,
+      "end": 389,
+      "confidence": 0.8319748640060425
+    },
+    {
+      "label": "hard_skill",
+      "text": "AI tools",
+      "start": 1161,
+      "end": 1169,
+      "confidence": 0.8077439069747925
+    },
+    {
+      "label": "hard_skill",
+      "text": "MLE",
+      "start": 1931,
+      "end": 1934,
+      "confidence": 0.5269716382026672
+    },
+    {
+      "label": "hard_skill",
+      "text": "programming, scripting",
+      "start": 3491,
+      "end": 3513,
+      "confidence": 0.550021231174469
+    },
+    {
+      "label": "hard_skill",
+      "text": "analytical languages",
+      "start": 3518,
+      "end": 3538,
+      "confidence": 0.5579099059104919
+    },
+    {
+      "label": "hard_skill",
+      "text": "Python",
+      "start": 3546,
+      "end": 3552,
+      "confidence": 0.657620370388031
+    },
+    {
+      "label": "hard_skill",
+      "text": "SQL",
+      "start": 3554,
+      "end": 3557,
+      "confidence": 0.7018292546272278
+    },
+    {
+      "label": "hard_skill",
+      "text": "R",
+      "start": 3559,
+      "end": 3560,
+      "confidence": 0.6245431900024414
+    },
+    {
+      "label": "hard_skill",
+      "text": "Foundational knowledge of databases, data modeling standards",
+      "start": 3727,
+      "end": 3787,
+      "confidence": 0.7336148619651794
+    },
+    {
+      "label": "hard_skill",
+      "text": "data pipelines/ETL concepts, and cloud-native environments",
+      "start": 3789,
+      "end": 3847,
+      "confidence": 0.8123124837875366
+    },
+    {
+      "label": "hard_skill",
+      "text": "object-oriented programming or scripting languages",
+      "start": 3921,
+      "end": 3971,
+      "confidence": 0.8166623711585999
+    },
+    {
+      "label": "hard_skill",
+      "text": "AI/ML lifecycle principles, Generative AI concepts, and LLMs",
+      "start": 4347,
+      "end": 4407,
+      "confidence": 0.7529139518737793
+    },
+    {
+      "label": "hard_skill",
+      "text": "Artificial intelligence",
+      "start": 7864,
+      "end": 7887,
+      "confidence": 0.9743484258651733
+    },
+    {
+      "label": "education_requirement",
+      "text": "Bachelor's degree",
+      "start": 2956,
+      "end": 2973,
+      "confidence": 0.5633493065834045
+    },
+    {
+      "label": "education_requirement",
+      "text": "CEGEP diploma in Computer Science, Mathematics, Engineering, Statistics, Business Analytics, Information Systems, or a related field",
+      "start": 3012,
+      "end": 3144,
+      "confidence": 0.7567083239555359
+    },
+    {
+      "label": "education_requirement",
+      "text": "French",
+      "start": 5888,
+      "end": 5894,
+      "confidence": 0.8529838919639587
+    },
+    {
+      "label": "certification_requirement",
+      "text": "Bell",
+      "start": 6249,
+      "end": 6253,
+      "confidence": 0.5722242593765259
+    },
+    {
+      "label": "certification_requirement",
+      "text": "Bell",
+      "start": 6971,
+      "end": 6975,
+      "confidence": 0.5596081614494324
+    },
+    {
+      "label": "domain_knowledge",
+      "text": "Data Science",
+      "start": 1887,
+      "end": 1899,
+      "confidence": 0.7169806957244873
+    },
+    {
+      "label": "domain_knowledge",
+      "text": "core programming principles",
+      "start": 3635,
+      "end": 3662,
+      "confidence": 0.6507829427719116
+    },
+    {
+      "label": "domain_knowledge",
+      "text": "object-oriented concepts, or version control",
+      "start": 3664,
+      "end": 3708,
+      "confidence": 0.6538093686103821
+    },
+    {
+      "label": "domain_knowledge",
+      "text": "databases",
+      "start": 3753,
+      "end": 3762,
+      "confidence": 0.5724808573722839
+    },
+    {
+      "label": "domain_knowledge",
+      "text": "data modeling standards",
+      "start": 3764,
+      "end": 3787,
+      "confidence": 0.6851544976234436
+    },
+    {
+      "label": "domain_knowledge",
+      "text": "data pipelines/ETL concepts",
+      "start": 3789,
+      "end": 3816,
+      "confidence": 0.6231512427330017
+    },
+    {
+      "label": "domain_knowledge",
+      "text": "cloud-native environments",
+      "start": 3822,
+      "end": 3847,
+      "confidence": 0.6753643155097961
+    },
+    {
+      "label": "domain_knowledge",
+      "text": "AI/ML lifecycle principles",
+      "start": 4347,
+      "end": 4373,
+      "confidence": 0.603161096572876
+    },
+    {
+      "label": "domain_knowledge",
+      "text": "prompt engineering",
+      "start": 4448,
+      "end": 4466,
+      "confidence": 0.5263298749923706
+    },
+    {
+      "label": "domain_knowledge",
+      "text": "Agile concepts",
+      "start": 4685,
+      "end": 4699,
+      "confidence": 0.5514848232269287
+    },
+    {
+      "label": "domain_knowledge",
+      "text": "French",
+      "start": 5888,
+      "end": 5894,
+      "confidence": 0.7349045872688293
+    }
+  ]
+}

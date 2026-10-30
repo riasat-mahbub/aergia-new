@@ -288,8 +288,8 @@ def test_scanner_service_keeps_four_independent_branches_and_versions_them() -> 
     assert result.lexical.status.value == "evaluated"
     assert result.presentation_quality.status.value == "evaluated"
     assert result.pdf_recovery.status is PDFRecoveryStatus.UNAVAILABLE
-    assert result.versions.extractor_version == "gliner2.5-structured-v12"
-    assert result.versions.matcher_version == "job-fit-v4"
+    assert result.versions.extractor_version == "gliner2.5-structured-v13"
+    assert result.versions.matcher_version == "job-fit-v5"
     assert result.versions.lexical_version == "ats-lexical-v6"
     assert result.versions.quality_version == "resume-presentation-v2"
     assert result.versions.semantic_score_version == "job-fit-v5"

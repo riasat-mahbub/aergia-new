@@ -910,7 +910,8 @@ def _is_unassessable_fallback(leaf: RequirementLeaf) -> bool:
     tokens = _WORD_RE.findall(_normalize(name))
     sentence_cues = len(tokens) >= 8 and (
         re.search(r"\b(?:experience|ability|responsible|demonstrated|translate|deliver|manage|"
-                  r"develop|support|work|while|across|into)\b", name, re.I)
+                  r"develop|build|deploy|scale|design|maintain|analyze|analyse|evaluate|"
+                  r"support|work|while|across|into)\b", name, re.I)
         or sum(token.endswith(("ed", "ing")) for token in tokens) >= 2
     )
     return sentence_cues and len(name) >= 45
@@ -1158,6 +1159,7 @@ _DEGREE_STUDY_FIELDS = frozenset({
 _DEGREE_FIELD_STOP_WORDS = frozenset({
     "a", "an", "and", "degree", "in", "of", "the", "bachelor", "bachelors",
     "master", "masters", "associate", "undergraduate", "doctoral", "doctorate",
+    "college", "cegep", "diploma",
 })
 
 
@@ -1341,7 +1343,7 @@ def _degree_rank(value: str) -> int:
         return 3
     if re.search(r"\b(?:bachelor|bsc|b\.s|b\.a|undergraduate)\b", normalized):
         return 2
-    if re.search(r"\bassociate(?:'s)?\b", normalized):
+    if re.search(r"\bassociate(?:'s)?\b|\bdiploma\b", normalized):
         return 1
     return 0
 

@@ -34,7 +34,7 @@ from app.scanner.scoring import (
 )
 from app.services.requirement_extractor import RequirementExtractionError
 
-MATCHER_VERSION = "job-fit-v4"
+MATCHER_VERSION = "job-fit-v5"
 LEXICAL_VERSION = "ats-lexical-v6"
 # Bump when renderer code changes in a way that can alter PDF output while
 # the canonical CV payload and template manifest remain unchanged.

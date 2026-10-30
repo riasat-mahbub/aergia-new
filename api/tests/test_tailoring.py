@@ -64,7 +64,7 @@ def offline_scanner(monkeypatch):
 
     monkeypatch.setattr(application_service_module, "ScannerService", Scanner)
     monkeypatch.setattr(tailoring_service_module, "ScannerService", Scanner)
-    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "gliner2.5-structured-v12")
+    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "gliner2.5-structured-v13")
 
 
 @pytest.mark.asyncio
@@ -88,7 +88,7 @@ async def test_protocol_v10_exposes_every_library_entry_and_preserves_frozen_dos
 
     monkeypatch.setattr(application_service_module, "ScannerService", _FixtureScanner)
     monkeypatch.setattr(tailoring_service_module, "ScannerService", _FixtureScanner)
-    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "gliner2.5-structured-v12")
+    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "gliner2.5-structured-v13")
 
     email = f"full-dossier-tailoring-{uuid4().hex}@example.com"
     await client.post("/api/v1/auth/register", json={"email": email, "password": "testpass123"})
@@ -422,7 +422,7 @@ async def test_tailoring_submit_creates_owned_review_draft_without_promoting_it(
             super().__init__(extractor=_FixtureExtractor())
 
     monkeypatch.setattr(tailoring_service_module, "ScannerService", _FixtureScanner)
-    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "gliner2.5-structured-v12")
+    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "gliner2.5-structured-v13")
     evaluation_calls = 0
     original_evaluate = tailoring_service_module.evaluate_tailoring
 
