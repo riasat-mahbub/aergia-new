@@ -32,7 +32,7 @@ spans through the new extractor and matcher. No CV wording was changed.
 | Diagnostic | Baseline | Repaired |
 | --- | --- | --- |
 | Requirement count | 25 | 35 |
-| job_fit | 0.06410256410256411 | 0.45694444444444443 |
+| job_fit | 0.06410256410256411 | 0.4423611111111111 |
 | evidence_scorable_fraction | 1 | 1.0 |
 | classified_fraction | 0.5833333333333334 | 0.9710144927536232 |
 | supported_requirement_count | 2 | 10 |

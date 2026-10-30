@@ -92,7 +92,12 @@ def test_multiline_parenthetical_example_remains_with_its_bullet() -> None:
     first = result.requirements[0]
     assert first.source.original_text == "Build LLM pipelines using patterns like PEFT (e.g.,\n  LoRA, QLoRA) for internal services."
     assert source[first.source.source_start : first.source.source_end] == first.source.original_text
-    assert {"PEFT", "LoRA", "QLoRA"} <= set(_leaf_names(first))
+    leaves = _walk_leaves(first.expression)
+    assert {"parameter-efficient fine-tuning", "LoRA", "QLoRA"} <= {
+        leaf.concept.name for leaf in leaves
+    }
+    peft = next(leaf for leaf in leaves if leaf.concept.name == "parameter-efficient fine-tuning")
+    assert peft.concept.source_text == "PEFT"
 
 
 @pytest.mark.parametrize(
@@ -445,7 +450,7 @@ def test_captured_model_spans_compose_with_deterministic_normalization() -> None
         line
         for line in source.splitlines()
         if "patterns like RAG, Agentic workflows" in line
-    )
+    ).strip()
     for result in (rules_result, model_result):
         requirement = next(item for item in result.requirements if item.source.original_text == pipeline_source)
         assert {

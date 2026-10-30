@@ -1,6 +1,6 @@
 # Repair job-fit extraction and evidence matching
 
-Status: implementation in progress on `fix/job-fit-evidence-matching`.
+Status: implemented and verified on `fix/job-fit-evidence-matching`.
 Root bug: `BUG-01M66SN72BF8QB5D3SSDJBSP6N`.
 
 ## Execution checkpoint
@@ -21,8 +21,11 @@ explanations and release verification.
 - The aggregation audit found a separate ANY coverage defect. Its correction
   requires scoring version v5, with existing weights unchanged.
 
-Final integrated results, deployment state and rescan instructions will be
-recorded in the completion report. No live scan result has been overwritten.
+Final integrated results and targeted rescan instructions are recorded in
+[the completion report](../verification/2026-10-30-job-fit-repair-completion.md).
+The full backend suite passed (1,067 tests, one skipped); final reviewer
+edge-case fixes passed the 107-test matching/integration suite. The release
+smoke gate passed. No scan result was persisted by the repair's dry runs.
 
 ## Outcome
 

@@ -74,7 +74,7 @@ _NON_CANDIDATE_ACTIVITY_RE = re.compile(
     re.I,
 )
 _NEGATION_RE = re.compile(
-    r"\b(?:never|without|did\s+not|didn't|does\s+not|doesn't|do\s+not|don't|"
+    r"\b(?:no|never|without|did\s+not|didn't|does\s+not|doesn't|do\s+not|don't|"
     r"was\s+not|wasn't|were\s+not|weren't|has\s+not|hasn't|have\s+not|haven't|"
     r"had\s+not|hadn't|not\s+yet|failed\s+to)\b",
     re.I,
@@ -664,6 +664,8 @@ def _canonical_concept(concept: object) -> str | None:
 def _concept_aliases(concept: object) -> tuple[_AliasHint, ...]:
     name = str(_value(concept, "name", ""))
     normalized = _normalize(name)
+    if normalized == "generative ai":
+        normalized = "genai"
     if normalized in _SEMANTIC_ALIASES:
         specific = _SEMANTIC_ALIASES[normalized]
     else:
@@ -686,7 +688,8 @@ def _concept_aliases(concept: object) -> tuple[_AliasHint, ...]:
 
 
 def _semantic_pattern_hit(text: str, concept: object) -> _ConceptHit | None:
-    normalized_name = _canonical_concept(concept) or _normalize(str(_value(concept, "name", "")))
+    name = _normalize(str(_value(concept, "name", "")))
+    normalized_name = name if name in _SEMANTIC_PATTERNS else _normalize(_canonical_concept(concept) or name)
     if re.fullmatch(r"(?:(?:strong|effective|excellent|good)\s+)?communication(?:\s+skills?)?", normalized_name):
         normalized_name = "communication"
     for pattern, status in _SEMANTIC_PATTERNS.get(normalized_name, ()):
@@ -823,9 +826,10 @@ def _matched_polarity(
     if not match:
         return False, False
     prefix = context[max(0, match.start() - 65) : match.start()]
+    prefix = re.split(r"\b(?:but|however|whereas|yet)\b", prefix, flags=re.I)[-1]
     suffix = context[match.end() : match.end() + 65]
-    negative_prefix = bool(_NEGATION_RE.search(prefix)) and not re.search(r"\bnot\s+only\b", prefix, re.I)
-    negative_suffix = bool(re.match(r"\W*(?:(?:is|are|was|were|has\s+been|have\s+been)\s+)?(?:not|never|without)\b", suffix, re.I))
+    negative_prefix = bool(_NEGATION_RE.search(re.sub(r"\bnot\s+only\b", "", prefix, flags=re.I)))
+    negative_suffix = bool(re.match(r"\W*(?:(?:is|are|was|were|has\s+been|have\s+been)\s+)?(?:not(?!\s+only\b)|never|without)\b", suffix, re.I))
     future_prefix = bool(_FUTURE_INTENT_RE.search(prefix))
     future_suffix = bool(
         re.match(r"\W*(?:(?:is|are|was|were)\s+)?(?:planned|scheduled|expected)\b", suffix, re.I)
@@ -912,16 +916,6 @@ def _is_unassessable_fallback(leaf: RequirementLeaf) -> bool:
     return sentence_cues and len(name) >= 45
 
 
-def _fallback_assessment_field(fields: Sequence[CVTextField]) -> CVTextField | None:
-    preferred = [
-        field for field in fields
-        if field.section_type in {"experience", "work_experience", "projects", "project", "profile"}
-        and field.field_key.casefold() not in {"start_date", "end_date", "current", "position", "title"}
-    ]
-    candidates = preferred or list(fields)
-    return candidates[0] if candidates else None
-
-
 def _matched_contexts(fields: Sequence[CVTextField], hit: _ConceptHit) -> tuple[list[CVTextField], list[str]]:
     matched_fields: list[CVTextField] = []
     contexts: list[str] = []
@@ -952,7 +946,9 @@ def _expectation_support(expectation: Expectation, concept: object, fields: Sequ
     text = "\n".join(contexts)
     kind = expectation.kind
     experience = _is_experience_context(matched_fields)
-    normalized_concept = _canonical_concept(concept) or _normalize(str(_value(concept, "name", "")))
+    normalized_concept = _normalize(_canonical_concept(concept) or str(_value(concept, "name", "")))
+    if normalized_concept == "generative ai" and re.search(r"\b(?:code|coding)\b", expectation.qualifier or "", re.I):
+        normalized_concept = "genai"
     qualifier = _normalize(expectation.qualifier or "")
     active_contexts = [
         context for context in contexts
@@ -989,7 +985,7 @@ def _expectation_support(expectation: Expectation, concept: object, fields: Sequ
         return EvidenceStatus.NOT_EVIDENCED, []
 
     if normalized_concept == "documentation" and re.search(
-        r"\b(?:as[- ]built|support|client\s+solution|internal\s+team)\b", qualifier, re.I
+        r"\b(?:as[- ]built|support\s+documentation|client\s+solution|internal\s+team)\b", qualifier, re.I
     ):
         # Research/publication documentation transfers to technical
         # documentation, but it does not prove the posting's client-solution
@@ -1182,8 +1178,12 @@ def _degree_field_matches(required: str, entry_text: str) -> tuple[bool, bool]:
     required_token_sets = [tokens for tokens in required_token_sets if tokens]
     if not required_token_sets:
         return False, False
-    has_field_text = any(candidate_tokens & tokens for tokens in required_token_sets)
-    return any(tokens <= candidate_tokens for tokens in required_token_sets), has_field_text
+    if any(tokens <= candidate_tokens for tokens in required_token_sets):
+        return True, True
+    if candidate_tokens <= {"science", "arts", "engineering", "bsc", "msc", "ba", "bs", "ms", "beng"}:
+        return False, False
+    has_field_text = bool(candidate_tokens)
+    return False, has_field_text
 
 
 def _constraint_result(constraint: Constraint, fields: Sequence[CVTextField], concept: object, as_of: date) -> _ConstraintResult:
@@ -1424,13 +1424,26 @@ def _evidence_for_leaf(
     skill_identity: bool = False,
 ) -> list[Evidence]:
     groups = _field_groups(fields)
-    constraint_results = [_constraint_result(item, fields, leaf.concept, as_of) for item in leaf.constraints]
+    degree_constraints = [item for item in leaf.constraints if isinstance(item, DegreeConstraint)]
+    constraint_results = [_constraint_result(item, fields, leaf.concept, as_of) for item in leaf.constraints if not isinstance(item, DegreeConstraint)]
+    degree_results_by_group = [
+        [_constraint_result(item, group, leaf.concept, as_of) for item in degree_constraints]
+        for group in groups
+    ]
+    has_qualifying_degree = any(
+        results and all(item.evidence.status is EvidenceStatus.SUPPORTED for item in results)
+        for results in degree_results_by_group
+    )
     global_constraint_fields = [field for item in constraint_results for field in item.fields]
     constraint_evidence = [item.evidence for item in constraint_results]
     results: list[Evidence] = []
     evidence_index = 0
-    for group in groups:
+    for group, local_degree_results in zip(groups, degree_results_by_group):
         group_text = "\n".join(field.text for field in group)
+        if has_qualifying_degree and local_degree_results and not all(
+            item.evidence.status is EvidenceStatus.SUPPORTED for item in local_degree_results
+        ):
+            continue
         if skill_identity:
             name = str(_value(leaf.concept, "name", ""))
             match = next((
@@ -1443,14 +1456,24 @@ def _evidence_for_leaf(
                 EvidenceMethod.SKILL_IDENTITY,
                 match[1],
             ) if match else None
+            if match:
+                context = _matched_contexts([match[0]], concept_hit)[1]
+                positive = any(
+                    not any(_matched_polarity(item, match[1])) and not _is_non_candidate_context(item)
+                    for item in context
+                )
+                if not positive:
+                    concept_hit = None
+                    match = None
             expectation_status = EvidenceStatus.SUPPORTED if match else EvidenceStatus.NOT_EVIDENCED
             expectation_fields = [match[0]] if match else []
         else:
-            concept_hit = _best_concept_hit(group_text, leaf.concept)
+            concept_hit = _degree_concept_hit(leaf.concept, group) or _best_concept_hit(group_text, leaf.concept)
             expectation_status, expectation_fields = _expectation_support(leaf.expectation, leaf.concept, group, concept_hit)
         concept_status = concept_hit.status if concept_hit else EvidenceStatus.NOT_EVIDENCED
         relevant_fields = list(expectation_fields) if skill_identity else (list(group) if concept_hit else [])
         relevant_fields.extend(expectation_fields)
+        relevant_fields.extend(field for item in local_degree_results for field in item.fields)
         relevant_fields.extend(
             field
             for field in global_constraint_fields
@@ -1465,6 +1488,7 @@ def _evidence_for_leaf(
             for item in constraint_results
             if any(group and _group_key(field) == _group_key(group[0]) for field in item.fields)
         ]
+        group_constraints.extend(item.evidence for item in local_degree_results if item.fields)
         strength = (
             EvidenceStrength.STRONG_RELATED_EVIDENCE
             if skill_identity and concept_hit is not None
@@ -1575,12 +1599,15 @@ def evaluate_semantic_coverage(
     evaluations: list[RequirementEvaluation] = []
     for requirement in requirements:
         evidence_by_node: dict[str, list[Evidence]] = {}
+        unverifiable_node_ids: set[str] = set()
         for leaf in _walk_leaves(requirement.expression):
             skill_identity = _ordinary_skill_leaf(leaf, requirement)
             leaf_evidence = _evidence_for_leaf(leaf, fields, as_of_date, skill_identity=skill_identity)
+            if not leaf_evidence and _is_unassessable_fallback(leaf):
+                unverifiable_node_ids.add(leaf.id)
             evidence_by_node[leaf.id] = leaf_evidence
             evidence.extend(leaf_evidence)
-        evaluations.append(aggregate_requirement(requirement, evidence_by_node))
+        evaluations.append(aggregate_requirement(requirement, evidence_by_node, unverifiable_node_ids=unverifiable_node_ids))
     return SemanticAnalysis(
         status=AnalysisStatus.EVALUATED,
         requirements=evaluations,

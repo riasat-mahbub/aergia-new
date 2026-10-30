@@ -130,7 +130,7 @@ def test_agile_is_supported_by_a_paraphrased_delivery_predicate(repair_cv: dict[
 @pytest.mark.parametrize(
     ("description", "expected_expectation"),
     [
-        ("Built a billing API. Agile methodology was listed in a course outline.", EvidenceStatus.PARTIAL),
+        ("Built a billing API. Agile methodology was listed in a course outline.", EvidenceStatus.NOT_EVIDENCED),
         ("We plan to adopt Agile next year.", EvidenceStatus.NOT_EVIDENCED),
         ("We did not use Agile on the project.", EvidenceStatus.NOT_EVIDENCED),
     ],
@@ -201,10 +201,43 @@ def test_low_confidence_sentence_fallback_is_unverifiable_but_named_tool_is_abse
 
     assert result.requirements[0].status is EvidenceStatus.UNVERIFIABLE
     fallback_evidence = [item for item in result.evidence if item.id.startswith("ev-sentence-fallback")]
-    assert fallback_evidence
-    assert all(item.concept_status is EvidenceStatus.UNVERIFIABLE for item in fallback_evidence)
-    assert all(item.expectation_status is EvidenceStatus.UNVERIFIABLE for item in fallback_evidence)
+    assert not fallback_evidence  # Extraction uncertainty is not CV evidence.
+    assert not result.requirements[0].expression.evidence_ids
     assert result.requirements[1].status is EvidenceStatus.NOT_EVIDENCED
+    empty_result = evaluate_semantic_coverage([fallback], {"sections": []})
+    assert empty_result.requirements[0].status is EvidenceStatus.UNVERIFIABLE
+    assert not empty_result.evidence
+
+
+@pytest.mark.parametrize("description", [
+    "Built Docker applications without Kubernetes.",
+    "Plan to adopt Kubernetes next year.",
+    "Kubernetes experience was requested in the posting.",
+    "No experience with Kubernetes.",
+])
+def test_named_tool_identity_does_not_credit_negation_future_or_posting(description: str) -> None:
+    requirement = _requirement(
+        "kubernetes", "Kubernetes", ExpectationKind.PRACTICAL_USE,
+        concept_family="hard_skill", requirement_family=RequirementFamily.TECHNICAL_SKILL,
+    )
+    cv = {"sections": [{"id": "experience", "type": "experience", "enabled": True,
+                        "data": [{"id": "job", "description": description}]}]}
+    result = evaluate_semantic_coverage([requirement], cv)
+    assert result.requirements[0].status is EvidenceStatus.NOT_EVIDENCED
+
+
+def test_not_only_is_positive_tool_use() -> None:
+    requirement = _requirement(
+        "python", "Python", ExpectationKind.PRACTICAL_USE,
+        concept_family="hard_skill", requirement_family=RequirementFamily.TECHNICAL_SKILL,
+    )
+    cv = {"sections": [{"id": "experience", "type": "experience", "enabled": True,
+                        "data": [{"id": "job", "description": "Used Python not only for the API but also for deployment."}]}]}
+    result = evaluate_semantic_coverage([requirement], cv)
+    assert result.requirements[0].status is EvidenceStatus.SUPPORTED
+    cv['sections'][0]['data'][0]['description'] = 'No Kubernetes experience, but used Python for the API.'
+    result = evaluate_semantic_coverage([requirement], cv)
+    assert result.requirements[0].status is EvidenceStatus.SUPPORTED
 
 
 def test_exact_sentence_fallback_with_meaningful_action_can_be_supported() -> None:
@@ -302,3 +335,38 @@ def test_unrelated_degree_field_does_not_satisfy_structured_degree_requirement()
 
     assert result.requirements[0].status is EvidenceStatus.CONFLICTING
     assert result.evidence[0].constraints[0].status is EvidenceStatus.CONFLICTING
+
+
+def test_degree_level_and_field_cannot_be_borrowed_between_entries() -> None:
+    constraint = DegreeConstraint(
+        id="bachelor-cs", kind="degree", level="bachelor", field_of_study="computer science",
+        source_text="Bachelor's degree in computer science", confidence=0.95,
+    )
+    requirement = _requirement(
+        "degree-local", "Bachelor's degree", ExpectationKind.PRIOR_EXPERIENCE,
+        concept_family="education", requirement_family=RequirementFamily.EDUCATION,
+        constraints=[constraint],
+    )
+    cv = {"sections": [{"id": "education", "type": "education", "enabled": True, "data": [
+        {"id": "music", "degree": "Bachelor of Music"},
+        {"id": "cs-course", "degree": "Certificate in Computer Science"},
+    ]}]}
+    result = evaluate_semantic_coverage([requirement], cv)
+    assert result.requirements[0].status is not EvidenceStatus.SUPPORTED
+    cv['sections'][0]['data'][1]['degree'] = 'Master of Computer Science'
+    result = evaluate_semantic_coverage([requirement], cv)
+    assert result.requirements[0].status is EvidenceStatus.SUPPORTED
+    assert all(
+        location.entry_id == 'cs-course'
+        for evidence in result.evidence for location in evidence.locations
+    )
+    cv['sections'][0]['data'] = [{"id": "unspecified", "degree": "Bachelor of Science"}]
+    result = evaluate_semantic_coverage([requirement], cv)
+    assert result.requirements[0].status is EvidenceStatus.PARTIAL
+    assert result.evidence[0].constraints[0].status is EvidenceStatus.NOT_EVIDENCED
+    engineering_constraint = constraint.model_copy(update={"field_of_study": "engineering"})
+    engineering_leaf = requirement.expression.model_copy(update={"constraints": [engineering_constraint]})
+    engineering_requirement = requirement.model_copy(update={"expression": engineering_leaf})
+    cv['sections'][0]['data'] = [{"id": "engineering", "degree": "Bachelor of Engineering"}]
+    result = evaluate_semantic_coverage([engineering_requirement], cv)
+    assert result.requirements[0].status is EvidenceStatus.SUPPORTED
