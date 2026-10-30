@@ -169,6 +169,17 @@ Use the JSON report after every preview:
    arbitrary second edit or cosmetic change.
 
 There are at most five successful agent previews, including the first one.
+Use the available page area deliberately to produce a polished one-page CV.
+When the content fits with room to spare, increase readable font sizes,
+adjust font weights for hierarchy, and balance line, entry and section
+spacing instead of leaving the text unnecessarily small or the page sparse.
+When space is tight, rebalance those settings and tighten prose while
+preserving important evidence. Use only supported renderer controls, keep
+comfortable margins and clear visual grouping, and judge the actual PDF:
+aim for a well-proportioned page, not edge-to-edge density. A meaningful
+improvement to readability or page balance warrants a preview within the
+existing budget; batch related layout adjustments together.
+
 Keep the document concise and readable; one page is a preference, subject to
 the user's request and the evidence the job needs. Use paragraphs across
 comparable entries when that suits the CV's dominant style and helps fit the
