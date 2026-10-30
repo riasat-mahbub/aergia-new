@@ -82,6 +82,7 @@ export function createDefaultSectionData(type: string): unknown {
         {
           id: generateInstanceId(),
           name: "",
+          subtitle: "",
           url: "",
           link_text: "",
           start_date: "",

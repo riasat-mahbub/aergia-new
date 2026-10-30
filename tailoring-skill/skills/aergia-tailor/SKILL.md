@@ -95,12 +95,21 @@ For a growth area, use truthful future-facing language such as “seeking to
 apply” or “ready to learn.” Preserve supplied identity and contact details,
 and disclose location no more precisely than needed.
 
-When the required work location clearly differs from the candidate's current
-location, append `(Open to relocation)` to `profile.data.location`, preserving
-the actual location. Do not duplicate an existing note. Leave location
-unchanged when either location is unspecified or ambiguous, when the job
-allows remote work from the candidate's location, or when the user instructs
-against relocation. Apply this only to the tailored candidate.
+Keep links useful on a printed CV: use visible compact addresses such as
+`github.com/handle`, `linkedin.com/in/handle`, and `rmahbub.com/project`.
+Do not replace readable addresses with platform names, icons alone, or
+generic labels such as “Website” or “View project.” Preserve profile-owned
+contact fields and actual link destinations. Use a shorter address only
+when it is supplied as an existing URL; never invent a redirect.
+
+For this Halifax-based user's tailored CVs, include `Halifax, NS` in
+`profile.data.location` only when the job explicitly lists Halifax, Nova Scotia
+as a work location and the dossier confirms the candidate lives there.
+Otherwise omit the profile location or set it to an empty string, including
+for remote jobs and jobs with an unspecified location. Do not add an
+“Open to relocation” note. Follow explicit session corrections if this
+preference changes. Apply this only to the tailored candidate; never edit
+the saved profile or imply the candidate lives in the job's location.
 
 Write the whole candidate object to `output/candidate.json`. Its essential
 shape is:

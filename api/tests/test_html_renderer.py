@@ -81,7 +81,7 @@ def test_reference_model_html_output_is_stable():
 
     html = HTMLDocumentRenderer().render(_model()).encode("utf-8")
     assert hashlib.sha256(html).hexdigest() == (
-        "a653d93da023ed4eba49fb3f82679ff8975623271bec5b91f36085d34cbd0153"
+        "265f55eddf768f7df2eb83c7df0c78b88eeeee7f32d1d222155cd340be483deb"
     )
 
 def test_renders_preview_page_flow_metadata_without_changing_document_structure():
@@ -189,7 +189,7 @@ def test_classic_authored_section_styles_and_compact_override_remain_effective()
     assert entry_open is not None and "gap:16px" in entry_open.group(0)
 
 
-def test_explicit_profile_body_size_keeps_existing_name_override_behavior():
+def test_explicit_profile_body_size_preserves_name_hierarchy():
     manifest = _manifest("generic-minimal")
     doc = Document(sections=[Section(
         id="p",
@@ -202,6 +202,7 @@ def test_explicit_profile_body_size_keeps_existing_name_override_behavior():
     assert 'data-preview-body-size="true"' in html
     assert "--section-body-size:1.125rem" in html
     assert "line-height:1.7" in html
+    assert 'section[data-preview-body-size] .f-name' not in html
 
 
 def test_explicit_none_spacing_controls_override_minimal_template_gaps():
@@ -673,6 +674,7 @@ def test_link_field_renders_in_full_width_row_after_title_and_date():
     html = HTMLDocumentRenderer().render(model)
     assert "entry-structured" in html
     assert "entry-link-row" in html
+    assert 'text-align:right;overflow-wrap:anywhere' in html
     assert 'class="f-link"' in html
     assert 'href="https://aergia.dev"' in html
     assert "grid-template-columns:5fr 1fr" not in html
@@ -897,7 +899,7 @@ def test_two_column_field_spacing_does_not_move_right_rail():
     link_row = re.search(r'<div class="entry-link-row"[^>]*>', html)
     assert entry_m is not None and link_row is not None
     assert "gap:24px" in entry_m.group(0)
-    assert "width:100%" in link_row.group(0)
+    assert "margin-left:auto" in link_row.group(0)
 
 
 def test_structured_research_keeps_title_date_metadata_link_and_body_ordered():

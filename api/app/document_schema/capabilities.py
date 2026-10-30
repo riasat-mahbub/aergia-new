@@ -81,6 +81,7 @@ SECTION_FIELDS: dict[str, dict[str, str]] = {
     "projects": {
         "id": "id",
         "name": "string",
+        "subtitle": "string",
         "url": "url",
         "link_text": "string",
         "start_date": "date",

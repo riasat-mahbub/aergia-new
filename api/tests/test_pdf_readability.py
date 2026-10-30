@@ -59,6 +59,7 @@ def readability_sections(layout: str = "two-column", page_break: bool = False) -
             "data": {
                 "name": "Example Candidate", "email": "candidate@example.com",
                 "site_url": "https://example.com", "location": "Halifax, NS",
+                "show_urls": True,
                 "social_links": [{"url": PROFILE_URL, "icon": "linkedin"}],
                 "summary": "Building reliable document tools for teams.",
             },
@@ -90,12 +91,14 @@ def readability_sections(layout: str = "two-column", page_break: bool = False) -
             "data": [
                 {
                     "id": "project-library", "name": "Document Library",
+                    "subtitle": "Searchable document collection",
                     "start_date": "2026-04", "url": PROJECT_URL,
                     "description": "Library contribution: built a searchable document collection with automated exports.",
                     "tech_stack": ["Python", "React", "SQLAlchemy"],
                 },
                 {
                     "id": "project-tracker", "name": "Project Tracker",
+                    "subtitle": "Searchable project history",
                     "start_date": "2026-04", "url": "https://example.com/tracker",
                     "description": "Tracker contribution: implemented searchable project history and release checks.",
                     "tech_stack": ["TypeScript", "SQLite"],
@@ -143,8 +146,23 @@ async def test_template_pdf_keeps_project_metadata_before_body(seed, layout, pag
         assert 18.0 in _pdf_font_sizes(first_page, "Example Candidate")
         assert _pdf_font_sizes(first_page, "Work Experience") == {12.0}
         assert _pdf_font_sizes(first_page, "Delivered tested applications") == {expected_body_size}
-        assert _pdf_font_sizes(first_page, "candidate@example.com") == {expected_body_size}
-        assert _pdf_font_sizes(first_page, "January 2022") == {expected_body_size}
+        # The unified contact line uses its compact default independently
+        # of the template's prose size; explicit section sizing still wins.
+        assert _pdf_font_sizes(first_page, "candidate@example.com") == {8.25}
+        assert _pdf_font_sizes(first_page, "January 2022") == {9.0}
+
+        # Project links sit below the heading/date and reach the same right
+        # edge as the date, while remaining before the full-width body.
+        project_page = next(page for page in document.pages if page.search("Project Tracker", regex=False))
+        title = project_page.search("Project Tracker", regex=False)[0]
+        url = project_page.search("example.com/tracker", regex=False)[0]
+        date = next(hit for hit in project_page.search("April 2026", regex=False)
+                    if abs(hit["top"] - title["top"]) < 2)
+        body = project_page.search("Tracker contribution:", regex=False)[0]
+        assert abs(url["x1"] - date["x1"]) < 1
+        assert title["top"] < url["top"] < body["top"]
+        subtitle = project_page.search("Searchable project history", regex=False)[0]
+        assert abs(subtitle["top"] - url["top"]) < 1
 
     for parser, text in texts.items():
         assert text is not None, parser

@@ -101,6 +101,18 @@ def test_profile_social_run_carries_url_for_clickable_icon():
     assert social_fields[1].runs[0].style.link == "https://linkedin.com/in/ada"
 
 
+def test_project_subtitle_is_optional_secondary_metadata():
+    cv = _cv([{"id": "projects", "type": "projects", "title": "Projects", "data": [
+        {"id": "one", "name": "One", "subtitle": "  Document search  "},
+        {"id": "two", "name": "Two"},
+    ]}])
+    first, second = build_document(cv).sections[0].entries
+    subtitle = next(f for f in first.fields if f.key == "subtitle")
+    assert subtitle.group == "secondary"
+    assert subtitle.runs[0].text == "Document search"
+    assert not any(f.key == "subtitle" for f in second.fields)
+
+
 def test_profile_social_fallback_label_is_compact_url():
     cv = _cv([{
         "id": "s1", "type": "profile", "title": "Profile", "enabled": True,
@@ -109,6 +121,22 @@ def test_profile_social_fallback_label_is_compact_url():
     social = next(f for f in build_document(cv).sections[0].entries[0].fields if f.key == "social")
     assert social.runs[0].text == "github.com/ada?tab=repos"
     assert social.runs[0].style.link == "https://www.github.com/ada?tab=repos"
+
+
+def test_profile_preserves_printable_addresses_and_custom_labels():
+    data = {"name": "Ada", "social_links": [
+        {"label": "github.com/ada", "url": "https://github.com/ada", "icon": "github"},
+        {"label": "My professional profile", "url": "https://linkedin.com/in/ada", "icon": "linkedin"},
+    ]}
+    def socials():
+        cv = _cv([{"id": "p", "type": "profile", "title": "Profile", "data": data}])
+        return [f.runs[0] for f in build_document(cv).sections[0].entries[0].fields if f.key == "social"]
+
+    compact = socials()
+    assert [r.text for r in compact] == ["github.com/ada", "My professional profile"]
+    assert compact[0].style.link == "https://github.com/ada"
+    data["show_urls"] = True
+    assert socials()[0].text == "github.com/ada"
 
 
 def test_profile_site_field_carries_url_when_present():

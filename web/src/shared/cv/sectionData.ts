@@ -54,6 +54,7 @@ export interface SkillGroup {
 export interface ProjectEntry {
   id: string;
   name?: string;
+  subtitle?: string;
   url?: string;
   link_text?: string;
   start_date?: string;

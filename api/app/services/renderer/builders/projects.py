@@ -1,6 +1,6 @@
 """AST builder for the ``projects`` section.
 
-Fields per entry: ``project``, ``link`` (the URL), ``date``,
+Fields per entry: ``project``, ``link`` (the URL), ``date``, optional ``subtitle``,
 ``description``, ``tech`` (one per tech-stack item).
 """
 
@@ -41,6 +41,9 @@ def build_projects(instance: SectionInstance, resolved_layout: LayoutHints | Non
         )
         if date:
             fields.append(FieldBlock(key="date", group="secondary", align="right", runs=[TextRun(text=date)]))
+        subtitle = str(row.get("subtitle") or "").strip()
+        if subtitle:
+            fields.append(FieldBlock(key="subtitle", group="secondary", runs=[TextRun(text=subtitle)]))
         desc_block = rich_text_to_field_block("description", row.get("description"))
         if desc_block:
             fields.append(desc_block)

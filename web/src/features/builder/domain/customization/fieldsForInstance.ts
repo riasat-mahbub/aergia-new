@@ -102,6 +102,7 @@ const VOCAB: Record<string, FieldDef[]> = {
   ],
   projects: [
     { key: "project", label: "Name", sample: (e) => strOrEmpty(e.name) },
+    { key: "subtitle", label: "Subtitle", sample: (e) => strOrEmpty(e.subtitle) },
     { key: "link", label: "Link", sample: (e) => strOrEmpty(e.link_text ?? e.url) },
     { key: "date", label: "Date", sample: () => "2024" },
     { key: "tech", label: "Tech", sample: (e) => arrJoined(e.tech_stack), aggregate: true },

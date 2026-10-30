@@ -184,7 +184,7 @@ def _render_entry(
     # These semantically structured sections use the same readable source
     # order in every template, including templates that request stack layout.
     if section_type in {"projects", "research", "certifications"} or entry_layout == "two-column":
-        return _render_entry_two_column(entry, section_subsection, chip_keys)
+        return _render_entry_two_column(entry, section_subsection, chip_keys, section_type=section_type)
 
     # Field rhythm is independent from the section's outside margin. The
     # explicit ``field_gap`` control owns this value; when it is unset the
@@ -234,14 +234,14 @@ def _render_entry_two_column(
     entry: Entry,
     section_subsection: SubsectionStyle | None,
     chip_keys: list[str] | None = None,
+    section_type: str | None = None,
 ) -> str:
     """Render structured entries in a readable, source-ordered sequence.
 
-    Projects, research, and certifications put their title and date on one
-    row, then their secondary metadata, then a full-width link row, and
-    finally descriptions and other body fields. This keeps each link and
-    date attached to its own entry in extracted PDF text and gives long URLs
-    the full line width instead of a narrow right rail.
+    Projects share a metadata row between subtitle and right-aligned link;
+    without a subtitle the link joins the heading to avoid an empty row.
+    Research and certifications keep their full-width links after metadata.
+    Descriptions follow all metadata in the readable source order.
     """
 
     gap = (
@@ -270,6 +270,7 @@ def _render_entry_two_column(
             body_fields.append(field)
 
     rows: list[str] = []
+    inline_project_link = section_type == "projects" and not secondary_fields and bool(title_fields or date_fields)
     if title_fields or date_fields:
         title_html = "".join(
             _render_field_block(f, extra_style="flex:1;min-width:0", chip_keys=chip_keys)
@@ -284,17 +285,40 @@ def _render_entry_two_column(
             for f in date_fields
         )
         heading_style = "display:flex;flex-wrap:wrap;align-items:flex-start;width:100%;column-gap:0.5rem"
-        rows.append(f'<div class="entry-heading-row"{_style_attr(heading_style)}>{title_html}{date_html}</div>')
+        inline_link_html = ""
+        if inline_project_link and link_fields:
+            links = "".join(
+                _render_field_block(f, extra_style="text-align:right;overflow-wrap:anywhere", chip_keys=chip_keys)
+                for f in link_fields
+            )
+            inline_link_html = f'<div class="entry-link-row" style="max-width:60%;margin-left:auto">{links}</div>'
+        rows.append(f'<div class="entry-heading-row"{_style_attr(heading_style)}>{title_html}{date_html}{inline_link_html}</div>')
 
-    if secondary_fields:
+    project_metadata = section_type == "projects" and secondary_fields
+    if project_metadata:
+        subtitle_html = "".join(
+            _render_field_block(f, extra_style="flex:1;min-width:0;overflow-wrap:anywhere", chip_keys=chip_keys)
+            for f in secondary_fields
+        )
+        links_html = "".join(
+            _render_field_block(f, extra_style="margin-left:auto;max-width:60%;text-align:right;overflow-wrap:anywhere", chip_keys=chip_keys)
+            for f in link_fields
+        )
+        rows.append(
+            '<div class="entry-meta-row entry-project-meta-row" '
+            'style="display:flex;align-items:baseline;gap:0.75rem;min-width:0">'
+            f'{subtitle_html}{links_html}</div>'
+        )
+    elif secondary_fields:
         secondary_html = _render_field_sequence(secondary_fields, chip_keys)
         rows.append(f'<div class="entry-meta-row">{secondary_html}</div>')
 
-    if link_fields:
+    if link_fields and not project_metadata and not inline_project_link:
+        link_align = "right" if section_type == "projects" else "left"
         links_html = "".join(
             _render_field_block(
                 f,
-                extra_style="display:block;width:100%;max-width:100%;text-align:left;overflow-wrap:anywhere",
+                extra_style=f"display:block;width:100%;max-width:100%;text-align:{link_align};overflow-wrap:anywhere",
                 chip_keys=chip_keys,
             )
             for f in link_fields
@@ -322,7 +346,13 @@ def _render_field_row(
     row's ``justify-content`` mirrors the section's ``text_align``."""
 
     rail_field = next((f for f in fields if f.align == "right"), None)
-    row_class = "field-row contact-row" if all(f.group == "contact" for f in fields) else "field-row"
+    if all(f.group == "contact" for f in fields):
+        # Contacts form one inline text flow, including social links. Unlike
+        # independent flex items, they share typography and wrap naturally.
+        inner = "".join(_render_field_block(f, chip_keys=chip_keys) for f in fields)
+        align = "left" if justify == "flex-start" else justify
+        return f'<div class="field-row contact-row" style="display:block;text-align:{align}">{inner}</div>'
+    row_class = "field-row"
     base_style = "display:flex;flex-wrap:wrap;align-items:baseline;column-gap:0;row-gap:0"
     if rail_field is not None:
         inner = "".join(

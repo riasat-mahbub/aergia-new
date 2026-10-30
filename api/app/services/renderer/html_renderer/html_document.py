@@ -122,10 +122,12 @@ def _render_document(model: RenderModel, support: RendererSupport) -> str:
       font-family: {heading_font};
     }}
     .f-name {{ font-size: 1.5rem; font-weight: 700; }}
+    .f-position, .f-degree, .f-project, .f-certification, .f-paper {{ font-size:var(--body-size, 0.875rem); }}
     .f-title, .f-company, .f-institution, .f-category, .f-venue, .f-issuer {{ font-size: var(--body-size, 0.875rem); }}
     .f-summary, .f-description {{ font-size: var(--body-size, 0.75rem); }}
     .f-contact, .f-contact-sep, .f-email, .f-phone, .f-location, .f-site, .f-date, .f-gpa, .f-link, .f-tech, .f-tag, .f-proficiency, .f-meta {{ font-size: var(--body-size, 0.75rem); }}
     .f-social {{ display:inline; font-size: var(--body-size, 0.75rem); }}
+    .f-date, .f-link, .f-subtitle {{ font-size:0.75rem; }}
     .f-position, .f-degree, .f-project, .f-certification, .f-paper, .f-category {{ font-weight: 600; }}
     /* Rich text blocks: paragraphs and lists inside description/summary fields */
     .f-description p, .f-summary p {{ margin: 0.25rem 0; }}
@@ -143,8 +145,8 @@ def _render_document(model: RenderModel, support: RendererSupport) -> str:
     .zone:only-child {{ box-sizing:border-box; }}
     /* One compact metadata line, including website and social logo links.
        Explicit section and field sizes still override these defaults. */
-    .contact-row {{ font-size:var(--section-body-size, 0.75rem); }}
-    .contact-row > *, .contact-row .f-social {{ font-size:inherit; min-width:0; max-width:100%; }}
+    .contact-row {{ font-size:var(--section-body-size, 0.6875rem); overflow-wrap:anywhere; }}
+    .contact-row > *, .contact-row .f-social {{ display:inline; font-size:inherit; min-width:0; max-width:100%; }}
     .contact-row .f-icon {{ width:0.9em; height:0.9em; }}
     .contact-row > * + *::before {{
       content: " | ";
@@ -158,7 +160,6 @@ def _render_document(model: RenderModel, support: RendererSupport) -> str:
     /* A section body size is opt-in. Keep the field grammar above unchanged
        for untouched sections, then let the section-local control replace
        every field default when it is set. */
-    section[data-preview-body-size] .f-name,
     section[data-preview-body-size] .f-title,
     section[data-preview-body-size] .f-company,
     section[data-preview-body-size] .f-institution,
@@ -181,6 +182,12 @@ def _render_document(model: RenderModel, support: RendererSupport) -> str:
     section[data-preview-body-size] .f-proficiency,
     section[data-preview-body-size] .f-meta,
     section[data-preview-body-size] .f-social,
+    section[data-preview-body-size] .f-position,
+    section[data-preview-body-size] .f-degree,
+    section[data-preview-body-size] .f-project,
+    section[data-preview-body-size] .f-certification,
+    section[data-preview-body-size] .f-paper,
+    section[data-preview-body-size] .f-subtitle,
     section[data-preview-body-size] .f-chip {{ font-size:var(--section-body-size); }}
 {link_styles}    {print_styles}
   </style>

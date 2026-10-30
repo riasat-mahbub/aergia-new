@@ -139,7 +139,7 @@ async def test_minimal_short_pdf_measures_readable_text_and_retains_audit_conten
         assert _font_sizes(page, "Example Candidate") == {18.0}
         assert _font_sizes(page, "Work Experience") == {12.0}
         assert _font_sizes(page, "Delivered tested applications") == {10.5}
-        assert _font_sizes(page, "January 2022") == {10.5}
+        assert _font_sizes(page, "January 2022") == {9.0}
         links = {link["uri"] for page in document.pages for link in page.hyperlinks if link.get("uri")}
         assert {PROJECT_URL, PROFILE_URL, "https://example.com/tracker"} <= links
         pdfplumber_text = "\n".join(page.extract_text() or "" for page in document.pages)
@@ -275,7 +275,7 @@ async def test_renderer_boundary_preserves_override_precedence_reset_and_legacy_
     finally:
         await close_browser()
     with pdfplumber.open(BytesIO(explicit_pdf)) as document:
-        assert _font_sizes(document.pages[0], "Example Candidate") == {13.5}
+        assert _font_sizes(document.pages[0], "Example Candidate") == {18.0}
         assert _font_sizes(document.pages[0], "Delivered tested applications") == {10.5}
         assert _font_sizes(document.pages[0], "Work Experience") == {12.0}
     with pdfplumber.open(BytesIO(legacy_pdf)) as document:

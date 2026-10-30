@@ -17,6 +17,7 @@ export default function ProjectsEditor({ data = [], onChange, actions, mode = "s
   const { entries, add, remove, update, move } = useFieldArray(data, onChange, () => ({
     id: `proj_${Date.now()}`,
     name: "",
+    subtitle: "",
     url: "",
     link_text: "",
     start_date: "",
@@ -85,6 +86,17 @@ export default function ProjectsEditor({ data = [], onChange, actions, mode = "s
                 onChange={(v) => update(i, "end_date", v)}
                 label="End Date"
                 disabled={false}
+              />
+            </div>
+            <div className="mt-2">
+              <label htmlFor={`project-subtitle-${entry.id}`} className="block text-xs text-app-ink-3">Subtitle</label>
+              <input
+                id={`project-subtitle-${entry.id}`}
+                type="text"
+                value={entry.subtitle ?? ""}
+                onChange={(e) => update(i, "subtitle", e.target.value)}
+                placeholder="A short description of what the project does"
+                className="mt-0.5 w-full rounded border px-2 py-1 text-sm"
               />
             </div>
             <div className="mt-2">

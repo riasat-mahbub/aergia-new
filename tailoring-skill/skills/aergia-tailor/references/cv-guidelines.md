@@ -11,7 +11,9 @@ mandatory.
 
 - Preserve supplied contact details and relevant professional links. City and
   region usually provide enough location detail; do not add a street address
-  just to satisfy a checklist. Aergia restores server-owned profile identity
+  just to satisfy a checklist. Follow the main skill's Halifax-only job
+  location preference when deciding whether to display the profile location.
+  Aergia restores server-owned profile identity
   fields during preview. Mention material missing information in review notes
   rather than inventing it or editing source records.
 - Use recognizable, visible section headings that match the content, such as

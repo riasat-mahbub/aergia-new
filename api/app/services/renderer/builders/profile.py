@@ -25,7 +25,7 @@ def _address_identity(value: str) -> str:
     host = parsed.netloc.lower()
     if host.startswith("www."):
         host = host[4:]
-    path = "" if parsed.path == "/" else parsed.path
+    path = parsed.path.rstrip("/")
     query = f"?{parsed.query}" if parsed.query else ""
     fragment = f"#{parsed.fragment}" if parsed.fragment else ""
     return f"{host}{path}{query}{fragment}"
@@ -86,8 +86,8 @@ def build_profile(instance: SectionInstance, resolved_layout: LayoutHints | None
         if not url:
             continue
         label = str(link.get("label") or "").strip() or compact_url_label(url)
-        label = _visible_url_label(label, url, show_urls)
         icon = str(link.get("icon") or "") or None
+        label = _visible_url_label(label, url, show_urls)
         fields.append(
             FieldBlock(
                 key="social",  # shared key — all socials get class f-social

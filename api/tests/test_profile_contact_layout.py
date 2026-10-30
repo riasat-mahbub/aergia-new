@@ -17,10 +17,11 @@ def reference_profile():
         "id": "profile", "type": "profile", "title": "Profile", "enabled": True,
         "data": {
             "name": "Riasat Mahbub", "email": "riasat1998@gmail.com",
-            "location": "Halifax, NS", "site_url": "https://rmahbub.com",
+            "phone": "7824094525",
+            "site_url": "https://rmahbub.com",
             "social_links": [
                 {"label": "github.com/riasat-mahbub", "url": "https://github.com/riasat-mahbub", "icon": "github"},
-                {"label": "linkedin.com/in/riasat-mahbub", "url": "https://linkedin.com/in/riasat-mahbub", "icon": "linkedin"},
+                {"label": "linkedin.com/in/riasat-mahbub", "url": "https://www.linkedin.com/in/riasat-mahbub/", "icon": "linkedin"},
             ],
         },
     }
@@ -69,8 +70,8 @@ async def test_reference_contact_header_stays_compact_and_preserves_controls(tem
             pdf = await page.pdf(format="A4", prefer_css_page_size=True)
             with pdfplumber.open(BytesIO(pdf)) as document:
                 contacts = [document.pages[0].search(label, regex=False)[0] for label in {
-                    "riasat1998@gmail.com", "rmahbub.com", "github.com/riasat-mahbub",
-                    "linkedin.com/in/riasat-mahbub",
+                    "riasat1998@gmail.com", "7824094525", "rmahbub.com",
+                    "github.com/riasat-mahbub", "linkedin.com/in/riasat-mahbub",
                 }]
                 assert max(w["top"] for w in contacts) - min(w["top"] for w in contacts) < 1
         if body_size:
