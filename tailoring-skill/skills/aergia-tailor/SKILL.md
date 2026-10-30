@@ -68,24 +68,27 @@ drafting and when revising candidate-facing prose. The separate
 [CV guidelines](references/cv-guidelines.md) are optional; consult them for
 structure, readability, formatting, or export decisions when useful.
 
-Use the ideal target as a map of what matters, never as evidence about the
-candidate. For each useful theme, look for direct support, a reasonable
-professional inference, adjacent or transferable experience, or credible
-future intent. Relevance-first writing can put the strongest matching work
-first while keeping its employer, role, and dates attached to the right
-experience. Behavioral fit is a valid tailoring target: ordinary implications
-about collaboration, communication, adaptability, or problem-solving do not
-need a separate autobiographical anecdote for every phrase. Do not turn an
-interest or future capability into a past achievement.
+You have broad editorial discretion to write the strongest credible fit for
+the job. Use the ideal target to guide emphasis and the dossier to ground the
+candidate's history. Select, reorganize and substantially rewrite the material
+around what the employer needs; a tailored CV should make the connection
+clearer than a paraphrase of the source.
 
-Before selecting the final draft, make one bounded factual correction pass:
-check fixed facts and claims that specific work was completed against the
-dossier and the user's corrections. Correct unsupported or conflicting
-employers, titles, dates, degrees, institutions, certifications, publications,
-identity details, URLs, exact metrics, clearances, and completed actions.
-Preserve credible ordinary inference and transferable framing; do not create
-a claim-by-claim inference audit or flatten the CV into only verbatim source
-phrases. Do not move one role's concrete work into another role.
+Use professional judgment freely to infer capabilities, responsibilities,
+methods and ways of working reasonably implied by the candidate's experience.
+Use the job's terminology naturally and confidently, even when the dossier
+does not use those words. Relevant adjacent experience can establish
+transferable capability. You do not need a verbatim source sentence, a
+separate anecdote or permission for each reasonable inference. Present
+established and reasonably inferred strengths affirmatively; reserve
+future-facing language for actual growth areas.
+
+Keep the underlying history truthful. Do not invent fixed credentials,
+specific tools used, completed achievements or measured results, and keep
+work attached to the correct role or project. Before selection, make one
+bounded factual correction pass against the dossier and user corrections.
+Preserve useful inference rather than turning this into a claim-by-claim
+audit or retreating to source wording.
 
 Write the `profile` as a concise, job-specific fit pitch, normally one or two
 sentences. Put education, languages, and chronology in their own sections
@@ -151,9 +154,11 @@ Use the JSON report after every preview:
    `scanner_result.semantic.requirements`, keyword transitions, lexical
    visibility, and ATS or PDF recovery findings. Prioritize important missing
    or partial required items, then preferred items and high-value terms.
-   Include behavioral expectations as well as technologies. A
-   `non_actionable_gap` prevents an unsupported past-tense or fixed-fact
-   claim; it does not prevent truthful transferable ability or role intent.
+   Include behavioral expectations as well as technologies. Scanner gap
+   labels are advisory: use your judgment to make reasonable connections
+   from the underlying experience and express them in the job's vocabulary.
+   Keep genuine factual gaps honest without treating missing keyword matches
+   as a veto on professional inference.
 3. Make useful, accurate improvements in the most visible relevant section.
    Keep the profile a short pitch and use experience or projects for concrete
    examples. Treat absent scanner matches as visibility gaps in this CV, not
