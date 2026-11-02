@@ -129,9 +129,12 @@ problems from suggestions; scanner results do not certify compatibility with
 every ATS.
 
 When these recommendations are relevant, batch supported changes within the
-main skill's five-successful-preview budget and make another preview only
-when a meaningful improvement remains. Keep the main skill's priority order:
-job-fit and keyword improvements, then consequential ATS and layout repairs.
+main skill's hybrid stopping rule: two to five author review passes, quality
+conditions for stopping after the minimum, and at most five successful
+previews. Review the same preview when no useful revision is needed; render
+again when a meaningful improvement remains. Keep the main skill's priority
+order: job-fit and keyword improvements, then consequential ATS and layout
+repairs.
 Follow the user's page and content preferences. These guidelines add no
 separate score, checklist, validator, or submission requirement. Report only
 checks actually performed.

@@ -41,7 +41,12 @@ describes local skill assets only.
   The scanner describes evidence visible in the current CV; a missing result
   does not establish that the candidate lacks an ability. A source scan, when
   present, describes the source CV and is not the draft's result.
-- Use the five-successful-preview budget for meaningful improvements. Keep
+- Use the skill's hybrid stopping rule: at least two and at most five author
+  review passes, stopping after the minimum when its quality conditions hold.
+  The existing five-successful-preview limit also applies. Review passes may
+  inspect the same canonical PDF without filler edits or duplicate renders.
+  Inspect content and layout before independent review; disclose material
+  issues if a maximum is reached. Keep
   each canonical preview immutable, select explicitly by `evaluation_id` and
   `candidate_hash`, and do not add automatic preview ranking. Prefer one
   readable page while preserving strong job-fit evidence and user preferences;

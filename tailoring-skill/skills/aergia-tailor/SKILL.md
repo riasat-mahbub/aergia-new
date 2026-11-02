@@ -177,6 +177,35 @@ Use the JSON report after every preview:
    arbitrary second edit or cosmetic change.
 
 There are at most five successful agent previews, including the first one.
+Use a hybrid stopping rule: complete at least two and at most five author
+review passes. A pass is a deliberate inspection of the canonical PDF and its
+JSON feedback, followed by a decision about useful changes. The first pass
+emphasizes content and job fit; the second emphasizes layout and readability.
+Both can inspect the same preview when no revision is needed. Count any author
+review after an independent-review revision toward the same maximum. Render
+changed candidates before reviewing them; failed renders and transport retries
+do not count as review passes or successful previews.
+
+After the two-pass minimum, stop when all of these quality conditions hold:
+
+- The bounded factual correction is complete, and the strongest relevant
+  supported evidence is visible with genuine gaps kept honest.
+- The PDF has readable text, comfortable line and entry spacing, clear
+  hierarchy, and balanced use of the page without clipping or awkward breaks.
+  The contact row has been checked for a readable single-line fit as described
+  above.
+- Contacts, headings, dates and reading order recover reliably, or any
+  remaining advisory finding has been inspected and judged immaterial.
+- No meaningful supported improvement remains to job fit, readability or
+  parsing, and no material regression remains unaddressed. Scanner scores
+  inform this judgment; no numeric score threshold establishes completion.
+
+If a quality condition fails and budget remains, batch credible fixes and
+review again. A minimum pass count never calls for a filler edit or duplicate
+render. At five author passes or five successful previews, finish with the
+most accurate, readable saved attempt and disclose remaining material issues
+in review notes. Reaching a limit does not mean the quality conditions passed.
+
 Use the available page area deliberately to produce a polished one-page CV.
 For this user's CVs, give prose comfortable line spacing and clear separation
 between entries. Prefer normal line height for sustained reading. When the
@@ -212,7 +241,8 @@ under `output/attempts/{evaluation_id}/`.
 
 ## Request an independent PDF review
 
-After choosing a likely preview, write `output/selection.json` with that
+After the author stopping rule is satisfied or its maximum is reached, choose
+a likely preview and write `output/selection.json` with that
 preview's `evaluation_id` and `candidate_hash`, then create the empty
 `output/REVIEW` marker. Follow
 [the independent review guide](references/independent-review.md). It exports
@@ -227,8 +257,10 @@ review. Workflow separation does not provide an OS sandbox when the host
 shares filesystem access.
 
 The author must not call self-assessment independent. Plan one initial review
-and at most one follow-up after a consequential CV revision. Check suggested
-changes against the dossier and make only credible, useful revisions. If the
+after the content and layout checks, and at most one follow-up after a
+consequential CV revision within the remaining author-pass and preview budgets.
+Check suggested changes against the dossier and make only credible, useful
+revisions. If the
 host cannot delegate a reviewer or the reviewer cannot inspect PDFs, record
 `unavailable` with a brief reason. Record `skipped_explicitly` only when the
 user explicitly asks to skip; waiting or lack of time is not an instruction.

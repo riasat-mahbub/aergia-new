@@ -13,9 +13,12 @@ history, and any readable source CV. The source CV is supplementary evidence
 and is not exposed before the ideal target is complete.
 
 The agent writes a complete candidate, previews it through Aergia's canonical
-renderer and scanner, and edits when a meaningful improvement remains. Each
-preview freezes the server's canonical candidate and exact PDF. Up to five
-successful previews are available; submission explicitly selects one by
+renderer and scanner, and completes two to five author review passes using
+the skill's quality conditions to decide when to stop after the minimum.
+The passes check content and job fit, then layout and readability; they can
+inspect the same preview when no useful edit is needed. Each preview freezes
+the server's canonical candidate and exact PDF. Up to five successful previews
+are available; submission explicitly selects one by
 evaluation ID and candidate hash. The user's page and content preferences
 guide the final choice.
 
@@ -25,9 +28,10 @@ manifest. A fresh host-delegated reviewer inspects that package using
 `skills/aergia-tailor/references/independent-review.md`. The report is bound
 to the selected PDF and does not gate submission. When delegation or PDF
 inspection is unavailable, the agent records that limitation honestly. The
-author requests one initial review and may request one follow-up after a
-consequential revision. An explicit user instruction can skip the review; a
-missing report remains visibly “Not run.”
+author requests one initial review after the content and layout checks and
+may request one follow-up after a consequential revision within the remaining
+author-pass and preview budgets. An explicit user instruction can skip the
+review; a missing report remains visibly “Not run.”
 
 The server owns validation, candidate normalization, rendering, scanner
 findings, and submission binding. A successful submission creates an
