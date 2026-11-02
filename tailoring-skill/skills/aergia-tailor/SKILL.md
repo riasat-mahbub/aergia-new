@@ -105,6 +105,14 @@ generic labels such as “Website” or “View project.” Preserve profile-own
 contact fields and actual link destinations. Use a shorter address only
 when it is supplied as an existing URL; never invent a redirect.
 
+For this user's tailored CVs, aim to fit the profile's contact details and
+professional links on one line when readable supported styling permits it.
+Check the actual PDF for wrapping. Use the available header width and, when
+needed, a modest contact-only font adjustment while preserving readable
+addresses and every supplied contact field. Keep the name, title, summary
+and body typography independent of that adjustment. If a readable single-line
+fit is unavailable, keep a clean wrapped row rather than forcing it.
+
 For this Halifax-based user's tailored CVs, include `Halifax, NS` in
 `profile.data.location` only when the job explicitly lists Halifax, Nova Scotia
 as a work location and the dossier confirms the candidate lives there.
@@ -170,9 +178,15 @@ Use the JSON report after every preview:
 
 There are at most five successful agent previews, including the first one.
 Use the available page area deliberately to produce a polished one-page CV.
-When the content fits with room to spare, increase readable font sizes,
-adjust font weights for hierarchy, and balance line, entry and section
-spacing instead of leaving the text unnecessarily small or the page sparse.
+For this user's CVs, give prose comfortable line spacing and clear separation
+between entries. Prefer normal line height for sustained reading. When the
+content fits with room to spare, loosen compressed line and entry spacing
+before increasing font sizes or adding space between sections. After any
+compression to reach one page, check whether supported intermediate spacing
+choices can restore breathing room while retaining the fit. Inspect dense
+paragraphs alongside unused space near the bottom of the page; a one-page
+result and clean parser report alone do not establish a comfortable layout.
+Adjust font weights for hierarchy and balance typography across the page.
 When space is tight, rebalance those settings and tighten prose while
 preserving important evidence. Use only supported renderer controls, keep
 comfortable margins and clear visual grouping, and judge the actual PDF:

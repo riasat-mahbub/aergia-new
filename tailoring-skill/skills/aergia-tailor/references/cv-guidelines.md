@@ -84,6 +84,11 @@ mandatory.
   An acceptable average size can hide tiny individual fields. Avoid `xs` for
   sustained reading; try paragraph flow and supported spacing before removing
   useful content or shrinking text.
+- Tune the contact row through supported field-level text styles when
+  available, keeping its size consistent across email, phone, site and social
+  links. A section-wide profile body override also changes the summary and
+  may leave the contact row wrapping. Inspect the rendered row at normal
+  reading size and preserve the name/title hierarchy.
 - Prefer left alignment for prose. Profile alignment is supported through
   `style.subsection.text_align`; inspect the rendered result because this is
   section-wide, not an independent summary-only control. Centered identity
