@@ -82,8 +82,8 @@ mandatory.
   bold or giving every element equal emphasis.
 - Check contrast and readable size for all text, including dates and links.
   An acceptable average size can hide tiny individual fields. Avoid `xs` for
-  sustained reading; try paragraph flow and supported spacing before removing
-  useful content or shrinking text.
+  sustained reading. Follow the main skill's page-balancing sequence when
+  choosing between wording, content, and spacing changes.
 - Tune the contact row through supported field-level text styles when
   available, keeping its size consistent across email, phone, site and social
   links. A section-wide profile body override also changes the summary and
@@ -134,7 +134,8 @@ conditions for stopping after the minimum, and at most five successful
 previews. Review the same preview when no useful revision is needed; render
 again when a meaningful improvement remains. Keep the main skill's priority
 order: job-fit and keyword improvements, then consequential ATS and layout
-repairs.
+repairs. Use its page-balancing sequence and this user's spacing baseline for
+layout decisions; these guidelines add no separate spacing defaults.
 Follow the user's page and content preferences. These guidelines add no
 separate score, checklist, validator, or submission requirement. Report only
 checks actually performed.

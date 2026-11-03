@@ -238,8 +238,8 @@ def _render_entry_two_column(
 ) -> str:
     """Render structured entries in a readable, source-ordered sequence.
 
-    Projects share a metadata row between subtitle and right-aligned link;
-    without a subtitle the link joins the heading to avoid an empty row.
+    Projects place their right-aligned link in the metadata row below the
+    title/date row. An optional subtitle shares that row on the left.
     Research and certifications keep their full-width links after metadata.
     Descriptions follow all metadata in the readable source order.
     """
@@ -270,7 +270,6 @@ def _render_entry_two_column(
             body_fields.append(field)
 
     rows: list[str] = []
-    inline_project_link = section_type == "projects" and not secondary_fields and bool(title_fields or date_fields)
     if title_fields or date_fields:
         title_html = "".join(
             _render_field_block(f, extra_style="flex:1;min-width:0", chip_keys=chip_keys)
@@ -285,16 +284,9 @@ def _render_entry_two_column(
             for f in date_fields
         )
         heading_style = "display:flex;flex-wrap:wrap;align-items:flex-start;width:100%;column-gap:0.5rem"
-        inline_link_html = ""
-        if inline_project_link and link_fields:
-            links = "".join(
-                _render_field_block(f, extra_style="text-align:right;overflow-wrap:anywhere", chip_keys=chip_keys)
-                for f in link_fields
-            )
-            inline_link_html = f'<div class="entry-link-row" style="max-width:60%;margin-left:auto">{links}</div>'
-        rows.append(f'<div class="entry-heading-row"{_style_attr(heading_style)}>{title_html}{date_html}{inline_link_html}</div>')
+        rows.append(f'<div class="entry-heading-row"{_style_attr(heading_style)}>{title_html}{date_html}</div>')
 
-    project_metadata = section_type == "projects" and secondary_fields
+    project_metadata = section_type == "projects" and (secondary_fields or link_fields)
     if project_metadata:
         subtitle_html = "".join(
             _render_field_block(f, extra_style="flex:1;min-width:0;overflow-wrap:anywhere", chip_keys=chip_keys)
@@ -313,7 +305,7 @@ def _render_entry_two_column(
         secondary_html = _render_field_sequence(secondary_fields, chip_keys)
         rows.append(f'<div class="entry-meta-row">{secondary_html}</div>')
 
-    if link_fields and not project_metadata and not inline_project_link:
+    if link_fields and not project_metadata:
         link_align = "right" if section_type == "projects" else "left"
         links_html = "".join(
             _render_field_block(

@@ -19,6 +19,14 @@ PROJECT_URL = (
     "/blob/main/documentation/rendering-and-readability-reference.md?view=compact#setup"
 )
 PROFILE_URL = "https://www.linkedin.com/in/sample"
+NO_SUBTITLE_URL = (
+    "https://example.org/projects/a-very-long-subtitle-free-project-address/"
+    "noSubtitleEnd"
+)
+UNDATED_URL = (
+    "https://example.net/projects/a-very-long-undated-project-address/"
+    "undatedEnd"
+)
 
 
 def _pdf_font_sizes(page, text: str) -> set[float]:
@@ -103,6 +111,17 @@ def readability_sections(layout: str = "two-column", page_break: bool = False) -
                     "description": "Tracker contribution: implemented searchable project history and release checks.",
                     "tech_stack": ["TypeScript", "SQLite"],
                 },
+                {
+                    "id": "project-no-subtitle", "name": "No Subtitle Project",
+                    "start_date": "2025-08", "url": NO_SUBTITLE_URL,
+                    "description": "No subtitle contribution: kept a long project address readable.",
+                },
+                {
+                    "id": "project-undated", "name": "Undated Project",
+                    "subtitle": "No date recorded",
+                    "url": UNDATED_URL,
+                    "description": "Undated contribution: preserved metadata without a date.",
+                },
             ],
         },
         {
@@ -128,7 +147,10 @@ async def test_template_pdf_keeps_project_metadata_before_body(seed, layout, pag
             "pdfium": _extract_pdfium_text(pdf_bytes),
         }
         links = {link["uri"] for page in document.pages for link in page.hyperlinks if link.get("uri")}
-        assert {PROJECT_URL, PROFILE_URL, "https://example.com/tracker"} <= links
+        assert {
+            PROJECT_URL, PROFILE_URL, "https://example.com/tracker",
+            NO_SUBTITLE_URL, UNDATED_URL,
+        } <= links
         expected_body_size = 10.5 if seed["id"] in {"generic-minimal", "generic-classic"} else 9.0
         if page_break:
             assert len(document.pages) >= 2
@@ -151,18 +173,58 @@ async def test_template_pdf_keeps_project_metadata_before_body(seed, layout, pag
         assert _pdf_font_sizes(first_page, "candidate@example.com") == {8.25}
         assert _pdf_font_sizes(first_page, "January 2022") == {9.0}
 
-        # Project links sit below the heading/date and reach the same right
-        # edge as the date, while remaining before the full-width body.
-        project_page = next(page for page in document.pages if page.search("Project Tracker", regex=False))
-        title = project_page.search("Project Tracker", regex=False)[0]
-        url = project_page.search("example.com/tracker", regex=False)[0]
-        date = next(hit for hit in project_page.search("April 2026", regex=False)
-                    if abs(hit["top"] - title["top"]) < 2)
-        body = project_page.search("Tracker contribution:", regex=False)[0]
-        assert abs(url["x1"] - date["x1"]) < 1
-        assert title["top"] < url["top"] < body["top"]
-        subtitle = project_page.search("Searchable project history", regex=False)[0]
-        assert abs(subtitle["top"] - url["top"]) < 1
+        # Project links always use the metadata row below the title/date row.
+        # With a subtitle, both share that row; without one, the link remains
+        # right-aligned by itself. Long addresses also wrap without changing
+        # the row or clipping past the printable right edge.
+        url_end_x: dict[str, float] = {}
+        for title_text, url_start, url_end, date_text, subtitle_text, body_text in [
+            (
+                "Document Library", "github.com/example-candidate", "#setup",
+                "April 2026", "Searchable document collection", "Library contribution:",
+            ),
+            (
+                "Project Tracker", "example.com/tracker", "example.com/tracker",
+                "April 2026", "Searchable project history", "Tracker contribution:",
+            ),
+            (
+                "No Subtitle Project", "example.org/projects", "noSubtitleEnd",
+                "August 2025", None, "No subtitle contribution:",
+            ),
+            (
+                "Undated Project", "example.net/projects", "undatedEnd",
+                None, "No date recorded", "Undated contribution:",
+            ),
+        ]:
+            project_page = next(
+                page for page in document.pages if page.search(title_text, regex=False)
+            )
+            title = project_page.search(title_text, regex=False)[0]
+            url = project_page.search(url_start, regex=False)[0]
+            end = project_page.search(url_end, regex=False)[0]
+            body = project_page.search(body_text, regex=False)[0]
+            assert title["top"] < url["top"] < body["top"]
+            assert end["bottom"] <= body["top"]
+            if date_text:
+                date = next(
+                    hit for hit in project_page.search(date_text, regex=False)
+                    if abs(hit["top"] - title["top"]) < 2
+                )
+                assert abs(date["top"] - title["top"]) < 2
+                assert date["top"] < url["top"]
+                assert abs(end["x1"] - date["x1"]) < 1
+            else:
+                url_end_x[title_text] = end["x1"]
+            if subtitle_text:
+                subtitle = project_page.search(subtitle_text, regex=False)[0]
+                assert abs(subtitle["top"] - url["top"]) < 1
+            else:
+                assert url["top"] > title["top"]
+                url_end_x[title_text] = end["x1"]
+
+        # Dated and undated project URLs share the same right edge in a given
+        # template, including the no-subtitle and missing-date cases.
+        assert abs(url_end_x["No Subtitle Project"] - url_end_x["Undated Project"]) < 1
 
     for parser, text in texts.items():
         assert text is not None, parser
@@ -177,9 +239,14 @@ async def test_template_pdf_keeps_project_metadata_before_body(seed, layout, pag
         for title, body, url in [
             ("Document Library", "Library contribution:", PROJECT_URL),
             ("Project Tracker", "Tracker contribution:", "https://example.com/tracker"),
+            ("No Subtitle Project", "No subtitle contribution:", NO_SUBTITLE_URL),
+            ("Undated Project", "Undated contribution:", UNDATED_URL),
         ]:
             start = text.index(title, text.index("Personal Projects"))
             body_start = text.index(body, start)
             metadata = text[start:body_start]
-            assert "April 2026" in metadata, (parser, metadata)
+            if title == "No Subtitle Project":
+                assert "August 2025" in metadata, (parser, metadata)
+            elif title != "Undated Project":
+                assert "April 2026" in metadata, (parser, metadata)
             assert url.removeprefix("https://") in re.sub(r"\s+", "", metadata), (parser, metadata)

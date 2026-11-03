@@ -20,6 +20,14 @@ may exist elsewhere. A generic verdict is appropriate when the document
 does not make a clear connection to the role. The verdict is advisory and
 must not be phrased as a factual qualification judgment.
 
+For project entries, inspect only the PDF: expect the title and any date on
+the first row, with a visible link below; an optional subtitle may share the
+link row. Flag dense prose or compressed line height, field gap, or entry gap
+when substantial page space is unused; also flag metadata on unexpected or
+detached rows. Base layout findings only on the PDF pages and job-fit
+findings on the PDF and `job.json`; keep all findings and the verdict
+advisory.
+
 If you cannot inspect the PDF pages or cannot provide an independent review,
 return `unavailable` with a brief reason. Use `skipped_explicitly` only when
 the user explicitly asked to skip the review. Lack of time or a missing

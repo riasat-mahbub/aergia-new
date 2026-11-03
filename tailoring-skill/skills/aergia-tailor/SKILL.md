@@ -143,6 +143,14 @@ values from the context. The server validates and normalizes the candidate,
 including stable rich-text IDs. Continue from the canonical candidate
 returned by each preview.
 
+For this user's tailored CVs, use these supported prose-spacing values as the
+normal minimum authoring baseline: `line_height: normal` (1.4),
+`field_gap: snug` (8 px), and `entry_gap: balanced` (12 px). Set them for the
+candidate rather than changing global template defaults. Go below them only
+when fit requires it after tightening wording or removing lower-value
+content. Follow explicit session corrections if the user changes these
+preferences.
+
 ## Preview and improve
 
 Create an initial complete candidate and the empty `output/RENDER` marker.
@@ -190,10 +198,13 @@ After the two-pass minimum, stop when all of these quality conditions hold:
 
 - The bounded factual correction is complete, and the strongest relevant
   supported evidence is visible with genuine gaps kept honest.
-- The PDF has readable text, comfortable line and entry spacing, clear
-  hierarchy, and balanced use of the page without clipping or awkward breaks.
-  The contact row has been checked for a readable single-line fit as described
-  above.
+- The PDF has readable prose, clear entry separation and hierarchy, and
+  balanced page use without clipping or awkward breaks. Restore line height,
+  field gap, and entry gap toward the user's baseline wherever the fit permits;
+  after restoration, reconsider useful omitted supported evidence if room
+  remains. Explain any necessary below-baseline spacing in the existing
+  `output/review-notes.json`. The contact row has been checked for a readable
+  single-line fit as described above.
 - Contacts, headings, dates and reading order recover reliably, or any
   remaining advisory finding has been inspected and judged immaterial.
 - No meaningful supported improvement remains to job fit, readability or
@@ -204,24 +215,20 @@ If a quality condition fails and budget remains, batch credible fixes and
 review again. A minimum pass count never calls for a filler edit or duplicate
 render. At five author passes or five successful previews, finish with the
 most accurate, readable saved attempt and disclose remaining material issues
-in review notes. Reaching a limit does not mean the quality conditions passed.
+in `output/review-notes.json`, including why any necessary spacing remains
+below baseline. Reaching a limit does not mean the quality conditions passed.
 
-Use the available page area deliberately to produce a polished one-page CV.
-For this user's CVs, give prose comfortable line spacing and clear separation
-between entries. Prefer normal line height for sustained reading. When the
-content fits with room to spare, loosen compressed line and entry spacing
-before increasing font sizes or adding space between sections. After any
-compression to reach one page, check whether supported intermediate spacing
-choices can restore breathing room while retaining the fit. Inspect dense
-paragraphs alongside unused space near the bottom of the page; a one-page
-result and clean parser report alone do not establish a comfortable layout.
-Adjust font weights for hierarchy and balance typography across the page.
-When space is tight, rebalance those settings and tighten prose while
-preserving important evidence. Use only supported renderer controls, keep
-comfortable margins and clear visual grouping, and judge the actual PDF:
-aim for a well-proportioned page, not edge-to-edge density. A meaningful
-improvement to readability or page balance warrants a preview within the
-existing budget; batch related layout adjustments together.
+Balance the page in this order: compose and render the strongest relevant
+supported content; if it overflows, tighten wording and remove lower-value
+content; then restore compressed line height and field/entry spacing toward
+the user's baseline before increasing font sizes or section gaps. If room
+remains after restoration, reconsider useful omitted supported evidence. Do
+not add filler or force the page full. Render every changed candidate and
+recheck spacing, pagination, wrapping, and clipping in the actual PDF. Use
+supported renderer controls, comfortable margins, and clear visual grouping;
+adjust font weights for hierarchy and balance typography across the page.
+A meaningful improvement to readability or page balance warrants a preview
+within the existing budget; batch related layout adjustments together.
 
 Use typographic flourishes such as italics and bold conservatively, where
 they clarify hierarchy or give a small amount of emphasis. For adjacent

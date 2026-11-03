@@ -24,7 +24,8 @@ def build_projects(instance: SectionInstance, resolved_layout: LayoutHints | Non
 
         # Chromium silently drops <a href> annotations without a scheme;
         # normalize so legacy/loose data still exports clickable links.
-        # Emit `link` before `date` so both header fields share row 0.
+        # Keep the URL before the date in source order; the renderer places
+        # the date with the title and the URL in the metadata row below.
         url = normalize_url_scheme(row.get("url"))
         link_text = str(row.get("link_text") or "").strip() or compact_url_label(url)
         if url:

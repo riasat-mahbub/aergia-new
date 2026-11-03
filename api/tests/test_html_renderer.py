@@ -659,8 +659,8 @@ def test_default_rows_use_flex_start():
     assert 'justify-content:flex-start' in html
 
 
-def test_link_field_renders_in_full_width_row_after_title_and_date():
-    """Structured links remain clickable and follow the title/date row."""
+def test_project_link_without_subtitle_uses_right_aligned_metadata_row():
+    """A project without a date or subtitle still gets a right-aligned link row."""
     manifest = TemplateManifest(name="M", zones=[Zone(id="main", styles={})], placement={"projects": "main"})
     doc = Document(sections=[Section(
         id="pr", type="projects", title="Projects", policy=SectionPolicy(entry_layout="stack"),
@@ -673,13 +673,14 @@ def test_link_field_renders_in_full_width_row_after_title_and_date():
     model = resolve(doc, HTMLDocumentRenderer(), manifest, Customizations())
     html = HTMLDocumentRenderer().render(model)
     assert "entry-structured" in html
-    assert "entry-link-row" in html
-    assert 'text-align:right;overflow-wrap:anywhere' in html
+    assert 'class="entry-meta-row entry-project-meta-row"' in html
+    assert 'class="entry-link-row"' not in html
+    assert 'margin-left:auto;max-width:60%;text-align:right;overflow-wrap:anywhere' in html
     assert 'class="f-link"' in html
     assert 'href="https://aergia.dev"' in html
     assert "grid-template-columns:5fr 1fr" not in html
     assert '<span aria-hidden="true"> ↗</span>' not in html
-    assert html.index("Aergia") < html.index("Repo")
+    assert html.index("Aergia") < html.index("entry-project-meta-row") < html.index("Repo")
 
 
 def test_field_typography_groups_match_section_grammar():
@@ -896,10 +897,12 @@ def test_two_column_field_spacing_does_not_move_right_rail():
     )])
     html = HTMLDocumentRenderer().render(resolve(doc, HTMLDocumentRenderer(), manifest, Customizations()))
     entry_m = re.search(r'<div class="entry entry-structured"[^>]*>', html)
-    link_row = re.search(r'<div class="entry-link-row"[^>]*>', html)
-    assert entry_m is not None and link_row is not None
+    metadata_row = re.search(r'<div class="entry-meta-row entry-project-meta-row"[^>]*>', html)
+    assert entry_m is not None and metadata_row is not None
     assert "gap:24px" in entry_m.group(0)
-    assert "margin-left:auto" in link_row.group(0)
+    assert 'class="f-link" style="margin-left:auto;' in html
+    assert html.index("Project") < html.index("2026") < html.index("Open") < html.index("Summary")
+    assert 'class="entry-link-row"' not in html
 
 
 def test_structured_research_keeps_title_date_metadata_link_and_body_ordered():
