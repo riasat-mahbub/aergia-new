@@ -147,6 +147,13 @@ def test_context_is_one_full_dossier_and_does_not_expose_retired_retrieval_field
     assert location["server_owned"] is False
     assert location["editable"] is True
     assert "location" not in capabilities["tailoring"]["server_owned_profile_fields"]
+    contact_selection = capabilities["tailoring"]["profile_contact_selection"]
+    assert contact_selection["missing_fields"] == "include_saved_values_for_protocol_v10_compatibility"
+    assert contact_selection["scalar_fields"]["email"]["opt_out_value"] == ""
+    assert contact_selection["site"]["opt_out"]["field"] == "site_url"
+    assert contact_selection["site"]["opt_out_effect"] == "blank_both_values_and_keep_empty_url_marker"
+    assert contact_selection["social_links"]["match_by"] == "exact_saved_url"
+    assert contact_selection["social_links"]["values"] == "saved_url_label_and_icon"
     certification_description = capabilities["document"]["section_types"]["certifications"]["fields"]["description"]
     assert certification_description["type"] == "rich_text"
     assert certification_description["editable"] is True
@@ -221,6 +228,85 @@ def test_candidate_normalization_preserves_tailored_location_and_injects_server_
     assert normalized["sections"][0]["data"]["social_links"] == []
     assert "photo_url" not in normalized["sections"][0]["data"]
     assert sections[0]["style"]["subsection"]["text_align"] == "left"
+
+
+def test_candidate_contact_selection_uses_profile_values_and_is_idempotent():
+    profile = UserProfile(
+        name="Ada Lovelace",
+        email="ada@example.com",
+        phone="555-0100",
+        site_text="Portfolio",
+        site_url="https://ada.example/profile",
+        show_urls=True,
+        email_link=False,
+        social_links=[
+            {"label": "LinkedIn", "url": "https://linkedin.example/ada", "icon": "linkedin"},
+            {"label": "GitHub", "url": "https://github.example/ada", "icon": "github"},
+        ],
+    )
+    candidate = _candidate()
+    candidate.sections[0].data.update(
+        {
+            "name": "Untrusted Name",
+            "email": "untrusted@example.test",
+            "phone": " ",
+            "site_text": "Untrusted label",
+            "site_url": "",
+            "social_links": [
+                {"label": "Fake LinkedIn", "url": "https://linkedin.example/ada", "icon": "facebook"},
+                {"label": "Unlisted", "url": "https://unlisted.example/ada", "icon": "globe"},
+            ],
+        }
+    )
+    parts = {"manifest_by_id": {"minimal": {"manifest_version": 2}}, "profile": profile}
+    normalized, _sections = TailoringService._normalize_candidate(candidate, parts)
+
+    data = normalized["sections"][0]["data"]
+    assert data["name"] == "Ada Lovelace"
+    assert data["email"] == "ada@example.com"
+    assert data["phone"] == ""
+    assert data["site_text"] == ""
+    assert data["site_url"] == ""
+    assert data["social_links"] == [
+        {"label": "LinkedIn", "url": "https://linkedin.example/ada", "icon": "linkedin"}
+    ]
+    assert data["email_link"] is False
+    assert data["show_urls"] is True
+
+    renormalized, _sections = TailoringService._normalize_candidate(
+        TailoringCandidateCV.model_validate(normalized), parts
+    )
+    assert renormalized == normalized
+    assert TailoringService._candidate_hash(renormalized) == TailoringService._candidate_hash(normalized)
+    assert profile.email == "ada@example.com"
+    assert profile.site_url == "https://ada.example/profile"
+    assert [link.url for link in profile.social_links] == [
+        "https://linkedin.example/ada",
+        "https://github.example/ada",
+    ]
+
+
+def test_missing_contact_selection_retains_all_saved_values_for_protocol_v10():
+    profile = UserProfile(
+        name="Ada Lovelace",
+        email="ada@example.com",
+        phone="555-0100",
+        site_text="Portfolio",
+        site_url="https://ada.example/profile",
+        social_links=[
+            {"label": "LinkedIn", "url": "https://linkedin.example/ada", "icon": "linkedin"},
+            {"label": "GitHub", "url": "https://github.example/ada", "icon": "github"},
+        ],
+    )
+    parts = {"manifest_by_id": {"minimal": {"manifest_version": 2}}, "profile": profile}
+    normalized, _sections = TailoringService._normalize_candidate(_candidate(), parts)
+
+    data = normalized["sections"][0]["data"]
+    assert data["email"] == "ada@example.com"
+    assert data["phone"] == "555-0100"
+    assert data["site_text"] == "Portfolio"
+    assert data["site_url"] == "https://ada.example/profile"
+    assert data["social_links"] == [link.model_dump(mode="json") for link in profile.social_links]
 
 
 def test_no_source_scaffold_has_profile_and_empty_entry_sections():

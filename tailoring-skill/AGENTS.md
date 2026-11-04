@@ -48,14 +48,17 @@ describes local skill assets only.
   Inspect content and layout before independent review; disclose material
   issues if a maximum is reached. Keep
   each canonical preview immutable, select explicitly by `evaluation_id` and
-  `candidate_hash`, and do not add automatic preview ranking. Prefer one
-  readable page while preserving strong job-fit evidence and user preferences;
-  use concise bullets for distinct experience contributions and reconsider
-  format as well as spacing after compression. Keep comparable entries
-  consistent without treating source formatting or a request for compactness
-  as an explicit paragraph preference. Apply this user's spacing baseline to
-  the candidate, restore compressed structure and spacing when fit permits,
-  and reconsider useful omitted evidence before selection.
+  `candidate_hash`, and do not add automatic preview ranking. For this user's
+  CVs, the final selected canonical PDF must be one page unless the user
+  explicitly asks for more pages. Keep concise bullets for distinct
+  experience contributions and reconsider format as well as spacing after
+  compression. Keep comparable entries consistent without treating source
+  formatting or a request for compactness as an explicit paragraph preference.
+  Apply this user's spacing baseline and reconsider useful omitted evidence
+  after restoring readability, while keeping the selected PDF to one page. If
+  a spacing or content change creates page two, revert it or cut lower-value
+  material and preview again; never select overflow to meet the baseline or
+  add evidence.
 - The dedicated `output/REVIEW` action may create a package for the selected
   immutable preview: its exact `candidate.pdf`, a `job.json` limited to
   `company`, `role`, and `description`, and a binding manifest in a separate

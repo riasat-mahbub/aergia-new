@@ -2,9 +2,11 @@
 
 Optional reference for content structure, readable formatting, and export
 checks. Use it when those decisions are relevant. The main skill sets the
-candidate's priorities, page-balancing sequence, and spacing baseline; this
-guide adds no separate compression or page-length target. Follow the user's
-preferences and any employer application instructions.
+candidate's authoring priorities and spacing baseline. For this user's
+tailored CVs, the selected PDF must be one page unless the user explicitly
+asks for more. This scoped rule does not set a page default for other users;
+apply user preferences and employer instructions within the one-page
+constraint.
 
 ## Structure and content
 
@@ -24,6 +26,11 @@ preferences and any employer application instructions.
   useful point. Bullets are a normal, professional CV format. A request for a
   compact CV does not by itself express a preference for paragraph formatting;
   handle length using the main skill's page-balancing sequence.
+- For this user's CVs, give every included project a short, factual,
+  job-relevant subtitle in the supported `subtitle` field. Use established
+  project facts, not a technology list by default; avoid new claims and
+  duplication with the description. Place the subtitle left and project link
+  right in the row below the title and date.
 - For a supported rich-text `description` value, represent bullets as native
   blocks. Each item produces one bullet; do not imitate bullets with a literal
   glyph or Markdown marker in paragraph text:
@@ -54,12 +61,21 @@ preferences and any employer application instructions.
 
 ## Contacts and printed scanability
 
-- Preserve supplied contact details and relevant professional links. City and
-  region usually provide enough location detail; do not add a street address
-  to satisfy a checklist. Follow the main skill's Halifax-only location rule.
-  Aergia restores server-owned identity fields during preview. Mention
-  material missing information in review notes rather than inventing it or
-  editing source records.
+- Treat the profile as a source of contact facts, not a checklist of fields
+  that must appear. Keep the name and prioritize email and phone; LinkedIn is
+  generally useful. Include GitHub only when relevant to the role, and a site
+  only when relevant. For this user's Halifax-based profile, show Halifax, NS
+  only when the job explicitly lists Halifax, Nova Scotia and the profile
+  confirms the candidate lives there. Otherwise omit the location unless the
+  user explicitly asks; do not substitute the job's location or add a street
+  address by default. City and region are sufficient when location is used.
+- Select visibility using existing profile data fields: set optional `email`
+  or `phone` to `""` to omit them, `site_url` to `""` to omit its site pair,
+  and `social_links` to `[]` or the exact supplied relevant links. An omitted
+  key keeps its profile default, so specify intended visibility explicitly.
+  Do not invent fields or contact values. Keep selected contacts on one
+  readable row when possible; omit irrelevant optional links before adjusting
+  contact-only styling, and allow a clean wrap instead of unreadable text.
 - Keep useful links visible on the printed CV. For LinkedIn and GitHub, prefer
   direct addresses such as `linkedin.com/in/handle` and `github.com/handle`;
   for projects, show the domain and identifying path. Preserve user labels and
@@ -124,11 +140,13 @@ preferences and any employer application instructions.
   Review the contact row at normal reading size; prefer a readable single line
   when supported styling allows it, and keep a clean wrapped row when it does
   not.
-- Follow the user's page preference and the main skill's content and spacing
-  decisions. Use A4 or Letter when supported and appropriate. Aergia exports
-  PDF; do not claim another file type or describe PDF as universally preferred
-  by every ATS. Follow an explicit employer format requirement where possible
-  and disclose an incompatibility.
+- Follow the main skill's one-page requirement for this user's CVs after every
+  spacing or content change, unless the user explicitly asks for more pages.
+  Never select an overflow version just to reach the spacing baseline or add
+  extra evidence. Use A4 or Letter when supported and appropriate. Aergia
+  exports PDF; do not claim another file type or describe PDF as universally
+  preferred by every ATS. Follow an explicit employer format requirement
+  where possible and disclose an incompatibility.
 - In a completion note, report only export details verified from the actual
   artifact, such as its page count. If the editor view and exported PDF differ,
   describe the unresolved discrepancy accurately.

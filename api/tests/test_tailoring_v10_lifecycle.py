@@ -492,6 +492,79 @@ async def test_contact_and_template_basis_and_cv_revision_gate_acceptance(client
 
 
 @pytest.mark.asyncio
+async def test_selected_profile_contacts_survive_preview_submit_and_owner_reevaluation(client, offline_tailoring_and_pdf):
+    headers, email, profile, application, _source_id = await _owner_and_application(client)
+    profile = {
+        **profile,
+        "social_links": [
+            {"label": "LinkedIn", "url": "https://linkedin.example/ada", "icon": "linkedin"},
+            {"label": "GitHub", "url": "https://github.example/ada", "icon": "github"},
+        ],
+    }
+    saved_profile = await client.put("/api/v1/profile", headers=headers, json=profile)
+    assert saved_profile.status_code == 200, saved_profile.text
+
+    created, capability, context = await _start_session(client, headers, application["id"])
+    candidate = _candidate(email)
+    contact_data = candidate["sections"][0]["data"]
+    contact_data.update(
+        {
+            "phone": "",
+            "site_text": "Untrusted portfolio label",
+            "site_url": "",
+            "social_links": [
+                {"label": "Fake LinkedIn", "url": "https://linkedin.example/ada", "icon": "facebook"}
+            ],
+        }
+    )
+    preview = await _preview(client, capability, context, candidate)
+    preview_contacts = preview["candidate"]["sections"][0]["data"]
+    assert preview_contacts["phone"] == ""
+    assert preview_contacts["site_text"] == ""
+    assert preview_contacts["site_url"] == ""
+    assert preview_contacts["social_links"] == [
+        {"label": "LinkedIn", "url": "https://linkedin.example/ada", "icon": "linkedin"}
+    ]
+
+    submitted, _payload = await _submit(client, capability, context, preview)
+    draft_id = submitted.json()["draft_cv_id"]
+    submitted_contacts = submitted.json()["candidate"]["sections"][0]["data"]
+    assert submitted_contacts["site_url"] == ""
+    assert submitted_contacts["social_links"] == preview_contacts["social_links"]
+
+    async with async_session() as db:
+        draft = await db.get(CV, draft_id)
+        persisted = next(section["data"] for section in draft.sections if section["type"] == "profile")
+        assert persisted["site_url"] == ""
+        assert persisted["social_links"] == preview_contacts["social_links"]
+
+    # A saved rendering preference change forces owner reevaluation. The stored
+    # empty website marker and selected social subset must remain authoritative.
+    changed_profile = {**profile, "show_urls": True}
+    changed = await client.put("/api/v1/profile", headers=headers, json=changed_profile)
+    assert changed.status_code == 200, changed.text
+    session_id = created["session_id"]
+    status = await client.get(f"/api/v1/tailoring/sessions/{session_id}", headers=headers)
+    review = status.json()["draft_review"]
+    assert review["state"] == "needs_reevaluation"
+    reevaluated = await client.post(
+        f"/api/v1/tailoring/sessions/{session_id}/reevaluate",
+        headers=headers,
+        json={"expected_cv_revision": review["cv_revision"]},
+    )
+    assert reevaluated.status_code == 200, reevaluated.text
+    assert reevaluated.json()["draft_review"]["state"] == "current"
+
+    async with async_session() as db:
+        draft = await db.get(CV, draft_id)
+        persisted = next(section["data"] for section in draft.sections if section["type"] == "profile")
+        assert persisted["site_text"] == ""
+        assert persisted["site_url"] == ""
+        assert persisted["social_links"] == preview_contacts["social_links"]
+        assert persisted["show_urls"] is True
+
+
+@pytest.mark.asyncio
 async def test_show_urls_setting_change_invalidates_owner_render_basis(client, offline_tailoring_and_pdf):
     headers, email, profile, application, _source_id = await _owner_and_application(client)
     created, capability, context = await _start_session(client, headers, application["id"])

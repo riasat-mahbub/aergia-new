@@ -28,10 +28,15 @@ advisory, not a factual judgment of the candidate's qualifications.
   contributions; for a project, bullets can clarify multiple contributions,
   while one coherent point can fit a concise paragraph. Do not prescribe
   bullets or paragraphs mechanically.
-- For project entries, expect the title and any date on the first row, with a
-  visible link below; an optional subtitle may sit on the left of the link
-  row. Note detached or unexpected metadata, unreadable or missing printed
-  URLs, and wrapping that makes the relationship unclear.
+- For this user's authored CVs, expect one page unless the user explicitly
+  requested more. Report the visible page count; do not recommend a second
+  page to restore spacing or add evidence. For project entries, expect a short
+  factual, job-relevant subtitle on the left and a visible link on the right
+  in the row below the title and date. The `subtitle` field remains optional
+  in the general schema, but this user's included projects should use it.
+  Judge visible content only; do not add report fields or change package
+  bindings for subtitle findings. Note detached metadata, unreadable or
+  missing URLs, and unclear wrapping.
 - Check the whole PDF for readable text, sensible line and entry spacing,
   sufficient contrast, consistent hierarchy, clipping, awkward page breaks,
   and surprising wraps. Judge readability visually. Do not report precise

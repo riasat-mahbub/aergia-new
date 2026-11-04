@@ -1993,23 +1993,61 @@ class TailoringService:
         data = profile_section.get("data")
         if not isinstance(data, dict):
             raise TailoringCandidateError("The profile section must contain object data")
-        # Fixed identity and direct contact fields are server-owned. The
-        # profile title is the candidate-authored professional headline.
-        for key in (
-            "name",
-            "email",
-            "phone",
-            "site_text",
-            "site_url",
-            "email_link",
-            "show_urls",
-            "social_links",
-            "photo_url",
-        ):
+
+        def inject_profile_value(key: str) -> None:
             if key in profile_data:
                 data[key] = copy.deepcopy(profile_data[key])
             else:
                 data.pop(key, None)
+
+        # The profile owns contact values. Missing keys retain the protocol-v10
+        # behavior of including the full saved contact set. An explicit empty
+        # string opts out of a scalar contact while remaining in the canonical
+        # candidate as a stable selection marker for submit and owner review.
+        inject_profile_value("name")
+        for key in ("email", "phone"):
+            value = data.get(key)
+            if isinstance(value, str) and not value.strip():
+                data[key] = ""
+            else:
+                inject_profile_value(key)
+
+        # A website is one contact item, so an empty URL clears its label too.
+        # Keep the empty URL marker to make this operation idempotent when the
+        # canonical candidate is normalized again during submit or reevaluation.
+        site_url = data.get("site_url")
+        if isinstance(site_url, str) and not site_url.strip():
+            data["site_text"] = ""
+            data["site_url"] = ""
+        else:
+            inject_profile_value("site_text")
+            inject_profile_value("site_url")
+
+        # A missing list means a legacy v10 candidate and keeps all saved links.
+        # An explicit list selects by exact saved URL; labels and icons always
+        # come from the profile, unknown URLs are discarded, and source order is
+        # stable regardless of the order used in the request.
+        requested_links = data.get("social_links")
+        if requested_links is None:
+            inject_profile_value("social_links")
+        else:
+            requested_urls = set()
+            if isinstance(requested_links, list):
+                requested_urls = {
+                    link.get("url")
+                    for link in requested_links
+                    if isinstance(link, dict) and isinstance(link.get("url"), str)
+                }
+            saved_links = profile_data.get("social_links", [])
+            data["social_links"] = [
+                copy.deepcopy(link)
+                for link in saved_links
+                if isinstance(link, dict) and link.get("url") in requested_urls
+            ]
+
+        # These profile-backed fields affect rendering, not contact selection.
+        for key in ("email_link", "show_urls", "photo_url"):
+            inject_profile_value(key)
         return sections
 
     @staticmethod

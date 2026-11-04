@@ -309,6 +309,33 @@ def renderer_capabilities(support: RendererSupport | None = None) -> dict[str, A
             "candidate_content": "editable_except_server_owned_profile_identity",
             "operations": list(TAILORING_OPERATIONS),
             "server_owned_profile_fields": sorted(SERVER_OWNED_PROFILE_FIELDS),
+            "profile_contact_selection": {
+                "values_source": "saved_profile",
+                "missing_fields": "include_saved_values_for_protocol_v10_compatibility",
+                "name": "always_saved_profile_value",
+                "scalar_fields": {
+                    "email": {"opt_out_value": ""},
+                    "phone": {"opt_out_value": ""},
+                },
+                "site": {
+                    "fields": ["site_text", "site_url"],
+                    "opt_out": {"field": "site_url", "value": ""},
+                    "opt_out_effect": "blank_both_values_and_keep_empty_url_marker",
+                    "otherwise": "include_saved_pair",
+                },
+                "social_links": {
+                    "missing": "include_all_saved_links",
+                    "empty_list": "omit_all_links",
+                    "match_by": "exact_saved_url",
+                    "values": "saved_url_label_and_icon",
+                    "order": "saved_profile_order",
+                    "unknown_urls": "discard",
+                },
+                "render_preferences": {
+                    "email_link": "always_saved_profile_value",
+                    "show_urls": "always_saved_profile_value",
+                },
+            },
             "review": {
                 "agent_can": ["read_context", "preview_candidate", "submit_candidate"],
                 "owner_only": ["accept_draft", "reject_draft"],

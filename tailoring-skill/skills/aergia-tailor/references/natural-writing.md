@@ -16,6 +16,10 @@ transferable skills, or intent.
   binding preference. If a different format would make the tailored section
   clearer, reconsider the section coherently. Do not turn distinct bullets
   into paragraphs as the default way to save space.
+- For this user's CVs, give every included project a short, factual,
+  job-relevant subtitle in the supported `subtitle` field. Use established
+  project facts, not a technology list by default; avoid unsupported claims
+  and repetition with the description.
 - Let the evidence determine each sentence's length and structure. Parallel
   wording can help readers compare entries, but do not force every bullet into
   one formula or length.

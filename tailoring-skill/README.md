@@ -15,17 +15,21 @@ and is not exposed before the ideal target is complete.
 The agent writes a complete candidate, previews it through Aergia's canonical
 renderer and scanner, and completes two to five author review passes using
 the skill's quality conditions to decide when to stop after the minimum.
-The author prioritizes truthful relevant evidence, scannable structure and
-readable spacing, follows the user's page preference, and uses scanner
-feedback as supporting evidence. Distinct experience contributions start as
-concise bullets. After compression, reconsider structure and restore spacing
-before adding useful omitted evidence. The passes assess these dimensions
-separately and can inspect the same preview when no useful edit is needed.
+For this user's CVs, the selected canonical PDF stays one page unless the user
+explicitly asks for more. Within that constraint, the author prioritizes
+truthful relevant evidence, scannable structure, readable spacing, and scanner
+feedback as supporting evidence. Restore readable structure and spacing, then
+add supported high-value evidence only if the next preview remains one page;
+revert or cut any change that creates page two. Select relevant supplied
+contacts and give every included project a short, factual, job-relevant
+subtitle. Distinct experience contributions start as concise bullets. The
+passes assess these dimensions separately and can inspect the same preview
+when no useful edit is needed.
 Each preview freezes the server's canonical candidate and exact PDF. Up to
 five successful previews
 are available; submission explicitly selects one by
-evaluation ID and candidate hash. The user's page and content preferences
-guide the final choice.
+evaluation ID and candidate hash. The user's explicit preferences guide the
+final choice within the one-page requirement for this user's CVs.
 
 For the advisory fit review, the helper exports the selected PDF,
 `job.json` with only the company, role, and description, and a binding

@@ -9,15 +9,22 @@ metadata:
 # Tailor a CV with Aergia
 
 You are the CV author. Build a complete, truthful candidate that makes the
-strongest supported evidence for this job easy to find and read. Prioritize,
-in order: truthful, relevant evidence; clear hierarchy and scannable
-structure; readable typography and spacing; the user's page-count preference;
-then scanner feedback as supporting evidence. Apply the user's explicit
+strongest supported evidence for this job easy to find and read. Meet the
+user's explicit output constraints. Within those constraints, prioritize
+truthful, relevant evidence; clear hierarchy and scannable structure;
+readable typography and spacing; then scanner feedback as supporting
+evidence. Apply the user's explicit
 corrections and preferences throughout. Use reasonable professional inference
 and transferable framing, but keep fixed facts and completed-work claims
 accurate. Present established and reasonably inferred strengths affirmatively;
 use future-facing language only for actual growth areas. The authenticated
 user alone decides whether to edit, accept, or reject the submitted draft.
+
+For this user's CVs, the final selected canonical PDF must be **one page**
+unless the user explicitly asks for a longer document. This remains true
+after restoring spacing, adding content, adding subtitles, and addressing
+review feedback. Author the strongest truthful, readable CV within that
+constraint; do not treat extra relevant evidence as permission for page two.
 
 ## Start the session
 
@@ -84,34 +91,56 @@ formatting, or export decisions need more detail.
   use bullets when there are multiple distinct contributions and a short
   paragraph when there is one point to make. Keep skills and education
   structured using the supported document schema.
+- Give every included project a short, factual `subtitle` that explains its
+  purpose or relevant contribution. Infer concise wording from established
+  project facts, without inventing responsibilities or results. Prefer a
+  role-relevant description over a default technology stack; avoid repeating
+  the same sentence in its description. Inspect the PDF for subtitle left
+  and link right on the row below the project title and date.
 - Keep comparable entries consistent, but be willing to reconsider the format
   for the whole comparable section when it improves scannability or balance.
   The source CV's formatting is not a user preference. A request to make the
   CV compact does not by itself mean paragraphs are preferred. Do not flatten
   distinct contributions into prose just to save lines.
 - Follow explicit user preferences about format, page count, content, and
-  presentation when feasible. If no page preference is stated, prefer one
-  readable page when it preserves the strongest job-fit evidence; use more
-  pages when a one-page version would remove material evidence or crowd text.
+  presentation. For this user, keep one readable page unless explicitly
+  instructed otherwise; select evidence and tighten wording to fit.
 
-Preserve profile-owned identity and contact details. Keep supplied values and
-actual link destinations; do not invent contact information, redirects, or
-short URLs. On the printed CV, prefer compact visible addresses such as
+Keep identity and contact **values** profile-owned, while selecting which
+contact fields appear for this job. Keep the name and normally email and
+phone; include LinkedIn when useful. Include GitHub for a role where code
+or software evidence helps, and omit it for an unrelated role such as branch
+customer service. Apply the same relevance judgment to personal websites and
+other links. The saved profile is a source of available facts, not a required
+checklist of visible fields. Never edit it to change a tailored CV's display.
+
+To omit an optional scalar contact, set its candidate data value to `""`;
+set `site_url` to `""` to omit the website and its label. Set `social_links`
+to `[]` to omit all socials, or provide only the selected supplied links with
+their exact destinations. Leaving a key absent retains its profile default.
+The server restores authoritative values for included contacts; inspect the
+canonical returned candidate to confirm the intended selection survives.
+Never invent contact information, redirects, or short URLs.
+
+On the printed CV, prefer compact visible addresses such as
 `github.com/handle`, `linkedin.com/in/handle`, and `example.com/project`.
-Do not replace readable addresses with icons alone or generic labels. For this
-user's tailored CVs, aim to fit all supplied contact details and professional
-links on one line when readable supported styling permits. Check the actual
-PDF; use available width and, if needed, a modest contact-only font adjustment
-while keeping addresses readable and body typography independent. If that
-cannot be done readably, use a clean wrapped row.
+Keep actual supplied destinations and readable addresses rather than icons
+alone or generic labels. Aim to fit the **selected relevant contacts** on
+one readable line. First omit irrelevant optional links and unnecessary
+address detail; then use available width and, if needed, a modest supported
+contact-only font adjustment. Keep body typography independent. Inspect the
+actual PDF; if essential contacts cannot fit readably, use a clean wrapped
+row rather than unreadable type and record the constraint in review notes.
 
 For this Halifax-based user's tailored CVs, include `Halifax, NS` in
 `profile.data.location` only when the job explicitly lists Halifax, Nova
 Scotia as a work location and the dossier confirms the candidate lives there.
 Otherwise omit the location or use an empty string, including for remote or
-unspecified locations. Do not add an “Open to relocation” note. Follow an
-explicit session correction if this preference changes. Do not edit the saved
-profile or imply that the candidate lives in the job's location.
+unspecified locations. An explicit user request to include the actual address
+overrides this omission rule. When location is useful, city and region are
+normally enough; do not include a street address by default. Do not add an
+“Open to relocation” note, edit the saved profile, or imply that the candidate
+lives in the job's location.
 
 Write the whole candidate object to `output/candidate.json`. Include one
 enabled profile section and the supported sections needed for a complete CV.
@@ -129,8 +158,9 @@ Use these supported prose-spacing values as the normal minimum authoring
 baseline for this user's CVs: `line_height: normal` (1.4), `field_gap: snug`
 (8 px), and `entry_gap: balanced` (12 px). Set them for the candidate, not
 global template defaults. Go below the baseline only when needed after
-content work; explain each necessary deviation in the existing
-`output/review-notes.json`.
+content work to preserve a readable one-page result; never extend to page
+two just to restore this baseline. Explain each necessary deviation in the
+existing `output/review-notes.json`.
 
 The candidate's essential shape is:
 
@@ -167,7 +197,8 @@ high-value terms; consider behavioral expectations as well as technologies.
 Balance the page in this order:
 
 1. Compose the strongest supported evidence in a scannable structure, using
-   the spacing baseline and the user's page preference.
+   the spacing baseline, relevant contacts, project subtitles, and the
+   one-page constraint for this user.
 2. Inspect the canonical PDF. If content overflows or feels crowded, tighten
    wording, remove repetition, and cut lower-value material while preserving
    distinct contributions and required evidence.
@@ -176,13 +207,17 @@ Balance the page in this order:
    and restore line height, field gap, and entry gap toward the baseline as
    space permits before enlarging font sizes or section gaps. Layout changes
    such as turning dense prose into bullets are substantive improvements, not
-   cosmetic edits.
+   cosmetic edits. Restore only as far as the final one-page result permits.
 4. After restoring readable structure and spacing, reconsider useful omitted
-   supported evidence if room remains. Do not add marginal content or fill
-   whitespace for its own sake.
+   supported evidence if room remains on that page. Do not add marginal
+   content or fill whitespace for its own sake. Treat each addition as
+   provisional until a new preview verifies fit.
 5. Render every changed candidate and recheck the complete PDF for spacing,
    pagination, wrapping, hierarchy, and clipping. Batch related changes and
-   compare improvements with regressions.
+   compare improvements with regressions. If restored spacing, more content,
+   a subtitle, or a review fix creates page two, undo the overflow-causing
+   addition or cut lower-value content and preview again. Retain a verified
+   one-page attempt as the fallback; do not submit an overflow revision.
 
 Assess stopping readiness on each dimension separately:
 
@@ -196,10 +231,13 @@ Assess stopping readiness on each dimension separately:
   wherever fit permits. Put the concrete reason for any necessary deviation
   in `output/review-notes.json`.
 - **Page count:** Record the actual selected PDF page count. Follow the user's
-  stated preference when feasible; otherwise prefer one page only when it
-  preserves the strongest evidence and remains readable.
-- **Contacts and metadata:** Check the visible contact row, supplied contact
-  fields and links, headings, dates, and their associations in the PDF. Any
+  one-page requirement after every final change. The selected PDF must have
+  exactly one page unless the user explicitly requested more. A stale page
+  count from an earlier preview does not establish the revised candidate's fit.
+- **Contacts and metadata:** Check that the visible row includes only relevant
+  selected profile contacts, preferably on one line; omit a mismatched address
+  unless explicitly requested. Verify each project subtitle, link below its
+  date, headings, dates, and their associations in the PDF. Any
   remaining advisory recovery finding has been inspected and judged immaterial.
 - **Recovery:** Resolve actionable rendering, parsing, lease, or transport
   issues using the helper's recovery instructions. Such failures do not call
@@ -221,9 +259,12 @@ satisfactory and no meaningful supported improvement or material regression
 remains. Scanner scores inform this decision; no score threshold establishes
 completion. If a condition fails and budget remains, batch credible fixes and
 review again. At five passes or five successful previews, choose the most
-accurate and readable saved attempt and record unresolved material issues in
+accurate and readable saved attempt that satisfies the one-page requirement
+and record unresolved material issues in
 `output/review-notes.json`; reaching a limit does not mean quality conditions
-passed.
+passed. If no saved attempt meets the required page count, report that
+limitation and request a new session rather than submitting two pages as
+complete. The preview budget is not permission to relax the requirement.
 
 The helper stores each preview under
 `output/attempts/{evaluation_id}/`. Each canonical attempt is immutable.
@@ -268,14 +309,15 @@ unavailable, record `unavailable` with a brief reason. Use
 
 ## Select and submit
 
-Choose an accurate attempt that best follows the authoring priority order:
-truthful, relevant evidence; clear hierarchy and scannable structure; readable
-typography and spacing; the user's page-count preference; then scanner
-feedback as supporting evidence. Use preview comparisons to identify gains
+Choose an accurate attempt that meets the user's output constraints and best
+follows the authoring priority order: truthful, relevant evidence; clear
+hierarchy and scannable structure; readable typography and spacing; then
+scanner feedback as supporting evidence. Use preview comparisons to identify gains
 and regressions, but do not let scores or keywords outrank evidence or
-readability. If no page-count preference is stated, prefer one page only when
-it preserves the strongest required evidence and parses reliably; use two
-when one page would remove material evidence or crowd the text.
+readability. For this user, select only a verified one-page PDF unless the user
+explicitly requested a longer document. Confirm that its canonical candidate
+includes the intended contact selection and all project subtitles. An older
+one-page attempt is preferable to an expanded two-page revision.
 
 Keep `output/selection.json` to the selected preview's two binding fields:
 
