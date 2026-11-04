@@ -61,21 +61,29 @@ constraint.
 
 ## Contacts and printed scanability
 
-- Treat the profile as a source of contact facts, not a checklist of fields
-  that must appear. Keep the name and prioritize email and phone; LinkedIn is
-  generally useful. Include GitHub only when relevant to the role, and a site
-  only when relevant. For this user's Halifax-based profile, show Halifax, NS
-  only when the job explicitly lists Halifax, Nova Scotia and the profile
-  confirms the candidate lives there. Otherwise omit the location unless the
-  user explicitly asks; do not substitute the job's location or add a street
-  address by default. City and region are sufficient when location is used.
+- For this user's CVs, start with supplied contact details and professional
+  links. Retain website, LinkedIn and GitHub when they fit readably on one
+  line in the actual PDF, even if a link has limited relevance to the role.
+  If the row wraps, remove the least relevant optional links first and
+  preview again. Keep the name and prioritize email and phone. Follow
+  explicit user requests to add or omit a supplied contact.
+- Apply location independently of contact-row width. For this user's
+  Halifax-based profile, show Halifax, NS when the job explicitly lists
+  Halifax, Nova Scotia and the profile confirms the candidate lives there.
+  Otherwise omit location unless explicitly requested. When it is requested
+  and the job explicitly lists a different location, show the real city/region
+  with “Open to relocation”. Remote or unspecified locations do not establish
+  a mismatch. Do not substitute the job's location or add a street address by
+  default. City and region are sufficient when location is used.
 - Select visibility using existing profile data fields: set optional `email`
   or `phone` to `""` to omit them, `site_url` to `""` to omit its site pair,
-  and `social_links` to `[]` or the exact supplied relevant links. An omitted
+  and `social_links` to `[]` or the exact supplied selected links. An omitted
   key keeps its profile default, so specify intended visibility explicitly.
   Do not invent fields or contact values. Keep selected contacts on one
-  readable row when possible; omit irrelevant optional links before adjusting
-  contact-only styling, and allow a clean wrap instead of unreadable text.
+  readable row when possible. Compact labels and available width can help;
+  remove optional links by relevance only when the PDF row wraps. Keep any
+  contact-only styling readable, and allow a clean wrap for essential contacts
+  instead of unreadable text.
 - Keep useful links visible on the printed CV. For LinkedIn and GitHub, prefer
   direct addresses such as `linkedin.com/in/handle` and `github.com/handle`;
   for projects, show the domain and identifying path. Preserve user labels and

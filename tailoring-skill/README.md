@@ -20,8 +20,11 @@ explicitly asks for more. Within that constraint, the author prioritizes
 truthful relevant evidence, scannable structure, readable spacing, and scanner
 feedback as supporting evidence. Restore readable structure and spacing, then
 add supported high-value evidence only if the next preview remains one page;
-revert or cut any change that creates page two. Select relevant supplied
-contacts and give every included project a short, factual, job-relevant
+revert or cut any change that creates page two. Retain supplied links when the
+contact row fits readably on one line; if it wraps, remove the least relevant
+optional links first. Omit mismatched location unless requested; when requested
+for a job in a different location, show the real city/region with “Open to
+relocation”. Give every included project a short, factual, job-relevant
 subtitle. Distinct experience contributions start as concise bullets. The
 passes assess these dimensions separately and can inspect the same preview
 when no useful edit is needed.

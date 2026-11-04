@@ -106,13 +106,15 @@ formatting, or export decisions need more detail.
   presentation. For this user, keep one readable page unless explicitly
   instructed otherwise; select evidence and tighten wording to fit.
 
-Keep identity and contact **values** profile-owned, while selecting which
-contact fields appear for this job. Keep the name and normally email and
-phone; include LinkedIn when useful. Include GitHub for a role where code
-or software evidence helps, and omit it for an unrelated role such as branch
-customer service. Apply the same relevance judgment to personal websites and
-other links. The saved profile is a source of available facts, not a required
-checklist of visible fields. Never edit it to change a tailored CV's display.
+Keep identity and contact **values** profile-owned. For this user's CVs,
+start with the supplied email, phone, website and professional links,
+including GitHub. Retain them when they fit readably on one line in the
+actual PDF, even when some links are less relevant to the role. Remove
+optional links only when needed to prevent that row from wrapping, starting
+with the least relevant to the job. Do not remove GitHub solely because the
+job is outside software engineering. Follow explicit user requests to add or
+omit a supplied contact. Location follows the separate rule below. Never
+edit the saved profile to change a tailored CV's display.
 
 To omit an optional scalar contact, set its candidate data value to `""`;
 set `site_url` to `""` to omit the website and its label. Set `social_links`
@@ -125,21 +127,24 @@ Never invent contact information, redirects, or short URLs.
 On the printed CV, prefer compact visible addresses such as
 `github.com/handle`, `linkedin.com/in/handle`, and `example.com/project`.
 Keep actual supplied destinations and readable addresses rather than icons
-alone or generic labels. Aim to fit the **selected relevant contacts** on
-one readable line. First omit irrelevant optional links and unnecessary
-address detail; then use available width and, if needed, a modest supported
-contact-only font adjustment. Keep body typography independent. Inspect the
-actual PDF; if essential contacts cannot fit readably, use a clean wrapped
+alone or generic labels. Aim to fit the supplied contacts on one readable
+line using available width and compact visible addresses. Inspect the actual
+PDF before removing a link: if the row wraps, omit the least relevant
+optional links first and render again. A modest supported contact-only font
+adjustment may help, but keep addresses readable and body typography
+independent. If essential contacts cannot fit readably, use a clean wrapped
 row rather than unreadable type and record the constraint in review notes.
 
 For this Halifax-based user's tailored CVs, include `Halifax, NS` in
 `profile.data.location` only when the job explicitly lists Halifax, Nova
 Scotia as a work location and the dossier confirms the candidate lives there.
 Otherwise omit the location or use an empty string, including for remote or
-unspecified locations. An explicit user request to include the actual address
-overrides this omission rule. When location is useful, city and region are
-normally enough; do not include a street address by default. Do not add an
-“Open to relocation” note, edit the saved profile, or imply that the candidate
+unspecified locations. An explicit request to disclose location overrides
+this omission rule. For this user, when location is requested and the job
+explicitly lists a different location, include the candidate's real city and
+region with “Open to relocation”. Do not infer a mismatch for a remote or
+unspecified location. City and region are normally enough; do not include a
+street address by default, edit the saved profile, or imply that the candidate
 lives in the job's location.
 
 Write the whole candidate object to `output/candidate.json`. Include one
@@ -197,8 +202,8 @@ high-value terms; consider behavioral expectations as well as technologies.
 Balance the page in this order:
 
 1. Compose the strongest supported evidence in a scannable structure, using
-   the spacing baseline, relevant contacts, project subtitles, and the
-   one-page constraint for this user.
+   the spacing baseline, the contact-row and location rules, project subtitles,
+   and the one-page constraint for this user.
 2. Inspect the canonical PDF. If content overflows or feels crowded, tighten
    wording, remove repetition, and cut lower-value material while preserving
    distinct contributions and required evidence.
@@ -234,9 +239,11 @@ Assess stopping readiness on each dimension separately:
   one-page requirement after every final change. The selected PDF must have
   exactly one page unless the user explicitly requested more. A stale page
   count from an earlier preview does not establish the revised candidate's fit.
-- **Contacts and metadata:** Check that the visible row includes only relevant
-  selected profile contacts, preferably on one line; omit a mismatched address
-  unless explicitly requested. Verify each project subtitle, link below its
+- **Contacts and metadata:** Retain supplied links when the contact row fits
+  readably on one line; remove optional links by relevance only if it wraps.
+  Omit a mismatched location unless requested; if requested for a job in a
+  different location, show the real city/region with “Open to relocation”.
+  Verify each project subtitle, link below its
   date, headings, dates, and their associations in the PDF. Any
   remaining advisory recovery finding has been inspected and judged immaterial.
 - **Recovery:** Resolve actionable rendering, parsing, lease, or transport
