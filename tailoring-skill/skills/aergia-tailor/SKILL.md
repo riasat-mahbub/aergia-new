@@ -13,7 +13,9 @@ strongest supported evidence for this job easy to find and read. Meet the
 user's explicit output constraints. Within those constraints, prioritize
 truthful, relevant evidence; clear hierarchy and scannable structure;
 readable typography and spacing; then scanner feedback as supporting
-evidence. Apply the user's explicit
+evidence. For this user, fit as much distinct, useful supported content as
+possible on one readable page before allocating space to a more generous
+layout. Apply the user's explicit
 corrections and preferences throughout. Use reasonable professional inference
 and transferable framing, but keep fixed facts and completed-work claims
 accurate. Present established and reasonably inferred strengths affirmatively;
@@ -22,7 +24,7 @@ user alone decides whether to edit, accept, or reject the submitted draft.
 
 For this user's CVs, the final selected canonical PDF must be **one page**
 unless the user explicitly asks for a longer document. This remains true
-after restoring spacing, adding content, adding subtitles, and addressing
+after adjusting spacing, adding content, adding subtitles, and addressing
 review feedback. Author the strongest truthful, readable CV within that
 constraint; do not treat extra relevant evidence as permission for page two.
 
@@ -162,13 +164,20 @@ inspect the actual PDF for readable text and consistent styling.
 The server validates and normalizes the candidate, including stable rich-text
 IDs. Continue from the canonical candidate returned by each preview.
 
-Use these supported prose-spacing values as the normal minimum authoring
-baseline for this user's CVs: `line_height: normal` (1.4), `field_gap: snug`
-(8 px), and `entry_gap: balanced` (12 px). Set them for the candidate, not
-global template defaults. Go below the baseline only when needed after
-content work to preserve a readable one-page result; never extend to page
-two just to restore this baseline. Explain each necessary deviation in the
-existing `output/review-notes.json`.
+Use a compact, readable layout while fitting content. When exposed by the
+session, a useful starting point is body `font_size: small` (10.5 pt),
+`line_height: tight` (1.25), `field_gap: tight` (4 px), and `entry_gap: snug`
+(8 px). These are starting choices to inspect, not a universal readability
+threshold. Set them for the candidate, not global template defaults. Preserve
+clear bullets, distinct entries and readable prose; do not use tiny body text
+or flatten contributions to pack in content.
+
+The `normal` font-size token is larger than `small`; its name does not make
+it a required minimum. Try modest supported font and gap adjustments before
+dropping useful evidence. There is no spacing-restoration target: larger type,
+normal or relaxed line height, and wider gaps are optional uses of space left
+after fitting content. Do not remove useful content to reach them. Record
+material content/readability trade-offs in `output/review-notes.json`.
 
 The candidate's essential shape is:
 
@@ -204,42 +213,56 @@ high-value terms; consider behavioral expectations as well as technologies.
 
 Balance the page in this order:
 
-1. Compose the strongest supported evidence in a scannable structure, using
-   the spacing baseline, the contact-row and location rules, project subtitles,
-   and the one-page constraint for this user.
-2. Inspect the canonical PDF. If content overflows or feels crowded, tighten
-   wording, remove repetition, and cut lower-value material while preserving
-   distinct contributions and required evidence.
-3. Reconsider the format across comparable entries if compression has made
-   prose dense. Restore bullets when they clarify distinct contributions,
-   and restore line height, field gap, and entry gap toward the baseline as
-   space permits before enlarging font sizes or section gaps. Layout changes
-   such as turning dense prose into bullets are substantive improvements, not
-   cosmetic edits. Restore only as far as the final one-page result permits.
-4. After restoring readable structure and spacing, reconsider useful omitted
-   supported evidence if room remains on that page. For each included project,
-   revisit the full dossier for distinct useful contributions hidden by an
-   earlier compressed summary; restore them as bullets when they improve the
-   application. Do not add marginal content or fill whitespace for its own
-   sake. Treat each addition as provisional until a new preview verifies fit.
+1. Compose the fullest useful candidate from the complete dossier, with the
+   strongest evidence first and distinct contributions easy to scan. Include
+   useful detail and relevant or transferable projects before deciding what
+   must be cut. Do not pre-cut useful contributions or whole projects just
+   to make the first draft safely short: try the fuller material and use the
+   PDF to establish what actually cannot fit readably.
+   Apply native bullets, project subtitles, the contact/location rules and
+   the one-page constraint in a compact, readable layout. Maximize useful
+   evidence, not raw word count, repetition or unrelated history.
+2. Inspect the canonical PDF. If it overflows, tighten wording, remove
+   repetition and reduce avoidable layout space using supported controls
+   before cutting substantive evidence to preserve generous spacing. Keep
+   body text readable and distinct contributions in bullets. If the useful
+   content still cannot fit readably on one page, cut the lowest-value
+   material while preserving the strongest evidence for the role.
+3. Once a readable one-page candidate fits, reconsider omitted useful details
+   and projects from the full dossier before increasing spacing. Prefer a
+   fuller useful contribution over an unnecessarily short bullet. Try useful
+   additions while the page can accommodate them readably; do not dismiss
+   them merely because they do not fit at larger type or wider spacing.
+   Do not add marginal content or fill whitespace for its own sake.
+4. After the useful content fits, spend remaining space on clearer separation
+   and balanced typography where it helps. Do not remove useful content to
+   enlarge the type or gaps or make the page airier. If extra spacing causes
+   overflow, reduce that added spacing first. Reconsider dense prose as bullets
+   when it improves reading; formatting must serve the evidence throughout,
+   not just at the end.
 5. Render every changed candidate and recheck the complete PDF for spacing,
    pagination, wrapping, hierarchy, and clipping. Batch related changes and
-   compare improvements with regressions. If restored spacing, more content,
-   a subtitle, or a review fix creates page two, undo the overflow-causing
-   addition or cut lower-value content and preview again. Retain a verified
-   one-page attempt as the fallback; do not submit an overflow revision.
+   compare improvements with regressions. If a content or review change
+   creates page two, repeat the fitting order above. If optional spacing
+   creates page two, undo that spacing rather than the useful content it
+   displaced. Retain a verified one-page attempt as the fallback; do not
+   submit an overflow revision.
 
 Assess stopping readiness on each dimension separately:
 
 - **Relevance:** The bounded factual correction is complete; the strongest
   supported evidence for the job is visible, and genuine gaps remain honest.
+  Useful omitted details and projects have been considered before extra
+  spacing; no meaningful supported addition has been dismissed solely to
+  preserve a more generous layout.
 - **Scannability:** Profile, experience, projects, skills, and education use
   structures suited to their content; comparable entries are consistent;
   headings, dates, and reading order are clear and recover reliably.
 - **Spacing and typography:** Prose and entry separation are readable, page
-  use is balanced, and line height, field gap, and entry gap are at baseline
-  wherever fit permits. Put the concrete reason for any necessary deviation
-  in `output/review-notes.json`.
+  use is balanced, and avoidable gaps do not crowd out useful evidence. Extra
+  spacing uses room remaining after content fitting. Judge compact settings
+  by the actual PDF's readability, not a spacing or font-size target. Record
+  material trade-offs in `output/review-notes.json`.
 - **Page count:** Record the actual selected PDF page count. Follow the user's
   one-page requirement after every final change. The selected PDF must have
   exactly one page unless the user explicitly requested more. A stale page
@@ -324,7 +347,10 @@ unavailable, record `unavailable` with a brief reason. Use
 Choose an accurate attempt that meets the user's output constraints and best
 follows the authoring priority order: truthful, relevant evidence; clear
 hierarchy and scannable structure; readable typography and spacing; then
-scanner feedback as supporting evidence. Use preview comparisons to identify gains
+scanner feedback as supporting evidence. Prefer the fuller useful candidate
+when alternatives are both readable and one page; do not select a sparse
+attempt just because it uses larger type or wider spacing.
+Use preview comparisons to identify gains
 and regressions, but do not let scores or keywords outrank evidence or
 readability. For this user, select only a verified one-page PDF unless the user
 explicitly requested a longer document. Confirm that its canonical candidate

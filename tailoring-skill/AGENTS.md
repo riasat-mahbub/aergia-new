@@ -54,11 +54,13 @@ describes local skill assets only.
   experience contributions and reconsider format as well as spacing after
   compression. Keep comparable entries consistent without treating source
   formatting or a request for compactness as an explicit paragraph preference.
-  Apply this user's spacing baseline and reconsider useful omitted evidence
-  after restoring readability, while keeping the selected PDF to one page. If
-  a spacing or content change creates page two, revert it or cut lower-value
-  material and preview again; never select overflow to meet the baseline or
-  add evidence.
+  Fit the fullest useful evidence in a compact, readable one-page layout
+  before increasing spacing. Use the compact starting layout and judge actual
+  readability; do not restore a larger numeric spacing target. Tighten wording
+  and avoidable gaps before cutting substantive evidence; reconsider omitted
+  details and projects before spending leftover room on whitespace. If optional spacing creates
+  page two, undo that spacing first. Preview all changes and never select
+  overflow to enlarge type or spacing or add evidence.
 - The dedicated `output/REVIEW` action may create a package for the selected
   immutable preview: its exact `candidate.pdf`, a `job.json` limited to
   `company`, `role`, and `description`, and a binding manifest in a separate

@@ -24,7 +24,9 @@ transferable skills, or intent.
   and repetition with the description.
 - Let the evidence determine each sentence's length and structure. Parallel
   wording can help readers compare entries, but do not force every bullet into
-  one formula or length.
+  one formula or length. Keep useful technical detail, context and supported
+  outcomes rather than shortening every contribution to one line. Fit the
+  fullest useful evidence readably on one page before increasing spacing.
 
 ## Write directly and stay grounded
 

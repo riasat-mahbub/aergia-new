@@ -2,9 +2,9 @@
 
 Optional reference for content structure, readable formatting, and export
 checks. Use it when those decisions are relevant. The main skill sets the
-candidate's authoring priorities and spacing baseline. For this user's
-tailored CVs, the selected PDF must be one page unless the user explicitly
-asks for more. This scoped rule does not set a page default for other users;
+candidate's content-fitting priorities and compact starting layout. For
+this user's tailored CVs, the selected PDF must be one page unless the user
+explicitly asks for more. This scoped rule does not set a page default for other users;
 apply user preferences and employer instructions within the one-page
 constraint.
 
@@ -25,10 +25,13 @@ constraint.
   from the full dossier before selecting bullets or a paragraph. Use native
   bullets for multiple useful contributions; reserve a paragraph for one
   useful supported point. Do not use a compressed overview to justify dropping
-  distinct useful work. Revisit omitted project evidence when readable space
-  remains within the one-page constraint. Bullets are a normal, professional
-  CV format. A request for a compact CV does not by itself express a preference
-  for paragraph formatting; handle length using the main skill's
+  distinct useful work. Fit useful details and relevant projects in a compact,
+  readable one-page layout before increasing spacing. Try fuller useful
+  material before cutting it speculatively to guarantee a short first draft.
+  Revisit omitted evidence before spending remaining room on a more generous
+  layout. Bullets are a
+  normal, professional CV format. A request for a compact CV does not by itself
+  express a preference for paragraph formatting; handle length using the main skill's
   page-balancing sequence.
 - For this user's CVs, give every included project a short, factual,
   job-relevant subtitle in the supported `subtitle` field. Use established
@@ -109,14 +112,16 @@ constraint.
   well as inherited defaults; do not invent font tokens or assume a named font
   is installed.
 - Put section-local spacing and body line height in `sections[n].style`, not
-  in top-level `customizations`. This example encodes the baseline set by the
-  main skill; it adds no separate default:
+  in top-level `customizations`. When supported by the session, this example
+  encodes a compact starting layout for fitting content, not a fixed readability
+  threshold. Inspect the PDF and adjust for actual readability; larger type
+  and wider gaps use space left after useful evidence fits:
 
   ```json
   {
     "style": {
-      "subsection": { "field_gap": "snug", "entry_gap": "balanced" },
-      "typography": { "body": { "line_height": "normal" } }
+      "subsection": { "field_gap": "tight", "entry_gap": "snug" },
+      "typography": { "body": { "font_size": "small", "line_height": "tight" } }
     }
   }
   ```
@@ -126,8 +131,10 @@ constraint.
   emphasizing so much that hierarchy disappears.
 - Check contrast and comfortable reading size for all text, including dates
   and links. An acceptable average can hide a tiny field; avoid `xs` for
-  sustained reading. Keep the contact-row text styles consistent. A
-  section-wide profile body override may also affect the summary and leave the
+  sustained reading. Keep the contact-row text styles consistent. A modest
+  supported body-font adjustment can help retain useful content;
+  inspect readability rather than reserving space for a larger default font.
+  A section-wide profile body override may also affect the summary and leave the
   contact row wrapping, so inspect the rendered result and preserve the
   name/title hierarchy.
 - Prefer left alignment for prose. Profile alignment is controlled through
@@ -143,6 +150,11 @@ constraint.
   Consult capabilities before changing margins or paper size. If page setup is
   template-owned, keep supported settings and do not claim unavailable
   adjustments.
+- Use supported spacing and concise wording to fit useful evidence before
+  cutting substantive content. Readability is the limit: keep distinct bullets,
+  recognizable entry boundaries and comfortable body text. Extra whitespace
+  comes after content fitting; if increasing gaps causes page two, undo those
+  gaps rather than deleting useful evidence to preserve them.
 
 ## Inspecting the export
 
@@ -154,7 +166,7 @@ constraint.
   not.
 - Follow the main skill's one-page requirement for this user's CVs after every
   spacing or content change, unless the user explicitly asks for more pages.
-  Never select an overflow version just to reach the spacing baseline or add
+  Never select an overflow version just to enlarge type or spacing or add
   extra evidence. Use A4 or Letter when supported and appropriate. Aergia
   exports PDF; do not claim another file type or describe PDF as universally
   preferred by every ATS. Follow an explicit employer format requirement

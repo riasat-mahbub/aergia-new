@@ -42,6 +42,11 @@ advisory, not a factual judgment of the candidate's qualifications.
   and surprising wraps. Judge readability visually. Do not report precise
   point sizes, pixel gaps, line heights, or margin measurements that are not
   established by the package.
+- Assess compact spacing by its visible readability. Do not recommend removing
+  useful content merely to make the page airier or reach a numeric spacing
+  target. Where avoidable gaps compete with evidence, prefer tightening those
+  gaps while keeping entries distinct. The author, not the PDF-only reviewer,
+  checks the dossier for useful omitted material; do not infer it exists.
 - Tie claimed fit to visible examples. Keep a missing job requirement framed
   as “not shown in this PDF” unless the PDF itself establishes a genuine
   contradiction. Do not guess what evidence may exist elsewhere.

@@ -18,9 +18,13 @@ the skill's quality conditions to decide when to stop after the minimum.
 For this user's CVs, the selected canonical PDF stays one page unless the user
 explicitly asks for more. Within that constraint, the author prioritizes
 truthful relevant evidence, scannable structure, readable spacing, and scanner
-feedback as supporting evidence. Restore readable structure and spacing, then
-add supported high-value evidence only if the next preview remains one page;
-revert or cut any change that creates page two. Retain supplied links when the
+feedback as supporting evidence. Fit the fullest useful evidence in a compact,
+readable one-page layout before increasing spacing. Tighten wording and
+avoidable gaps before cutting substantive content, and reconsider useful
+omitted details and projects before using leftover room for whitespace. The
+skill provides a compact starting layout with no spacing-restoration target.
+If extra spacing creates page two, undo that spacing first; verify every
+changed candidate through a new preview. Retain supplied links when the
 contact row fits readably on one line; if it wraps, remove the least relevant
 optional links first. Omit mismatched location unless requested; when requested
 for a job in a different location, show the real city/region with “Open to
