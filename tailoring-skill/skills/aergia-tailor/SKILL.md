@@ -88,9 +88,12 @@ formatting, or export decisions need more detail.
   sentences. Keep education, languages, and chronology in their own sections
   unless they directly strengthen the profile.
 - Use concise experience bullets for distinct contributions. For projects,
-  use bullets when there are multiple distinct contributions and a short
-  paragraph when there is one point to make. Keep skills and education
-  structured using the supported document schema.
+  choose useful distinct contributions from the full dossier before deciding
+  their format. Use native bullets when more than one contribution strengthens
+  the application; a short paragraph suits a project with only one useful
+  supported point. Do not collapse several useful contributions into a broad
+  summary and then treat that summary as a one-point project. Keep skills and
+  education structured using the supported document schema.
 - Give every included project a short, factual `subtitle` that explains its
   purpose or relevant contribution. Infer concise wording from established
   project facts, without inventing responsibilities or results. Prefer a
@@ -214,9 +217,11 @@ Balance the page in this order:
    such as turning dense prose into bullets are substantive improvements, not
    cosmetic edits. Restore only as far as the final one-page result permits.
 4. After restoring readable structure and spacing, reconsider useful omitted
-   supported evidence if room remains on that page. Do not add marginal
-   content or fill whitespace for its own sake. Treat each addition as
-   provisional until a new preview verifies fit.
+   supported evidence if room remains on that page. For each included project,
+   revisit the full dossier for distinct useful contributions hidden by an
+   earlier compressed summary; restore them as bullets when they improve the
+   application. Do not add marginal content or fill whitespace for its own
+   sake. Treat each addition as provisional until a new preview verifies fit.
 5. Render every changed candidate and recheck the complete PDF for spacing,
    pagination, wrapping, hierarchy, and clipping. Batch related changes and
    compare improvements with regressions. If restored spacing, more content,

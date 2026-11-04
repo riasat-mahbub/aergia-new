@@ -1,5 +1,5 @@
 // This file is generated. Do not edit by hand.
-// Source: api/app/document_schema/models.py (sha256:070265e4d0f16a5a)
+// Source: api/app/document_schema/models.py (sha256:42dfb5cb0ff2cf74)
 
 export interface CVLayout {
   "placement"?: Record<string, string>;

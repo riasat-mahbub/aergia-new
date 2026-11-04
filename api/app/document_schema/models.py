@@ -76,6 +76,7 @@ _PALETTE_REF = re.compile(r"^palette\.[a-z][a-z0-9_-]*$")
 SAFE_FONT_FAMILY_VALUES = (
     "sans-serif", "serif", "mono", "display", "Inter", "Georgia", "Crimson",
     "system-ui", "Inter, system-ui, sans-serif", "Georgia, Crimson, serif",
+    "Georgia, Crimson, Times New Roman, serif",
     "ui-monospace, SFMono-Regular, Menlo, monospace",
 )
 _SAFE_FONT_FAMILIES = frozenset(SAFE_FONT_FAMILY_VALUES)

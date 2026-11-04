@@ -21,11 +21,15 @@ constraint.
   explicit role intent; preserve historical job titles.
 - Make separate work contributions easy to scan with clear bullets. A concise
   paragraph can suit one connected point, but do not default to paragraphs to
-  compress distinct contributions. For projects, use bullets when there are
-  multiple contributions; a paragraph can work when the project makes one
-  useful point. Bullets are a normal, professional CV format. A request for a
-  compact CV does not by itself express a preference for paragraph formatting;
-  handle length using the main skill's page-balancing sequence.
+  compress distinct contributions. For projects, identify useful contributions
+  from the full dossier before selecting bullets or a paragraph. Use native
+  bullets for multiple useful contributions; reserve a paragraph for one
+  useful supported point. Do not use a compressed overview to justify dropping
+  distinct useful work. Revisit omitted project evidence when readable space
+  remains within the one-page constraint. Bullets are a normal, professional
+  CV format. A request for a compact CV does not by itself express a preference
+  for paragraph formatting; handle length using the main skill's
+  page-balancing sequence.
 - For this user's CVs, give every included project a short, factual,
   job-relevant subtitle in the supported `subtitle` field. Use established
   project facts, not a technology list by default; avoid new claims and

@@ -9,8 +9,10 @@ transferable skills, or intent.
 
 - Keep the profile as a short, focused paragraph.
 - Use clear bullets for distinct work contributions. For projects, use bullets
-  when there are multiple contributions; a concise paragraph can express one
-  coherent point. Bullets are a normal professional CV format, not an
+  for multiple useful contributions identified in the dossier; a concise
+  paragraph can express one useful supported point. Decide this from the
+  evidence, not from a broad summary that has already compressed distinct
+  contributions away. Bullets are a normal professional CV format, not an
   unnatural style to avoid.
 - Keep comparable entries consistent. The source CV's formatting is not a
   binding preference. If a different format would make the tailored section

@@ -45,7 +45,10 @@ SPACING_TOKEN_VALUES: dict[str, tuple[str, str]] = {
 # Font tokens: renderer-defined CSS stacks.
 FONT_TOKEN_VALUES: dict[str, str] = {
     "sans-serif": "Inter, system-ui, sans-serif",
-    "serif": "Georgia, Crimson, serif",
+    # A generic serif can select wider fonts in Firefox than in Chromium PDF.
+    # Keep the preferred faces, then use the same named fallback in both.
+    # Multi-word CSS families can be unquoted, preserving inline-style safety.
+    "serif": "Georgia, Crimson, Times New Roman, serif",
     "mono": "ui-monospace, SFMono-Regular, Menlo, monospace",
     "display": "Inter, system-ui, sans-serif",
 }
@@ -91,6 +94,7 @@ SAFE_LINE_HEIGHT_VALUES = frozenset(LINE_HEIGHT_TOKEN_VALUES.values())
 SAFE_FONT_FAMILY_VALUES = frozenset({
     "Inter", "Georgia", "Crimson", "system-ui", "sans-serif", "serif",
     "Inter, system-ui, sans-serif", "Georgia, Crimson, serif",
+    "Georgia, Crimson, Times New Roman, serif",
     "system-ui, sans-serif",
     "ui-monospace, SFMono-Regular, Menlo, monospace",
 })
@@ -156,6 +160,10 @@ def safe_font_family(value: object) -> str:
 
     if not isinstance(value, str):
         return ""
+    if value in {"serif", "Georgia, Crimson, serif"}:
+        # Saved explicit serif tokens and the legacy resolved stack need the
+        # same fallback as newly resolved global/section typography tokens.
+        return FONT_TOKEN_VALUES["serif"]
     if value == "mono":
         return FONT_TOKEN_VALUES["mono"]
     if value == "display":
