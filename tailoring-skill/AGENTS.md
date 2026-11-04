@@ -50,7 +50,12 @@ describes local skill assets only.
   each canonical preview immutable, select explicitly by `evaluation_id` and
   `candidate_hash`, and do not add automatic preview ranking. Prefer one
   readable page while preserving strong job-fit evidence and user preferences;
-  keep comparable entries in a consistent narrative format.
+  use concise bullets for distinct experience contributions and reconsider
+  format as well as spacing after compression. Keep comparable entries
+  consistent without treating source formatting or a request for compactness
+  as an explicit paragraph preference. Apply this user's spacing baseline to
+  the candidate, restore compressed structure and spacing when fit permits,
+  and reconsider useful omitted evidence before selection.
 - The dedicated `output/REVIEW` action may create a package for the selected
   immutable preview: its exact `candidate.pdf`, a `job.json` limited to
   `company`, `role`, and `description`, and a binding manifest in a separate
@@ -62,8 +67,10 @@ describes local skill assets only.
   provider for this review. Record `unavailable` when delegation or PDF
   inspection is not possible and `skipped_explicitly` only when the user
   explicitly asks to skip. A review verdict never gates submission or
-  acceptance. Do not add factual audit sidecars, local validators, or
-  automatic ranking.
+  acceptance. The author resolves material findings or records a concrete
+  evidence, constraint or explicit-preference reason in existing review notes;
+  conditional requests for new facts must not become unsupported claims.
+  Do not add factual audit sidecars, local validators, or automatic ranking.
 - Do not invent fixed facts or claims of completed work. Reasonable
   professional inference, transferable framing, and credible future intent
   are part of authoring. Keep fixed facts accurate and preserve useful

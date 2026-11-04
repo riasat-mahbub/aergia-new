@@ -1,141 +1,137 @@
-# CV writing, searchability, and presentation
+# CV structure and presentation
 
-Optional reference for decisions about CV structure, readability, formatting,
-and export. Consult it when useful; apply recommendations selectively to the
-candidate and session. These suggestions are contextual, not universal ATS
-requirements. The user's preferences and employer's application instructions
-take precedence. Accuracy and the main skill's safety constraints remain
-mandatory.
+Optional reference for content structure, readable formatting, and export
+checks. Use it when those decisions are relevant. The main skill sets the
+candidate's priorities, page-balancing sequence, and spacing baseline; this
+guide adds no separate compression or page-length target. Follow the user's
+preferences and any employer application instructions.
 
-## Contact details and searchable structure
+## Structure and content
+
+- Use recognizable headings such as Work Experience, Education, Skills, and
+  Projects. Distinguish personal or academic projects only when the evidence
+  supports that label. An early-career CV can emphasize education and projects
+  without inventing employment to fill a section.
+- Keep the profile to a short, job-specific paragraph, normally one or two
+  sentences. Put education, languages, and chronology in their own sections
+  unless they directly strengthen that introduction. A target title can
+  appear in the profile when it describes the candidate's qualifications or
+  explicit role intent; preserve historical job titles.
+- Make separate work contributions easy to scan with clear bullets. A concise
+  paragraph can suit one connected point, but do not default to paragraphs to
+  compress distinct contributions. For projects, use bullets when there are
+  multiple contributions; a paragraph can work when the project makes one
+  useful point. Bullets are a normal, professional CV format. A request for a
+  compact CV does not by itself express a preference for paragraph formatting;
+  handle length using the main skill's page-balancing sequence.
+- For a supported rich-text `description` value, represent bullets as native
+  blocks. Each item produces one bullet; do not imitate bullets with a literal
+  glyph or Markdown marker in paragraph text:
+
+  ```json
+  [
+    {
+      "type": "bullet_list",
+      "items": [
+        { "text": "Supported contribution." },
+        { "text": "Improved a second supported outcome." }
+      ]
+    }
+  ]
+  ```
+
+  The server fills missing block and item IDs and returns them in the canonical
+  candidate. Let it normalize those IDs.
+- Keep comparable entries consistent. The source CV supplies evidence, not a
+  binding layout or style preference. If the existing format no longer serves
+  the tailored document, reconsider it coherently across the relevant section
+  instead of changing isolated entries just to preserve the source's dominant
+  style.
+- Keep dates consistent and visibly attached to the right role or degree. Use
+  month and year only when the evidence has that precision. Do not invent
+  metrics or target a count of outcomes; concise qualitative results are useful
+  when supported.
+
+## Contacts and printed scanability
 
 - Preserve supplied contact details and relevant professional links. City and
   region usually provide enough location detail; do not add a street address
-  just to satisfy a checklist. Follow the main skill's Halifax-only job
-  location preference when deciding whether to display the profile location.
-  Aergia restores server-owned profile identity
-  fields during preview. Mention material missing information in review notes
-  rather than inventing it or editing source records.
-- Use recognizable, visible section headings that match the content, such as
-  Work Experience, Education, Skills, and Projects. Use Personal Projects or
-  Academic Projects only when that distinction is supported by the source. An
-  early-career CV can emphasize education and projects without inventing
-  employment to populate a heading.
-- Include the target job title naturally in the summary when it describes the
-  candidate's qualifications or explicit role intent. For example, "Seeking a
-  Junior Software Developer role, applying…" does not claim the candidate has
-  held that position. Preserve historical job titles. An exact title match is
-  not a guarantee of recruiter discovery or ranking.
-- Keep dates consistent and visibly associated with the correct role or degree.
-  Prefer clear month/year formatting when the source contains that precision;
-  do not invent months for year-only evidence.
-- Match education advice to the actual job requirements. Finding an Education
-  heading does not establish that a required qualification is satisfied.
+  to satisfy a checklist. Follow the main skill's Halifax-only location rule.
+  Aergia restores server-owned identity fields during preview. Mention
+  material missing information in review notes rather than inventing it or
+  editing source records.
+- Keep useful links visible on the printed CV. For LinkedIn and GitHub, prefer
+  direct addresses such as `linkedin.com/in/handle` and `github.com/handle`;
+  for projects, show the domain and identifying path. Preserve user labels and
+  the actual supplied destination, including meaningful paths and query
+  information. Use a shorter address only when it is supplied as an existing
+  URL. Do not claim to have checked link contents unless you read them.
+- Help a reader find the role or project, organization, dates, and distinct
+  contributions quickly. Keep essential information in document text rather
+  than relying on icons or images. Use actual PDF and scanner findings as
+  evidence; a scanner gap describes visibility in that document and does not
+  establish that the candidate lacks the ability or that every ATS will behave
+  the same way.
 
-## Recruiter-facing content
+## Typography and supported layout
 
-- Make the summary a brief, specific explanation of fit for this job, normally
-  one or two sentences. Use relevant experience and projects to support it.
-- Judge seniority using responsibilities, scope, and ownership as well as any
-  explicit experience requirement. Do not invent a years-of-experience cutoff
-  when the job does not give one.
-- Prefer concrete contributions and outcomes. Use supported measurements with
-  their units and attribution intact; qualitative outcomes are useful too.
-  Do not chase a quota such as five metrics or manufacture numbers.
-- Use employer terminology in meaningful context and follow the natural writing
-  guide for tone. Keep transferable ability and future intent distinct from
-  claims about completed work.
-- Include relevant supplied portfolio, website, or professional-profile links
-  with readable labels. For LinkedIn and GitHub profiles, prefer the direct
-  address in visible text (`linkedin.com/in/handle` or `github.com/handle`)
-  unless the user specified a custom label. For project and other links, show
-  the domain and identifying path instead of a generic label. Keep project
-  names, supplied dates, and links ahead of descriptions. Preserve
-  explicit user labels and preferences, and keep link targets at the actual
-  supplied destination, including meaningful path and query information. Use
-  a shortened address only when the user supplies it as an existing URL; never
-  invent one or make a long URL appear to resolve at a different address. Do
-  not claim to have verified link contents unless read.
-- Keep voice and formatting consistent across summary and description fields.
-  When most comparable entries use bullets or lists, keep that format; when
-  most use paragraphs, keep paragraphs. Use bullets for distinct points and a
-  concise paragraph for one point when it suits the dominant format. When
-  space is tight, convert related bullets into readable paragraphs across
-  comparable entries before cutting useful content.
-- Treat word count as a density signal, not a pass/fail target. Aim for one
-  readable page while preserving strong job-fit evidence; retain two when a
-  one-page version would materially weaken the application or crowd the text.
+- Choose a simple suitable template and use only styles, tokens, and controls
+  exposed by the session. Keep heading and body fonts consistent across
+  sections, normally using one or two families. Inspect section overrides as
+  well as inherited defaults; do not invent font tokens or assume a named font
+  is installed.
+- Put section-local spacing and body line height in `sections[n].style`, not
+  in top-level `customizations`. This example encodes the baseline set by the
+  main skill; it adds no separate default:
 
-## Typography and layout using Aergia
+  ```json
+  {
+    "style": {
+      "subsection": { "field_gap": "snug", "entry_gap": "balanced" },
+      "typography": { "body": { "line_height": "normal" } }
+    }
+  }
+  ```
 
-- Choose a simple suitable template; Minimal is a reasonable starting point.
-  Use only the session's supported styles and tokens.
-- Keep heading and body fonts consistent across sections, normally using one
-  or two families for the whole CV. Inspect section overrides as well as
-  inherited defaults. Apply consistent choices in the candidate yourself;
-  this does not require the user to adjust each section manually.
-- Named fonts in generic advice, such as Open Sans, Roboto, and Lato, are
-  examples rather than requirements. Do not invent font tokens or assume a
-  named font is installed. Use available readable families.
-- Use selective bold for the name, job titles, and company names through
-  supported field styles and rich-text runs. Avoid making entire paragraphs
-  bold or giving every element equal emphasis.
-- Check contrast and readable size for all text, including dates and links.
-  An acceptable average size can hide tiny individual fields. Avoid `xs` for
-  sustained reading. Follow the main skill's page-balancing sequence when
-  choosing between wording, content, and spacing changes.
-- Tune the contact row through supported field-level text styles when
-  available, keeping its size consistent across email, phone, site and social
-  links. A section-wide profile body override also changes the summary and
-  may leave the contact row wrapping. Inspect the rendered row at normal
-  reading size and preserve the name/title hierarchy.
-- Prefer left alignment for prose. Profile alignment is supported through
-  `style.subsection.text_align`; inspect the rendered result because this is
-  section-wide, not an independent summary-only control. Centered identity
-  and contact details can remain when clear. Avoid justification by default.
-- Keep entries consistent and reading order clear. Avoid putting essential
-  information in images or layouts that interleave unrelated text. Decorative
-  icons are not automatically a parsing failure; use PDF and scanner evidence.
-- Keep essential contact information in document content. A profile block at
-  the top of the first page is not the same as a repeating PDF header/footer.
-
-## Margins, paper, and export
-
+- Use selective emphasis for the name, titles, and organizations through
+  supported field styles and rich-text runs. Avoid bolding whole paragraphs or
+  emphasizing so much that hierarchy disappears.
+- Check contrast and comfortable reading size for all text, including dates
+  and links. An acceptable average can hide a tiny field; avoid `xs` for
+  sustained reading. Keep the contact-row text styles consistent. A
+  section-wide profile body override may also affect the summary and leave the
+  contact row wrapping, so inspect the rendered result and preserve the
+  name/title hierarchy.
+- Prefer left alignment for prose. Profile alignment is controlled through
+  `style.subsection.text_align` and applies to the section, not just the
+  summary. Centered identity and contact details can remain clear; avoid
+  justification by default.
+- Keep entries consistent and reading order clear. Do not place essential
+  information in images or interleave unrelated text. Decorative icons are
+  not automatically a parsing failure; use the actual PDF and scanner
+  evidence.
 - Aim for comfortable page-edge whitespace. Margins of 0.5–1 inch are a useful
   starting preference when configurable, not a universal ATS threshold.
-- Consult capabilities before changing margins or paper size. Section spacing
-  does not set page margins. If page setup is template-owned, keep supported
-  settings and note any material unmet employer requirement; do not invent
-  fields, insert spaces to simulate margins, or claim unavailable adjustments.
-- Use A4 or Letter as appropriate when supported. Inspect actual page breaks,
-  clipping, and whitespace in the PDF rather than inferring them from settings.
-- Use a concise, descriptive CV title so the exported filename is readable.
-  Aergia exports PDF; do not claim another format was produced. Follow explicit
-  employer format requirements where possible and disclose an incompatibility.
-  Do not describe PDF as universally preferred by every ATS.
+  Consult capabilities before changing margins or paper size. If page setup is
+  template-owned, keep supported settings and do not claim unavailable
+  adjustments.
+
+## Inspecting the export
+
+- Inspect the actual PDF rather than inferring its appearance from candidate
+  JSON or editor settings. Check page breaks, reading order, contact and link
+  visibility, date association, text size, wrapping, clipping, and whitespace.
+  Review the contact row at normal reading size; prefer a readable single line
+  when supported styling allows it, and keep a clean wrapped row when it does
+  not.
+- Follow the user's page preference and the main skill's content and spacing
+  decisions. Use A4 or Letter when supported and appropriate. Aergia exports
+  PDF; do not claim another file type or describe PDF as universally preferred
+  by every ATS. Follow an explicit employer format requirement where possible
+  and disclose an incompatibility.
+- In a completion note, report only export details verified from the actual
+  artifact, such as its page count. If the editor view and exported PDF differ,
+  describe the unresolved discrepancy accurately.
 - Preserve meaningful punctuation, accents, and skill names such as C++.
-  Repair observed missing or corrupt glyphs instead of stripping all special
-  characters because a generic checklist warns about them.
-
-## Applying these guidelines during previews
-
-Use the actual PDF and scanner findings to assess contact visibility, headings,
-date association, reading order, text size, clipping, and page breaks. Presence
-in candidate JSON alone does not prove visibility or successful PDF extraction.
-A source-CV scan describes that source CV, while preview findings describe the
-current tailored candidate. An absent match is a visibility gap in the scanned
-document, not proof that the person lacks the ability. Distinguish observed
-problems from suggestions; scanner results do not certify compatibility with
-every ATS.
-
-When these recommendations are relevant, batch supported changes within the
-main skill's hybrid stopping rule: two to five author review passes, quality
-conditions for stopping after the minimum, and at most five successful
-previews. Review the same preview when no useful revision is needed; render
-again when a meaningful improvement remains. Keep the main skill's priority
-order: job-fit and keyword improvements, then consequential ATS and layout
-repairs. Use its page-balancing sequence and this user's spacing baseline for
-layout decisions; these guidelines add no separate spacing defaults.
-Follow the user's page and content preferences. These guidelines add no
-separate score, checklist, validator, or submission requirement. Report only
-checks actually performed.
+  Repair observed missing or corrupt glyphs rather than stripping special
+  characters because of a generic checklist.

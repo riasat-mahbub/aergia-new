@@ -15,9 +15,14 @@ and is not exposed before the ideal target is complete.
 The agent writes a complete candidate, previews it through Aergia's canonical
 renderer and scanner, and completes two to five author review passes using
 the skill's quality conditions to decide when to stop after the minimum.
-The passes check content and job fit, then layout and readability; they can
-inspect the same preview when no useful edit is needed. Each preview freezes
-the server's canonical candidate and exact PDF. Up to five successful previews
+The author prioritizes truthful relevant evidence, scannable structure and
+readable spacing, follows the user's page preference, and uses scanner
+feedback as supporting evidence. Distinct experience contributions start as
+concise bullets. After compression, reconsider structure and restore spacing
+before adding useful omitted evidence. The passes assess these dimensions
+separately and can inspect the same preview when no useful edit is needed.
+Each preview freezes the server's canonical candidate and exact PDF. Up to
+five successful previews
 are available; submission explicitly selects one by
 evaluation ID and candidate hash. The user's page and content preferences
 guide the final choice.
@@ -30,8 +35,11 @@ to the selected PDF and does not gate submission. When delegation or PDF
 inspection is unavailable, the agent records that limitation honestly. The
 author requests one initial review after the content and layout checks and
 may request one follow-up after a consequential revision within the remaining
-author-pass and preview budgets. An explicit user instruction can skip the
-review; a missing report remains visibly “Not run.”
+author-pass and preview budgets. The author resolves material findings or
+records a concrete reason for declining them in the existing review notes;
+requests needing additional factual evidence remain conditional. An explicit
+user instruction can skip the review; a missing report remains visibly
+“Not run.”
 
 The server owns validation, candidate normalization, rendering, scanner
 findings, and submission binding. A successful submission creates an
