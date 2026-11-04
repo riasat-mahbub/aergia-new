@@ -166,7 +166,7 @@ IDs. Continue from the canonical candidate returned by each preview.
 
 Use a compact, readable layout while fitting content. When exposed by the
 session, a useful starting point is body `font_size: small` (10.5 pt),
-`line_height: tight` (1.25), `field_gap: tight` (4 px), and `entry_gap: snug`
+`line_height: tight` (1.2), `field_gap: tight` (4 px), and `entry_gap: snug`
 (8 px). These are starting choices to inspect, not a universal readability
 threshold. Set them for the candidate, not global template defaults. Preserve
 clear bullets, distinct entries and readable prose; do not use tiny body text
