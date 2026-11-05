@@ -91,7 +91,7 @@ async def test_scanner_endpoint_persists_new_result_separately_from_legacy_relev
     monkeypatch.setattr(
         application_routes_module,
         "configured_extractor_version",
-        lambda: "gliner2.5-structured-v13",
+        lambda: "gliner2.5-structured-v14",
     )
 
     scanned = await client.post(f"/api/v1/applications/{application_id}/scan", headers=headers)
@@ -107,6 +107,13 @@ async def test_scanner_endpoint_persists_new_result_separately_from_legacy_relev
     assert body["scanner_status"] == "current"
     assert body["relevance"] == linked.json()["relevance"]
 
+    listed = await client.get("/api/v1/applications", headers=headers)
+    row = next(item for item in listed.json() if item["id"] == application_id)
+    assert row["scanner_summary"] == body["scanner_result"]["semantic"]["summary"]
+    assert row["scanner_status"] == body["scanner_status"]
+    assert row["job_description"] == created.json()["job_description"]
+    assert "scanner_result" not in row  # Full evidence stays in the detail response.
+
     persisted = await client.get(f"/api/v1/applications/{application_id}", headers=headers)
     assert persisted.json()["scanner_result"]["schema_version"] == "scanner-v1"
 
@@ -118,6 +125,10 @@ async def test_scanner_endpoint_persists_new_result_separately_from_legacy_relev
     assert edited_job.status_code == 200
     assert edited_job.json()["scanner_result"] is None
     assert edited_job.json()["scanner_status"] == "needs_rescan"
+    listed_after_edit = await client.get("/api/v1/applications", headers=headers)
+    row = next(item for item in listed_after_edit.json() if item["id"] == application_id)
+    assert row["scanner_summary"] is None
+    assert row["scanner_status"] == "needs_rescan"
 
     rescanned = await client.post(f"/api/v1/applications/{application_id}/scan", headers=headers)
     assert rescanned.status_code == 200
@@ -167,6 +178,23 @@ async def test_scanner_endpoint_persists_new_result_separately_from_legacy_relev
     persisted_after_cv_edit = await client.get(f"/api/v1/applications/{application_id}", headers=headers)
     assert persisted_after_cv_edit.status_code == 200
     assert persisted_after_cv_edit.json()["scanner_result"]["schema_version"] == "scanner-v1"
+
+    # A completed scan with insufficient evaluable requirements remains a
+    # current report, rather than being presented as an analysis never run.
+    opaque_job = await client.patch(
+        f"/api/v1/applications/{application_id}", headers=headers,
+        json={"job_description": "Responsibilities\nChampion a unique organizational transformation paradigm."},
+    )
+    assert opaque_job.status_code == 200
+    opaque_scan = await client.post(f"/api/v1/applications/{application_id}/scan", headers=headers)
+    assert opaque_scan.status_code == 200
+    summary = opaque_scan.json()["scanner_result"]["semantic"]["summary"]
+    assert summary["job_fit"] is None
+    assert summary["status"] == "insufficient_scorable_evidence"
+    listed_opaque = await client.get("/api/v1/applications", headers=headers)
+    row = next(item for item in listed_opaque.json() if item["id"] == application_id)
+    assert row["scanner_status"] == "current"
+    assert row["scanner_summary"] == summary
 
     other_application = await client.post(
         "/api/v1/applications",

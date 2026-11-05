@@ -29,7 +29,7 @@ from app.scanner.results import (
 from app.services.renderer.pipeline import prepare_render_source, resolve_source
 
 
-PDF_ANALYSIS_VERSION = "aergia-pdf-recovery-v3"
+PDF_ANALYSIS_VERSION = "aergia-pdf-recovery-v4"
 MAX_PDF_INPUT_BYTES = 20 * 1024 * 1024
 MAX_PDF_PAGES = 50
 MAX_EXTRACTED_TEXT_CHARS = 2_000_000
@@ -749,7 +749,9 @@ def _web_url_identity(value: str) -> tuple[str, str, str, str] | None:
     authority = hostname.casefold()
     if port is not None:
         authority = f"{authority}:{port}"
-    return authority, parsed.path or "/", parsed.query, parsed.fragment
+    # This is printed-label recognition, not URL routing or annotation
+    # equivalence. A compact label may omit the href's trailing slash.
+    return authority, (parsed.path or "/").rstrip("/") or "/", parsed.query, parsed.fragment
 
 
 def _normalize_annotation_url(value: object) -> str:

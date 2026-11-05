@@ -61,7 +61,7 @@ export default function ApplicationCard({ application, onDelete }: ApplicationCa
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-2 rounded-md bg-app-canvas px-3 py-2.5 text-xs">
-          <span className={`font-medium ${scanner.stale ? "text-app-warning" : "text-app-ink"}`}>{scanner.label}</span>
+          <span title={scanner.reason ?? undefined} className={`font-medium ${scanner.stale ? "text-app-warning" : "text-app-ink"}`}>{scanner.label}</span>
           <span className="text-app-ink-3">{scannerStatusLabel(scanner.state)}</span>
           {application.cv_id ? (
             <span className="ml-auto inline-flex items-center gap-1 font-medium text-app-primary">

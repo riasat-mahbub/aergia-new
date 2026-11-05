@@ -52,7 +52,7 @@ class ApplicationService:
 
     async def list_applications(self, user_id: str) -> list[Application]:
         result = await self.db.execute(
-            select(Application).options(selectinload(Application.status_history))
+            select(Application).options(selectinload(Application.status_history), selectinload(Application.cv))
             .where(Application.user_id == user_id)
             .order_by(Application.updated_at.desc())
         )

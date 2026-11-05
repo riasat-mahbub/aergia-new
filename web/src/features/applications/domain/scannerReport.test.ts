@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { Application, ScanResult, ScannerExpressionEvaluation, ScannerExpressionNode, ScannerRequirement } from "../types/index.ts";
 import { buildScannerReportViewModel, scannerBadgeState } from "./scannerReport.ts";
+import { applicationMatchesSearch, scannerJobFitScore } from "./list/applicationPresentation.ts";
 
 const location = (fieldPath: string, excerpt: string) => ({
   section_id: "experience",
@@ -162,6 +163,22 @@ function application(result: ScanResult | null, scannerStatus: Application["scan
   };
 }
 
+test("list fit filters use percentage values, compact summaries and freshness", () => {
+  const row = application(null, "current");
+  row.scanner_summary = makeResult().semantic.summary;
+  assert.equal(scannerJobFitScore(row), 0.51);
+  assert.equal(applicationMatchesSearch(row, "jobfit:>=50"), true);
+  assert.equal(applicationMatchesSearch(row, "jobfit:>60"), false);
+  assert.equal(applicationMatchesSearch(row, "jobfit:51"), true);
+  row.scanner_summary.job_fit = 0;
+  assert.equal(applicationMatchesSearch(row, "jobfit:0"), true);
+  row.scanner_status = "stale";
+  assert.equal(applicationMatchesSearch(row, "jobfit:0"), false);
+  row.scanner_status = "current";
+  row.scanner_summary.job_fit = null;
+  assert.equal(applicationMatchesSearch(row, "jobfit:0"), false);
+});
+
 test("builds a user-facing report without exposing expression node kinds", () => {
   const report = buildScannerReportViewModel(makeResult(), application(makeResult()));
   assert.match(report.requirements[0].explanation, /skill is found in this CV/);
@@ -240,6 +257,28 @@ test("keeps badge states explicit for current, stale, and not-scanned applicatio
   const result = makeResult();
   assert.equal(scannerBadgeState(application(result)).label, "Job Fit 51%");
   assert.match(scannerBadgeState(application(result, "stale")).label, /Update needed/);
+  assert.equal(scannerBadgeState(application(null)).label, "Analyze CV");
+});
+
+test("compact list metadata and full detail produce the same fit badge", () => {
+  const result = makeResult();
+  const detail = application(result);
+  const summaryOnly = { ...detail, scanner_result: undefined, scanner_summary: result.semantic.summary };
+  assert.deepEqual(scannerBadgeState(summaryOnly), scannerBadgeState(detail));
+  assert.match(scannerBadgeState({ ...summaryOnly, scanner_status: "stale" }).label, /Update needed/);
+});
+
+test("an unevaluable scan is distinct from a CV that has never been scanned", () => {
+  const result = makeResult();
+  result.semantic.summary!.job_fit = null;
+  result.semantic.summary!.status = "insufficient_scorable_evidence";
+  result.semantic.summary!.classified_fraction = 0;
+  result.semantic.summary!.classification_warning_code = "low_requirement_classification_coverage";
+  const badge = scannerBadgeState(application(result));
+  assert.match(badge.label, /Couldn’t evaluate/);
+  assert.match(badge.reason!, /could not categorize/);
+  assert.equal(badge.score, null);
+  assert.match(buildScannerReportViewModel(result, application(result)).score.unavailableReason!, /could not categorize/);
   assert.equal(scannerBadgeState(application(null)).label, "Analyze CV");
 });
 

@@ -107,6 +107,7 @@ export default function ApplicationScannerPanel({
             <div className="rounded-lg bg-app-canvas px-3 py-3"><p className="text-xs text-app-ink-3">Term Visibility</p><p className="mt-1 text-sm font-semibold text-app-ink">{report.keywords.visibilityScore === null ? "—" : `${Math.round(report.keywords.visibilityScore * 100)}%`}</p></div>
           </div>
         )}
+        {report?.score.unavailableReason && <p className="mt-3 text-sm text-app-warning">{report.score.unavailableReason}</p>}
       </section>
       <ScannerAnalysisDrawer open={analysisOpen} application={application} onClose={onCloseAnalysis} onScan={handleScan} onTailor={onTailor} scanning={isScanning} scanError={error} />
     </>

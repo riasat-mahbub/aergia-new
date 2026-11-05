@@ -215,6 +215,7 @@ function Overview({ report, onTab }: { report: ScannerReportViewModel; onTab: (t
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-app-primary">Semantic job fit</p>
             <p className="mt-2 text-5xl font-semibold tracking-tight text-app-ink">{scoreLabel}</p>
             <p className="mt-2 max-w-md text-sm leading-6 text-app-ink-2">How well the evidence in this CV supports the job’s requirements.</p>
+            {report.score.unavailableReason && <p className="mt-2 max-w-md text-sm leading-6 text-app-warning">{report.score.unavailableReason}</p>}
           </div>
           <div className="grid grid-cols-2 gap-x-5 gap-y-2 text-right text-xs sm:grid-cols-4">
             <Count label="Covered" value={report.score.coveredCount} tone="text-app-primary" />

@@ -59,7 +59,7 @@ from app.services.requirement_extractor import (
 
 logger = logging.getLogger(__name__)
 
-SCANNER_EXTRACTOR_VERSION = "gliner2.5-structured-v13"
+SCANNER_EXTRACTOR_VERSION = "gliner2.5-structured-v14"
 _EXAMPLE_LIST_RE = re.compile(r"(?<!\w)(?:such\s+as|e\.g\.?|for\s+example)(?!\w)", re.I)
 _LIKE_EXAMPLE_RE = re.compile(
     r"\b(?:patterns?|tools?|frameworks?|methods?|approaches?|technologies|platforms?|"
@@ -88,7 +88,7 @@ _BULLET_RE = re.compile(r"(?m)^[ \t]*[-*•▪‣][ \t]+")
 _NUMBERED_BULLET_RE = re.compile(r"(?m)^[ \t]*\d+[.)][ \t]+")
 _INDENTED_BULLET_RE = re.compile(r"(?m)^[ \t]{2,}(?=\S)")
 _SENTENCE_BOUNDARY_RE = re.compile(r"(?<=[.!?])[ \t\r\n]+(?=[A-Z0-9])")
-_ABBREVIATION_END_RE = re.compile(r"(?<!\w)(?:e\.g|i\.e|esp)\.$", re.I)
+_ABBREVIATION_END_RE = re.compile(r"(?<!\w)(?:e\.g|i\.e|esp|jr|sr|dr|mr|ms|prof)\.$", re.I)
 _NORMALIZE_RE = re.compile(r"[^\w+#./-]+", re.UNICODE)
 
 _REQUIRED_RE = re.compile(
@@ -103,7 +103,7 @@ _NEGATED_REQUIRED_RE = re.compile(
 )
 _PREFERRED_RE = re.compile(
     r"\b(?:preferred|preferably|nice\s+to\s+have|good\s+to\s+have|a\s+plus|bonus|"
-    r"desirable|advantageous|beneficial|optional|asset)\b",
+    r"desirable|advantageous|beneficial|optional|(?:is|be|considered)\s+(?:an?\s+)?asset)\b",
     re.IGNORECASE,
 )
 _ELIGIBILITY_RE = re.compile(
@@ -407,7 +407,10 @@ def _purpose_for_heading(value: str | None) -> tuple[SectionPurpose, float]:
         return SectionPurpose.UNKNOWN, 0.35
     normalized = re.sub(r"[^\w]+", " ", _normalize(value)).strip()
     normalized = normalized.replace(" you ll ", " youll ").replace(" you re ", " youre ")
-    if normalized in {"what youll do", "responsibilities", "key responsibilities", "your responsibilities", "what you will do", "what will you do", "duties", "about the role"}:
+    # Posting publishers commonly prefix section labels with "Job". Keep the
+    # original title for provenance; normalize only its semantic lookup.
+    normalized = re.sub(r"^job\s+(?=requirements?$|responsibilities$|qualifications?$|benefits$|duties\b)", "", normalized)
+    if normalized in {"what youll do", "what youll be doing", "what you will be doing", "in this role you will", "responsibilities", "key responsibilities", "your responsibilities", "what you will do", "what will you do", "duties", "duties in brief", "about the role"}:
         return SectionPurpose.CANDIDATE_RESPONSIBILITIES, 0.82 if normalized != "about the role" else 0.62
     if normalized in {
         "education", "education eligibility", "education and eligibility",
@@ -548,8 +551,16 @@ def _sentence_ranges(source: str, section: _Section) -> list[_Sentence]:
         }
     )
     block_boundaries = [section.content_start]
+    # Blank paragraphs are independent units even without punctuation or
+    # explicit bullet glyphs. Offsets stay relative to the original posting.
+    block_boundaries.extend(
+        section.content_start + match.end()
+        for match in re.finditer(r"\n[ \t]*\n+", source[section.content_start:section.end])
+        if section.content_start + match.end() < section.end
+    )
     block_boundaries.extend(position for position in bullets if position > section.content_start)
     block_boundaries.append(section.end)
+    block_boundaries = sorted(set(block_boundaries))
     sentences: list[_Sentence] = []
     for block_start, block_end in zip(block_boundaries, block_boundaries[1:], strict=False):
         block = source[block_start:block_end]
@@ -1671,7 +1682,10 @@ def _expectation_for(sentence: _Sentence, component: _Component) -> Expectation:
         )
     if cues:
         cue = min(cues, key=lambda item: min(abs(relative_start - item[0]), abs(relative_start - item[1])))
-        qualifier = sentence.text[max(0, cue[0] - 24) : min(len(sentence.text), cue[1] + 64)].strip()
+        # The cue identifies the expectation, not its complete scope. A small
+        # character window can drop "support" from support documentation or
+        # a named domain from the requirement. Preserve the source clause.
+        qualifier = sentence.text.strip()
         return Expectation(kind=cue[2], qualifier=qualifier[:500], source_text=cue[4], confidence=cue[3])
     if component.concept.family == "responsibility":
         return Expectation(

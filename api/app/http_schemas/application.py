@@ -9,7 +9,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app.core.safe_url import normalize_http_url
-from app.scanner.results import ScanResult
+from app.scanner.results import ScanResult, SemanticScoreSummary
 
 
 class ExtractedKeyword(BaseModel):
@@ -348,9 +348,16 @@ class ApplicationListItem(BaseModel):
     cv_id: str | None
     company: str
     role: str
+    job_url: str | None
+    job_description: str
+    notes: str | None
     status: ApplicationStatus
     applied_at: datetime | None
     next_follow_up_at: date | None
+    extracted_keywords: list[dict]
+    algorithm_version: str
+    scanner_summary: SemanticScoreSummary | None = None
+    scanner_status: Literal["current", "stale", "not_scanned", "needs_rescan"] = "not_scanned"
     relevance: RequirementRelevanceResult | RelevanceResult | dict
     quality: CVQualityResult | dict
     created_at: datetime

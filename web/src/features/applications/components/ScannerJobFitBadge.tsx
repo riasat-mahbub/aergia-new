@@ -18,7 +18,7 @@ export default function ScannerJobFitBadge({ application, onClick, disabled = fa
       onClick={onClick}
       disabled={disabled}
       aria-label={badge.label}
-      title={isNotScanned ? "Run the scanner to analyze this CV" : "Open resume analysis"}
+      title={badge.reason ?? "Open resume analysis"}
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-app-primary focus-visible:ring-offset-2 ${
         isAttention
           ? "border-app-warning/40 bg-app-warning-soft text-app-warning hover:bg-app-warning/20"

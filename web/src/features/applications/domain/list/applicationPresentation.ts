@@ -3,7 +3,7 @@ import type { Application } from "@/features/applications/types";
 export const JOB_FIT_TOOLTIP = "How well the evidence in this CV supports the job's requirements.";
 
 export function scannerJobFitScore(application: Application): number | null {
-  const score = application.scanner_result?.semantic.summary?.job_fit;
+  const score = (application.scanner_result?.semantic.summary ?? application.scanner_summary)?.job_fit;
   return typeof score === "number" && application.scanner_status !== "stale" && application.scanner_status !== "needs_rescan" ? score : null;
 }
 
@@ -62,11 +62,11 @@ function matchesJobFit(application: Application, expression: string): boolean {
   if (!match) return false;
   const target = Number(match[2]);
   switch (match[1] ?? "=") {
-    case ">": return score > target;
-    case ">=": return score >= target;
-    case "<": return score < target;
-    case "<=": return score <= target;
-    default: return score === target;
+    case ">": return score * 100 > target;
+    case ">=": return score * 100 >= target;
+    case "<": return score * 100 < target;
+    case "<=": return score * 100 <= target;
+    default: return Math.round(score * 100) === target;
   }
 }
 

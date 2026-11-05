@@ -18,41 +18,52 @@ from app.scanner.results import (
 )
 from app.services.relevance_taxonomy import ALIAS_TO_CANONICAL, TAXONOMY
 
-QUALITY_VERSION = "resume-presentation-v2"
+QUALITY_VERSION = "resume-presentation-v3"
 _ACTION_LEMMAS = frozenset(
     {
         "analyze",
+        "add",
+        "author",
         "automate",
         "build",
         "collaborate",
         "combine",
         "configure",
         "contribute",
+        "coordinate",
         "create",
         "deliver",
         "deploy",
         "design",
         "develop",
         "diagnose",
+        "document",
+        "explain",
         "extend",
         "improve",
         "increase",
         "implement",
         "integrate",
+        "investigate",
         "keep",
         "launch",
         "lead",
+        "link",
         "maintain",
         "manage",
         "migrate",
         "optimize",
         "provision",
+        "publish",
+        "record",
         "reduce",
         "refactor",
         "resolve",
         "ship",
+        "share",
         "support",
         "test",
+        "update",
         "write",
     }
 )

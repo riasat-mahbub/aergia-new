@@ -11,6 +11,7 @@ import type {
   ScannerAtsGuidance,
   ScannerRequirement,
   ScannerRequirementEvaluation,
+  ScannerSemanticScoreSummary,
 } from "../types";
 
 export type ScannerReportTab = "overview" | "job-fit" | "keywords" | "ats" | "quality" | "pdf";
@@ -29,6 +30,7 @@ export interface ScannerBadgeViewModel {
   score: number | null;
   stale: boolean;
   disabled: boolean;
+  reason: string | null;
 }
 
 export interface ScannerEvidenceViewModel {
@@ -144,6 +146,7 @@ export interface ScannerReportViewModel {
   score: {
     status: "available" | "insufficient_scorable_evidence" | "unavailable";
     jobFit: number | null;
+    unavailableReason: string | null;
     classifiedFraction: number | null;
     evidenceScorableFraction: number | null;
     lowClassificationWarning: boolean;
@@ -707,15 +710,27 @@ function atsStatus(result: ScanResult): ScannerReportViewModel["ats"]["status"] 
   return "looks_good";
 }
 
+export function scannerScoreUnavailableReason(summary: ScannerSemanticScoreSummary | null | undefined): string | null {
+  if (summary?.job_fit !== null && summary?.job_fit !== undefined) return null;
+  if (summary?.status === "insufficient_scorable_evidence") {
+    if (summary.classification_warning_code === "low_requirement_classification_coverage") {
+      return "The scanner could not categorize enough job requirements to calculate a fit score.";
+    }
+    return "The scanner could not evaluate enough requirements against this CV to calculate a fit score.";
+  }
+  return "A fit score could not be calculated for this analysis. Run the scanner again to retry.";
+}
+
 function statusForBadge(application: ScannerAnalysisContext): ScannerBadgeViewModel {
   const result = application.scanner_result ?? null;
-  const state = (application.scanner_status ?? (result ? "current" : "not_scanned")) as ScannerBadgeState;
-  const score = result?.semantic.summary?.job_fit ?? null;
-  if (state === "not_scanned") return { state, label: "Analyze CV", score: null, stale: false, disabled: !application.cv_id };
-  if (state === "needs_rescan") return { state, label: score === null ? "Job Fit · Update needed" : `Job Fit ${percentage(score)} · Update needed`, score, stale: true, disabled: !application.cv_id };
-  if (state === "stale") return { state, label: score === null ? "Job Fit · Update needed" : `Job Fit ${percentage(score)} · Update needed`, score, stale: true, disabled: !application.cv_id };
-  if (state === "unavailable") return { state, label: "Job Fit —", score: null, stale: false, disabled: !application.cv_id };
-  return { state: "current", label: score === null ? "Job Fit —" : `Job Fit ${percentage(score)}`, score, stale: false, disabled: false };
+  const summary = result?.semantic.summary ?? application.scanner_summary ?? null;
+  const state = (application.scanner_status ?? (result || summary ? "current" : "not_scanned")) as ScannerBadgeState;
+  const score = summary?.job_fit ?? null;
+  if (state === "not_scanned") return { state, label: "Analyze CV", score: null, stale: false, disabled: !application.cv_id, reason: "Run the scanner to analyze this CV." };
+  if (state === "needs_rescan" || state === "stale") return { state, label: score === null ? "Job Fit · Update needed" : `Job Fit ${percentage(score)} · Update needed`, score, stale: true, disabled: !application.cv_id, reason: "The CV, job or scanner has changed. Analyze again to refresh this result." };
+  const reason = scannerScoreUnavailableReason(summary);
+  if (state === "unavailable") return { state, label: "Job Fit · Unavailable", score: null, stale: false, disabled: !application.cv_id, reason };
+  return { state: "current", label: score === null ? "Job Fit · Couldn’t evaluate" : `Job Fit ${percentage(score)}`, score, stale: false, disabled: false, reason };
 }
 
 export function scannerBadgeState(application: ScannerAnalysisContext): ScannerBadgeViewModel {
@@ -771,6 +786,7 @@ export function buildScannerReportViewModel(result: ScanResult, application: Sca
     score: {
       status: summary?.status ?? "unavailable",
       jobFit: score,
+      unavailableReason: scannerScoreUnavailableReason(summary),
       classifiedFraction: summary?.classified_fraction ?? null,
       evidenceScorableFraction: summary?.evidence_scorable_fraction ?? summary?.scorable_fraction ?? null,
       lowClassificationWarning: summary?.classification_warning_code === "low_requirement_classification_coverage",

@@ -7,7 +7,7 @@ from app.core.deps import get_current_user
 from app.core.rate_limit import limiter
 from app.db.session import get_db
 from app.models.user import User
-from app.scanner.freshness import application_scanner_status, configured_extractor_version
+from app.scanner.freshness import application_scanner_status, configured_extractor_version, scanner_score_summary
 from app.http_schemas.application import (
     ApplicationCreate,
     ApplicationListItem,
@@ -30,14 +30,19 @@ from app.services.quotas import QuotaExceededError, QuotaResource
 router = APIRouter()
 
 
-async def _response(application, db: AsyncSession) -> ApplicationResponse:
-    response = ApplicationResponse.model_validate(application)
+async def _scanner_status(application, db: AsyncSession, manifests: dict | None = None):
     render_manifest = None
     if application.cv is not None:
-        template_data = await CVService(db).get_template_data(application.cv.template_id)
-        if template_data:
-            render_manifest = template_data.get("manifest")
-    response.scanner_status = application_scanner_status(
+        template_id = application.cv.template_id
+        if manifests is not None and template_id in manifests:
+            render_manifest = manifests[template_id]
+        else:
+            template_data = await CVService(db).get_template_data(template_id)
+            if template_data:
+                render_manifest = template_data.get("manifest")
+            if manifests is not None:
+                manifests[template_id] = render_manifest
+    return application_scanner_status(
         application.scanner_result,
         application.job_description,
         application.cv,
@@ -45,6 +50,11 @@ async def _response(application, db: AsyncSession) -> ApplicationResponse:
         extractor_version=configured_extractor_version(),
         render_manifest=render_manifest,
     )
+
+
+async def _response(application, db: AsyncSession) -> ApplicationResponse:
+    response = ApplicationResponse.model_validate(application)
+    response.scanner_status = await _scanner_status(application, db)
     return response
 
 
@@ -54,7 +64,14 @@ async def list_applications(
     db: AsyncSession = Depends(get_db),
 ):
     applications = await ApplicationService(db).list_applications(current_user.id)
-    return [ApplicationListItem.model_validate(application) for application in applications]
+    manifests: dict = {}
+    items = []
+    for application in applications:
+        item = ApplicationListItem.model_validate(application)
+        item.scanner_summary = scanner_score_summary(application.scanner_result)
+        item.scanner_status = await _scanner_status(application, db, manifests)
+        items.append(item)
+    return items
 
 
 @router.post("", response_model=ApplicationResponse, status_code=status.HTTP_201_CREATED)

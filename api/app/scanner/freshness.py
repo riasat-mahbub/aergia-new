@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Literal, TypedDict
 
+from pydantic import ValidationError
+
 from app.scanner.extraction import configured_scanner_extractor_version
 from app.scanner.pdf_recovery import PDF_ANALYSIS_VERSION
 from app.scanner.ats_guidance import ATS_GUIDANCE_VERSION
@@ -16,6 +18,7 @@ from app.scanner.scoring import (
     SEMANTIC_SCORE_VERSION,
 )
 from app.scanner.service import LEXICAL_VERSION, MATCHER_VERSION, fingerprint_scan_inputs
+from app.scanner.results import SemanticScoreSummary
 
 
 class ScannerFreshness(TypedDict):
@@ -24,6 +27,19 @@ class ScannerFreshness(TypedDict):
 
 
 ApplicationScannerStatus = Literal["current", "stale", "not_scanned", "needs_rescan"]
+
+
+def scanner_score_summary(result: object) -> SemanticScoreSummary | None:
+    """Read compact list metadata without exposing or rerunning the full scan."""
+
+    semantic = result.get("semantic") if isinstance(result, Mapping) else None
+    summary = semantic.get("summary") if isinstance(semantic, Mapping) else None
+    if summary is None:
+        return None
+    try:
+        return SemanticScoreSummary.model_validate(summary)
+    except ValidationError:
+        return None
 
 
 _VERSION_REASON_NAMES = (

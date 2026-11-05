@@ -471,7 +471,7 @@ _SEMANTIC_PATTERNS: dict[str, tuple[tuple[re.Pattern[str], EvidenceStatus], ...]
         (re.compile(r"\b(?:documented|documenting|authored|co-authored|published)\b.{0,100}\b(?:methods?|findings?|research|technical|documentation|report|paper)s?\b", re.I), EvidenceStatus.SUPPORTED),
     ),
     "collaboration": (
-        (re.compile(r"\b(?:worked|work|partnered|collaborated)\b.{0,45}\b(?:alongside|with|across|team|developers?|designers?|engineers?)\b", re.I), EvidenceStatus.SUPPORTED),
+        (re.compile(r"\b(?:worked|work|partnered|collaborat(?:e|ed|ing))\b.{0,45}\b(?:alongside|with|across|team|developers?|designers?|engineers?)\b", re.I), EvidenceStatus.SUPPORTED),
     ),
     "independent work": (
         (re.compile(r"\b(?:owned|independently|solely)\b.{0,70}\b(?:project|implementation|development|work|delivery)?\b", re.I), EvidenceStatus.SUPPORTED),
@@ -481,6 +481,7 @@ _SEMANTIC_PATTERNS: dict[str, tuple[tuple[re.Pattern[str], EvidenceStatus], ...]
         (re.compile(r"\bagile\b", re.I), EvidenceStatus.SUPPORTED),
     ),
     "team environment": (
+        (re.compile(r"\b(?:worked|collaborated|coordinated|partnered|participated)\b.{0,100}\bteam\b", re.I), EvidenceStatus.SUPPORTED),
         (re.compile(r"\b(?:team|cross-functional)\b", re.I), EvidenceStatus.PARTIAL),
     ),
     "software development experience": (
@@ -658,7 +659,17 @@ def _canonical_concept(concept: object) -> str | None:
         mapped = ALIAS_TO_CANONICAL.get(_normalize(canonical))
         if mapped:
             return mapped
-    return ALIAS_TO_CANONICAL.get(_normalize(str(_value(concept, "name", ""))))
+    name = _normalize(str(_value(concept, "name", "")))
+    canonical = ALIAS_TO_CANONICAL.get(name)
+    if canonical:
+        return canonical
+    # Descriptor words and grammatical variants do not create new skills.
+    if re.fullmatch(
+        r"(?:(?:strong|effective|excellent|good|clear|verbal|written|oral|interpersonal|mature)\s+)*"
+        r"(?:communication(?:\s+skills?)?|communicator)", name,
+    ) or re.fullmatch(r"technical\s+(?:information|nature)\s+to\s+non[- ]technical\s+audiences?", name):
+        return "communication"
+    return None
 
 
 def _concept_aliases(concept: object) -> tuple[_AliasHint, ...]:
@@ -736,15 +747,14 @@ def _best_concept_hit(text: str, concept: object) -> _ConceptHit | None:
     for alias in _concept_aliases(concept):
         if _contains_phrase(text, alias.phrase):
             hits.append(_ConceptHit(alias.status, alias.method, alias.phrase))
+    pattern_hit = _semantic_pattern_hit(text, concept)
+    if pattern_hit is not None:
+        hits.append(pattern_hit)
     if hits:
         for desired in (EvidenceStatus.SUPPORTED, EvidenceStatus.PARTIAL):
             best = next((hit for hit in hits if hit.status is desired), None)
             if best is not None:
                 return best
-
-    pattern_hit = _semantic_pattern_hit(text, concept)
-    if pattern_hit is not None:
-        return pattern_hit
 
     tokens = [token for token in _WORD_RE.findall(_normalize(str(_value(concept, "name", "")))) if token not in _STOP_WORDS]
     if not tokens:
@@ -987,6 +997,10 @@ def _expectation_support(expectation: Expectation, concept: object, fields: Sequ
 
     if normalized_concept == "documentation" and re.search(
         r"\b(?:as[- ]built|support\s+documentation|client\s+solution|internal\s+team)\b", qualifier, re.I
+    ) and not re.search(
+        r"\bas[- ]built\b|\bsupport\s+documentation\b|"
+        r"\b(?:documentation|guides?|instructions?|articles?)\b.{0,100}\b(?:users?|clients?|customers?|incidents?|service\s+requests?)\b",
+        text, re.I,
     ):
         # Research/publication documentation transfers to technical
         # documentation, but it does not prove the posting's client-solution
@@ -1120,9 +1134,8 @@ def _year_intervals(fields: Sequence[CVTextField], concept: object, as_of: date)
         concept_name = _normalize(str(_value(concept, "name", "")))
         software_experience_context = (
             (
-                str(_value(concept, "family", "")) == "experience"
-                or "experience" in concept_name
-                or "software development" in concept_name
+                re.search(r"\b(?:software|programming|full[- ]stack)\b", concept_name)
+                and not re.search(r"\b(?:similar|same|related)\s+role\b", concept_name)
             )
             and bool(re.search(r"\b(?:software|developer|development|engineering|programming|full[- ]stack)\b", text, re.I))
             and bool(_PREDICATE_ACTION_RE.search(text) or re.search(r"\bexperience\b", text, re.I))
@@ -1348,12 +1361,16 @@ def _degree_rank(value: str) -> int:
     return 0
 
 
-def _degree_concept_hit(concept: object, fields: Sequence[CVTextField]) -> _ConceptHit | None:
+def _degree_concept_hit(
+    concept: object, fields: Sequence[CVTextField], constraints: Sequence[DegreeConstraint] = (),
+) -> _ConceptHit | None:
     title_fields = [
         field for field in fields
         if field.section_type == "education" and field.field_key.casefold() in _DEGREE_TITLE_FIELDS
     ]
-    required_rank = _degree_rank(str(_value(concept, "name", "")))
+    required_rank = max(
+        [_degree_rank(str(_value(concept, "name", ""))), *[_degree_rank(item.level) for item in constraints]],
+    )
     if not title_fields or required_rank == 0:
         return None
     for field in title_fields:
@@ -1442,6 +1459,7 @@ def _evidence_for_leaf(
     evidence_index = 0
     for group, local_degree_results in zip(groups, degree_results_by_group):
         group_text = "\n".join(field.text for field in group)
+        rejected_fields: list[CVTextField] = []
         if has_qualifying_degree and local_degree_results and not all(
             item.evidence.status is EvidenceStatus.SUPPORTED for item in local_degree_results
         ):
@@ -1470,11 +1488,26 @@ def _evidence_for_leaf(
             expectation_status = EvidenceStatus.SUPPORTED if match else EvidenceStatus.NOT_EVIDENCED
             expectation_fields = [match[0]] if match else []
         else:
-            concept_hit = _degree_concept_hit(leaf.concept, group) or _best_concept_hit(group_text, leaf.concept)
+            concept_hit = _degree_concept_hit(leaf.concept, group, degree_constraints) or _best_concept_hit(group_text, leaf.concept)
+            if concept_hit is not None:
+                contexts = _matched_contexts(group, concept_hit)[1]
+                permits_intent = leaf.expectation.kind in {
+                    ExpectationKind.INTEREST, ExpectationKind.DEVELOPMENTAL_INTEREST,
+                    ExpectationKind.WILLINGNESS_TO_LEARN,
+                }
+                if contexts and all(
+                    _is_non_candidate_context(context)
+                    or _matched_polarity(context, concept_hit.matched_text)[0]
+                    or not permits_intent and _matched_polarity(context, concept_hit.matched_text)[1]
+                    for context in contexts
+                ):
+                    rejected_fields = _matched_contexts(group, concept_hit)[0]
+                    concept_hit = None
             expectation_status, expectation_fields = _expectation_support(leaf.expectation, leaf.concept, group, concept_hit)
         concept_status = concept_hit.status if concept_hit else EvidenceStatus.NOT_EVIDENCED
         relevant_fields = list(expectation_fields) if skill_identity else (list(group) if concept_hit else [])
         relevant_fields.extend(expectation_fields)
+        relevant_fields.extend(rejected_fields)
         relevant_fields.extend(field for item in local_degree_results for field in item.fields)
         relevant_fields.extend(
             field

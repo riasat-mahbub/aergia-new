@@ -443,6 +443,7 @@ export interface Application {
   status_history?: ApplicationStatusHistory[];
   extracted_keywords: ExtractedKeyword[];
   scanner_result?: ScanResult | null;
+  scanner_summary?: ScannerSemanticScoreSummary | null;
   scanner_status?: "current" | "stale" | "not_scanned" | "needs_rescan";
   relevance: RelevanceAnalysis | Record<string, never>;
   algorithm_version: string;
@@ -454,7 +455,7 @@ export interface Application {
 /** The fields shared by linked applications and unlinked tailoring drafts when showing scanner results. */
 export type ScannerAnalysisContext = Pick<
   Application,
-  "company" | "role" | "cv_id" | "scanner_result" | "scanner_status"
+  "company" | "role" | "cv_id" | "scanner_result" | "scanner_summary" | "scanner_status"
 >;
 
 export interface ApplicationCreateData {
