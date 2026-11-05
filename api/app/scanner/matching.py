@@ -1351,13 +1351,15 @@ def _constraint_result(constraint: Constraint, fields: Sequence[CVTextField], co
 def _degree_rank(value: str) -> int:
     normalized = _normalize(value)
     if re.search(r"\b(?:ph\.?d|doctorate|doctoral)\b", normalized):
-        return 4
+        return 5
     if re.search(r"\b(?:master|msc|mba|m\.s)\b", normalized):
-        return 3
+        return 4
     if re.search(r"\b(?:bachelor|bsc|b\.s|b\.a|undergraduate)\b", normalized):
-        return 2
-    if re.search(r"\bassociate(?:'s)?\b|\bdiploma\b", normalized):
+        return 3
+    if re.search(r"\bhigh\s+school\b", normalized):
         return 1
+    if re.search(r"\bassociate(?:'s)?\b|\bdiploma\b", normalized):
+        return 2
     return 0
 
 

@@ -81,6 +81,34 @@ def test_generic_degree_concept_uses_its_structured_constraint(degree, status):
     assert result.requirements[0].status is status
 
 
+@pytest.mark.parametrize("credential,level", [
+    ("High School diploma", "high school"),
+    ("Undergraduate degree or equivalent", "bachelor"),
+])
+@pytest.mark.parametrize("typed", [False, True])
+def test_credential_labels_are_not_mistaken_for_fields_of_study(credential, level, typed):
+    job = f"Job Requirements\n{credential} is required."
+    start = job.index(credential)
+    entities = {"entities": {"education_requirement": [{
+        "text": credential, "start": start, "end": start + len(credential), "confidence": 0.8,
+    }]}} if typed else {}
+    req = extract_requirements_from_entities(job, entities).requirements[0]
+    constraint = req.expression.constraints[0]
+    assert constraint.level == level
+    assert constraint.field_of_study is None
+    result = evaluate_semantic_coverage([req], candidate("Developed applications."))
+    assert result.requirements[0].status is EvidenceStatus.SUPPORTED
+
+
+def test_high_school_diploma_does_not_satisfy_a_college_diploma_requirement():
+    req = requirement("education degree", family="education", constraints=[{
+        "id": "degree", "kind": "degree", "level": "associate",
+        "source_text": "College diploma", "confidence": 0.9,
+    }])
+    result = evaluate_semantic_coverage([req], candidate("Worked on projects.", degree="High School diploma"))
+    assert result.requirements[0].status is EvidenceStatus.CONFLICTING
+
+
 @pytest.mark.parametrize("text,expected", [
     ("Co-authored research papers explaining empirical findings.", EvidenceStatus.PARTIAL),
     ("Published support documentation helping users resolve incidents and service requests.", EvidenceStatus.SUPPORTED),
@@ -126,6 +154,8 @@ def test_similar_role_years_do_not_count_unrelated_software_tenure():
     "Coordinated priorities in a 20-person team.",
     "Linked issue records and affected files in a knowledge graph.",
     "Co-authored research papers explaining technical findings.",
+    "Coauthored two peer-reviewed research papers.",
+    "Co-authored two peer-reviewed research papers.",
     "Explained findings to engineers and planners.",
 ])
 def test_concrete_actions_are_not_reported_as_actionless(text):

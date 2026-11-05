@@ -165,17 +165,18 @@ function application(result: ScanResult | null, scannerStatus: Application["scan
 
 test("list fit filters use percentage values, compact summaries and freshness", () => {
   const row = application(null, "current");
-  row.scanner_summary = makeResult().semantic.summary;
+  const summary = makeResult().semantic.summary!;
+  row.scanner_summary = summary;
   assert.equal(scannerJobFitScore(row), 0.51);
   assert.equal(applicationMatchesSearch(row, "jobfit:>=50"), true);
   assert.equal(applicationMatchesSearch(row, "jobfit:>60"), false);
   assert.equal(applicationMatchesSearch(row, "jobfit:51"), true);
-  row.scanner_summary.job_fit = 0;
+  summary.job_fit = 0;
   assert.equal(applicationMatchesSearch(row, "jobfit:0"), true);
   row.scanner_status = "stale";
   assert.equal(applicationMatchesSearch(row, "jobfit:0"), false);
   row.scanner_status = "current";
-  row.scanner_summary.job_fit = null;
+  summary.job_fit = null;
   assert.equal(applicationMatchesSearch(row, "jobfit:0"), false);
 });
 

@@ -228,7 +228,8 @@ _DURATION_RE = re.compile(
 _YEAR_RE = _DURATION_RE
 _DEGREE_RE = re.compile(
     r"\b(?P<degree>ph\.?d\.?|doctorate|doctoral|master(?:['’]s)?|msc|m\.?s\.?|mba|"
-    r"bachelor(?:['’]s)?|bsc|b\.?s\.?|b\.?a\.?|undergraduate|associate(?:['’]s)?|(?:college\s+|cegep\s+)?diploma)\b",
+    r"bachelor(?:['’]s)?|bsc|b\.?s\.?|b\.?a\.?|undergraduate|associate(?:['’]s)?|"
+    r"high\s+school(?:\s+diploma)?|(?:college\s+|cegep\s+)?diploma)\b",
     re.IGNORECASE,
 )
 _EQUIVALENT_EXPERIENCE_RE = re.compile(
@@ -1810,21 +1811,28 @@ def _constraint_for(sentence: _Sentence, component: _Component, node_id: str) ->
         credentials = list(_DEGREE_RE.finditer(credential_region)) or [degree]
         for credential in credentials:
             raw_degree = credential.group("degree").casefold().replace("’", "'").replace(".", "")
-            levels.append("doctorate" if "ph" in raw_degree or "doctor" in raw_degree else "master" if any(word in raw_degree for word in ("master", "msc", "ms", "mba")) else "bachelor" if any(word in raw_degree for word in ("bachelor", "bsc", "bs", "ba", "undergraduate")) else "associate")
+            levels.append("doctorate" if "ph" in raw_degree or "doctor" in raw_degree else "master" if any(word in raw_degree for word in ("master", "msc", "ms", "mba")) else "bachelor" if any(word in raw_degree for word in ("bachelor", "bsc", "bs", "ba", "undergraduate")) else "high school" if "high school" in raw_degree else "associate")
         level = (
-            min(levels, key=lambda value: ['associate', 'bachelor', 'master', 'doctorate'].index(value))
+            min(levels, key=lambda value: ['high school', 'associate', 'bachelor', 'master', 'doctorate'].index(value))
             if len(levels) > 1 and re.search(r"\bor\b", credential_region, re.I)
             else levels[0]
         )
+        # A model may label the entire credential instead of a discipline.
+        # "Undergraduate degree or equivalent" is a level, not a study field.
+        name = component.concept.name
+        discipline = _DEGREE_RE.sub("", name)
+        discipline = re.sub(
+            r"\b(?:education|degree|diploma|credential|qualification|equivalent|"
+            r"high|school|or|and|an?|the|in|of)\b", "", discipline, flags=re.I,
+        )
+        has_discipline = bool(re.search(r"\w", discipline))
         constraints.append(
             DegreeConstraint(
                 id=f"{node_id}-degree",
                 kind="degree",
                 level=level,
                 field_of_study=(
-                    component.concept.name
-                    if component.concept.name.casefold() != "education degree"
-                    else None
+                    name if has_discipline else None
                 ),
                 source_text=degree.group(0),
                 confidence=0.90,

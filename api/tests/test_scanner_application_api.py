@@ -183,7 +183,7 @@ async def test_scanner_endpoint_persists_new_result_separately_from_legacy_relev
     # current report, rather than being presented as an analysis never run.
     opaque_job = await client.patch(
         f"/api/v1/applications/{application_id}", headers=headers,
-        json={"job_description": "Responsibilities\nChampion a unique organizational transformation paradigm."},
+        json={"job_description": "Responsibilities\nCoordinate unique organizational transformation paradigms while navigating unfamiliar institutional processes."},
     )
     assert opaque_job.status_code == 200
     opaque_scan = await client.post(f"/api/v1/applications/{application_id}/scan", headers=headers)

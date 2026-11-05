@@ -26,6 +26,7 @@ _ACTION_LEMMAS = frozenset(
         "author",
         "automate",
         "build",
+        "coauthor",
         "collaborate",
         "combine",
         "configure",
