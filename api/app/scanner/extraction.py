@@ -25,6 +25,7 @@ from app.scanner.requirements import (
     CandidateSignalPolarity,
     CertificationConstraint,
     Concept,
+    Constraint,
     ContextualModifierKind,
     DegreeConstraint,
     ExperienceDurationConstraint,
@@ -47,10 +48,14 @@ from app.scanner.requirements import (
     RequirementSource,
     SectionContext,
     SectionPurpose,
-    WorkAuthorizationConstraint,
+)
+from app.scanner.constraint_matching import (
+    parse_duration_allowed_sources,
+    parse_numeric_thresholds,
+    parse_work_authorization,
 )
 from app.services.relevance_taxonomy import ALIAS_TO_CANONICAL, TAXONOMY
-from app.scanner.skills import SKILL_ALIASES, find_skill
+from app.scanner.skills import SKILL_ALIASES, find_skill, is_known_skill
 from app.services.requirement_extractor import (
     MODEL_LABELS,
     RequirementExtractionError,
@@ -59,7 +64,8 @@ from app.services.requirement_extractor import (
 
 logger = logging.getLogger(__name__)
 
-SCANNER_EXTRACTOR_VERSION = "gliner2.5-structured-v14"
+SCANNER_EXTRACTOR_VERSION = "gliner2.5-structured-v16"
+_MAX_REQUIREMENTS = 100
 _EXAMPLE_LIST_RE = re.compile(r"(?<!\w)(?:such\s+as|e\.g\.?|for\s+example)(?!\w)", re.I)
 _LIKE_EXAMPLE_RE = re.compile(
     r"\b(?:patterns?|tools?|frameworks?|methods?|approaches?|technologies|platforms?|"
@@ -108,11 +114,37 @@ _PREFERRED_RE = re.compile(
 )
 _ELIGIBILITY_RE = re.compile(
     r"\b(?:authorized\s+to\s+work|work\s+authorization|eligible\s+to\s+work|"
-    r"right\s+to\s+work|visa\s+sponsorship|must\s+reside|must\s+be\s+located|"
+    r"right\s+to\s+work|visa\s+sponsorship|work\s+permit|immigration\s+sponsorship|"
+    r"sponsor(?:ship)?\s+(?:work\s+)?visas?|must\s+reside|must\s+be\s+located|"
     r"must\s+be\s+based\s+in|reside\s+in)\b",
     re.IGNORECASE,
 )
+_LOCATION_REQUIREMENT_RE = re.compile(
+    r"\b(?:(?:you\s+)?(?:must|should|need\s+to|are\s+required\s+to)\s+)?"
+    r"(?:be\s+)?(?:based|located|reside|live)\s+in\s+(?P<place>[^.;!?]+)",
+    re.I,
+)
+_WORK_AUTH_COMPONENT_CUE_RE = re.compile(
+    r"\b(?:authorized|authorised|eligible|right)\s+to\s+work\b|"
+    r"\bwork\s+(?:authorization|permit)\b|\bvisa\s+sponsorship\b|"
+    r"\bsponsor(?:s|ed|ing)?\s+(?:work\s+)?visas?\b",
+    re.I,
+)
+_BANDWIDTH_SOURCE_RE = re.compile(
+    r"\b(?:wired\s+)?(?:internet|network|broadband|connection|bandwidth|throughput)\b",
+    re.I,
+)
+_BANDWIDTH_MEASURE_RE = re.compile(r"\d+(?:[.,]\d+)?\s*(?:Gbps|Gbit/s|Mbps|Mbit/s|Kbps|Kbit/s)\b", re.I)
 _EMPLOYER_SUBJECT_RE = re.compile(r"^\s*(?:we|our|the\s+company|the\s+employer)\b", re.I)
+_EMPLOYER_BOILERPLATE_RE = re.compile(
+    r"\b(?:is|are)\s+(?:an?\s+)?equal[- ]opportunity\s+employer\b|"
+    r"\bwe\s+(?:provide|are\s+providing)\s+an?\s+accessible\s+candidate\s+experience\b|"
+    r"\b(?:recognition|milestone)\b.{0,100}\b(?:awards?|collection)\b|"
+    r"\b(?:our|local)\s+communities\b.{0,80}\bcharit(?:y|able)\b|"
+    r"\b(?:our|the)\s+use\s+of\s+AI\s+does\s+not\s+replace\s+human\s+decision\s+making\b|"
+    r"\b(?:these|our)\s+tools\b.{0,100}\b(?:screen|assess)\s+applications\b",
+    re.I,
+)
 _CANDIDATE_RECRUITMENT_RE = re.compile(
     r"^\s*we\s+(?:are|['’]re)\s+(?:looking\s+for|seeking)\b|"
     r"^\s*we\s+(?:seek|require|expect)\s+(?:candidates?|applicants?|someone|people)\b",
@@ -133,7 +165,7 @@ _EMPLOYER_PROSE_RE = re.compile(
     re.IGNORECASE,
 )
 _CANDIDATE_OBLIGATION_RE = re.compile(
-    r"^\s*(?:you\s+(?:must|need\s+to|have\s+to|are\s+required\s+to|should\s+have)|"
+    r"^\s*(?:to\s+be\s+considered[,\s]+)?(?:you\s+(?:must|need\s+to|have\s+to|are\s+required\s+to|should\s+have)|"
     r"you(?:['’]ll|\s+will)\s+(?:need\s+to|have\s+to))\b|"
     r"^\s*(?:candidates?|applicants?)\s+(?:must|need\s+to|are\s+required\s+to)\s+"
     r"(?:have|hold|possess|know|understand|demonstrate|be\s+able\s+to)\b|"
@@ -154,6 +186,31 @@ _CANDIDATE_JOB_ACTION_RE = re.compile(
     r"communicate|implement|create|work|contribute|support|deliver|manage)\b",
     re.I,
 )
+_ROLE_DUTY_RE = re.compile(r"^\s*(?:your\s+)?(?:duties|responsibilities)\s+(?:will\s+)?include\b", re.I)
+_COORDINATED_ACTION_RE = re.compile(
+    r"\b(?P<verb>advis(?:e|es|ed|ing)|analy[sz](?:e|es|ed|ing)|answer(?:s|ed|ing)?|"
+    r"assess(?:es|ed|ing)?|audit(?:s|ed|ing)?|balance(?:s|d|ing)?|build(?:s|ing|ed)?|"
+    r"calculat(?:e|es|ed|ing)|call(?:s|ed|ing)?|collect(?:s|ed|ing)?|communicat(?:e|es|ed|ing)|"
+    r"conduct(?:s|ed|ing)?|coordinat(?:e|es|ed|ing)|creat(?:e|es|ed|ing)|deliver(?:s|ed|ing)?|"
+    r"develop(?:s|ed|ing)?|design(?:s|ed|ing)?|document(?:s|ed|ing)?|evaluat(?:e|es|ed|ing)|explain(?:s|ed|ing)?|"
+    r"forecast(?:s|ed|ing)?|gather(?:s|ed|ing)?|handle(?:s|d|ing)|identify(?:s|ied|ing)?|"
+    r"implement(?:s|ed|ing)?|integrat(?:e|es|ed|ing)|improv(?:e|es|ed|ing)|investigat(?:e|es|ed|ing)|lead(?:s|ing)?|"
+    r"maintain(?:s|ed|ing)?|manag(?:e|es|ed|ing)|monitor(?:s|ed|ing)?|negotiat(?:e|es|ed|ing)|"
+    r"operat(?:e|es|ed|ing)|organ(?:ize|ise)(?:s|d|ing)?|partner(?:s|ed|ing)?|plan(?:s|ned|ning)?|"
+    r"prepar(?:e|es|ed|ing)|process(?:es|ed|ing)?|provid(?:e|es|ed|ing)|reconcil(?:e|es|ed|ing)|"
+    r"recommend(?:s|ed|ing)?|research(?:es|ed|ing)?|resolv(?:e|es|ed|ing)|respond(?:s|ed|ing)?|"
+    r"review(?:s|ed|ing)?|schedul(?:e|es|ed|ing)|serv(?:e|es|ed|ing)|support(?:s|ed|ing)?|"
+    r"test(?:s|ed|ing)?|track(?:s|ed|ing)?|troubleshoot(?:s|ed|ing)?|updat(?:e|es|ed|ing)|"
+    r"verif(?:y|ies|ied|ying)|writ(?:e|es|ing)|wrote)\b",
+    re.I,
+)
+_COORDINATED_ACTION_START_RE = re.compile(
+    r"^\s*(?:(?:as\s+(?:a|an|the)\s+[^,]{1,100},\s*)?)"
+    r"(?:to\s+|you(?:['’]ll|\s+(?:will|would|must|should|need\s+to))?\s+|"
+    r"(?:your\s+)?(?:duties|responsibilities)\s+(?:will\s+)?include\s+|"
+    r"(?:must|should|need\s+to)\s+)",
+    re.I,
+)
 _CANDIDATE_CAPABILITY_RE = re.compile(
     r"^\s*you\s+can\s+(?:assist|write|design|build|develop|deploy|test|debug|"
     r"investigate|maintain|operate|lead|collaborate|communicate|implement|"
@@ -167,6 +224,7 @@ _DIRECTED_PATTERNS: tuple[tuple[re.Pattern[str], float], ...] = (
     (re.compile(r"^\s*you\s+(?:bring|possess|know|understand)\b|"
                 r"^\s*you\s+have\s+(?:(?:\d+\+?\s+years?\s+of)|(?:an?\s+)?(?:experience|skills?|knowledge|ability|degree|certification))\b", re.I), 0.82),
     (_CANDIDATE_JOB_ACTION_RE, 0.82),
+    (_ROLE_DUTY_RE, 0.82),
     (_CANDIDATE_CAPABILITY_RE, 0.82),
     (re.compile(r"^\s*(?:familiarity\s+with|experience\s+(?:working|operating)\s+in|experience\s+(?:with|in|of)|knowledge\s+of|"
                 r"ability\s+to|able\s+to|proficien(?:t|cy)\s+(?:in|with)|interest\s+in|"
@@ -229,7 +287,8 @@ _YEAR_RE = _DURATION_RE
 _DEGREE_RE = re.compile(
     r"\b(?P<degree>ph\.?d\.?|doctorate|doctoral|master(?:['’]s)?|msc|m\.?s\.?|mba|"
     r"bachelor(?:['’]s)?|bsc|b\.?s\.?|b\.?a\.?|undergraduate|associate(?:['’]s)?|"
-    r"high\s+school(?:\s+diploma)?|(?:college\s+|cegep\s+)?diploma)\b",
+    r"high\s+school(?:\s+diploma)?|(?:college\s+|cegep\s+)?diploma|"
+    r"(?:university|college)(?=\s+degree))\b",
     re.IGNORECASE,
 )
 _EQUIVALENT_EXPERIENCE_RE = re.compile(
@@ -393,6 +452,8 @@ class _Component:
     end: int
     label: str
     scope: str | None = None
+    typed_constraints: tuple[Constraint, ...] = ()
+    clause_text: str | None = None
 
 
 def _normalize(value: str) -> str:
@@ -406,22 +467,41 @@ def _heading_text(value: str) -> str:
 def _purpose_for_heading(value: str | None) -> tuple[SectionPurpose, float]:
     if not value:
         return SectionPurpose.UNKNOWN, 0.35
-    normalized = re.sub(r"[^\w]+", " ", _normalize(value)).strip()
-    normalized = normalized.replace(" you ll ", " youll ").replace(" you re ", " youre ")
+    # Publisher questions and scoring weights decorate a section heading;
+    # neither should discard the candidate context or its importance.
+    heading = re.sub(r"\s*(?:[-–—:]\s*)?\(?\d+(?:\.\d+)?\s*%\)?\s*$", "", value)
+    heading = re.sub(r"^.{1,70}\s+[-–—]\s+(?=(?:what|who|how)\b)", "", heading, flags=re.I)
+    normalized = re.sub(r"[^\w]+", " ", _normalize(heading)).strip()
+    normalized = re.sub(r"\byou (?:ll|will)\b", "youll", normalized)
+    normalized = re.sub(r"\byou re\b", "youre", normalized)
+    normalized = re.sub(r"\bwe re\b", "were", normalized)
+    if re.search(r"\bin this role (?:youll|your responsibilities (?:will )?include)$", normalized):
+        return SectionPurpose.CANDIDATE_RESPONSIBILITIES, 0.84
+    if normalized in {"skills you need", "skills to succeed", "skills and qualifications you need"} or re.search(
+        r"\bwe (?:d|would) love to work with you if you have$", normalized,
+    ):
+        return SectionPurpose.CANDIDATE_QUALIFICATIONS, 0.84
+    if normalized.startswith(("as a ", "as an ")) and normalized.endswith(" youll"):
+        return SectionPurpose.CANDIDATE_RESPONSIBILITIES, 0.82
     # Posting publishers commonly prefix section labels with "Job". Keep the
     # original title for provenance; normalize only its semantic lookup.
     normalized = re.sub(r"^job\s+(?=requirements?$|responsibilities$|qualifications?$|benefits$|duties\b)", "", normalized)
-    if normalized in {"what youll do", "what youll be doing", "what you will be doing", "in this role you will", "responsibilities", "key responsibilities", "your responsibilities", "what you will do", "what will you do", "duties", "duties in brief", "about the role"}:
+    if normalized in {"what youll do", "what youll be doing", "how youll succeed", "immediate responsibilities", "in this role youll", "your role", "the role", "day to day", "youll", "youll be expected to", "responsibilities", "key responsibilities", "your responsibilities", "what will you do", "duties", "duties in brief", "about the role"}:
         return SectionPurpose.CANDIDATE_RESPONSIBILITIES, 0.82 if normalized != "about the role" else 0.62
     if normalized in {
         "education", "education eligibility", "education and eligibility",
         "education and experience", "education requirements",
-        "technical skills", "core capabilities technical skills",
+        "technical skills", "soft skills", "required skills", "required experience", "role requirements",
+        "minimum requirements", "basic qualifications", "the skills you bring",
+        "you are likely a strong fit if",
+        "required competencies", "organization experience",
+        "core capabilities technical skills",
         "core capabilities and technical skills", "core competencies",
         "skills and qualifications", "skills and experience",
         "must have", "must haves", "what youll need", "what you need",
         "what do you need to succeed",
         "what youll bring",
+        "what were looking for", "what we are looking for", "what it takes to succeed",
         "what you bring",
         "what youll do",
         "what you will do",
@@ -440,25 +520,29 @@ def _purpose_for_heading(value: str | None) -> tuple[SectionPurpose, float]:
         "about you",
     }:
         return SectionPurpose.CANDIDATE_QUALIFICATIONS, 0.84
-    if normalized in {"what we expect", "candidate expectations", "expectations"}:
+    if heading != value and normalized in {"software development", "technical experience", "relevant experience"}:
+        return SectionPurpose.CANDIDATE_QUALIFICATIONS, 0.82
+    if normalized in {"what we expect", "candidate expectations", "expectations", "we value people who"}:
         return SectionPurpose.CANDIDATE_EXPECTATIONS, 0.80
     if normalized in {"preferred qualifications", "preferred skills", "nice to have", "nice to haves", "bonus qualifications", "desired qualifications", "preferred requirements"}:
         return SectionPurpose.CANDIDATE_PREFERENCES, 0.88
-    if normalized in {"benefits", "benefits and perks", "perks", "compensation", "salary", "total rewards", "your financial security", "financial security", "retirement benefits", "pension", "what s in it for you", "whats in it for you", "what is in it for you"}:
+    if normalized in {"benefits", "benefits and perks", "compensation and benefits", "compensation benefits", "perks", "compensation", "salary", "total rewards", "your financial security", "financial security", "retirement benefits", "pension", "what s in it for you", "whats in it for you", "what is in it for you"}:
         return SectionPurpose.BENEFITS, 0.90
     if normalized in {"location", "locations", "location and work model", "work model", "work arrangement", "remote work", "where you work"}:
         return SectionPurpose.LOGISTICS, 0.90
-    if normalized in {"application process", "applying is simple", "how to apply", "ready to join us", "apply", "application", "what happens once you apply", "what happens after you apply", "what happens when you apply"}:
+    if normalized in {"application process", "assessment process", "interview process", "what you need to know", "applying is simple", "how to apply", "ready to join us", "apply", "application", "what happens once you apply", "what happens after you apply", "what happens when you apply"}:
         return SectionPurpose.APPLICATION_PROCESS, 0.88
     if normalized in {"legal", "equal opportunity", "equal employment opportunity", "privacy", "accessibility", "accommodation"}:
         return SectionPurpose.LEGAL, 0.88
     if normalized in {"about our team", "our team", "team", "team environment"}:
         return SectionPurpose.TEAM_DESCRIPTION, 0.88
-    if normalized in {"what we offer", "why join", "work with purpose", "grow in a high trust culture"}:
+    if normalized in {"what we offer", "what you get", "why join", "work with purpose", "grow in a high trust culture"}:
+        return SectionPurpose.EMPLOYER_VALUE_PROPOSITION, 0.88
+    if re.fullmatch(r"what [\w ]{1,50} offers", normalized) or normalized.startswith("benefits of "):
         return SectionPurpose.EMPLOYER_VALUE_PROPOSITION, 0.88
     if normalized in {"what we value", "our values", "inclusive by design"}:
         return SectionPurpose.COMPANY_VALUE_STATEMENT, 0.88
-    if normalized.startswith(("about ", "why join", "our mission", "who we are", "company overview", "company description")):
+    if normalized.startswith(("about ", "why join", "working at ", "our mission", "who we are", "company overview", "company description")):
         return SectionPurpose.EMPLOYER_INFORMATION, 0.88
     return SectionPurpose.UNKNOWN, 0.45
 
@@ -470,6 +554,12 @@ def _is_heading(line: str) -> bool:
     purpose, confidence = _purpose_for_heading(title)
     if purpose is not SectionPurpose.UNKNOWN and confidence >= 0.6:
         return True
+    # Short title-cased bullets (including a bare technology) are content.
+    # Only a recognized section label above may override list formatting.
+    if re.match(r"^(?:[ \t]{2,}|[ \t]*[-*•▪‣][ \t]+|[ \t]*\d+[.)][ \t]+)", line):
+        return False
+    if is_known_skill(title) or _normalize(title) in ALIAS_TO_CANONICAL:
+        return False
     if line.rstrip().endswith(":") and len(title.split()) <= 12:
         return True
     if re.search(r"[.!?]", title) or len(title.split()) > 7:
@@ -723,6 +813,21 @@ def _directed_signal(text: str) -> tuple[str, float] | None:
         match = pattern.search(text)
         if match:
             return match.group(0), confidence
+    action = _direct_action_clause(text)
+    if action:
+        return action.group(0), 0.74
+    return None
+
+
+def _direct_action_clause(text: str) -> re.Match[str] | None:
+    """Find a role action only when grammar makes its candidate subject clear."""
+
+    action = _COORDINATED_ACTION_RE.search(text)
+    if action is None:
+        return None
+    prefix = text[: action.start()]
+    if not prefix.strip() or _COORDINATED_ACTION_START_RE.fullmatch(prefix):
+        return action
     return None
 
 
@@ -752,7 +857,9 @@ def _candidate_facing_kind(sentence: _Sentence) -> CandidateFacingKind:
         if "team" in text.casefold() or "work alongside" in text.casefold():
             return CandidateFacingKind.TEAM_DESCRIPTION
         return CandidateFacingKind.EMPLOYER_VALUE_PROPOSITION
-    if _CANDIDATE_JOB_ACTION_RE.search(text):
+    if _CANDIDATE_JOB_ACTION_RE.search(text) or _ROLE_DUTY_RE.search(text):
+        return CandidateFacingKind.JOB_RESPONSIBILITY
+    if _direct_action_clause(text):
         return CandidateFacingKind.JOB_RESPONSIBILITY
     if re.search(r"\bwe\s+are\s+looking\s+for\s+(?:someone|a\s+candidate)\b|\byou\s+should\s+have\b", text, re.I):
         return CandidateFacingKind.CANDIDATE_REQUIREMENT
@@ -796,6 +903,7 @@ def _candidate_facing_kind(sentence: _Sentence) -> CandidateFacingKind:
 def _is_hard_non_candidate(sentence: _Sentence) -> bool:
     return bool(
         _APPLICATION_STEP_RE.search(sentence.text)
+        or _EMPLOYER_BOILERPLATE_RE.search(sentence.text)
         or re.search(
             r"\b(?:this|our|the)\s+program\s+(?:prepares|equips|supports|offers)\s+you\b|"
             r"\b(?:accelerate|broaden)\s+your\s+(?:growth|career)\b|"
@@ -832,6 +940,8 @@ def _candidate_eligibility(sentence: _Sentence, spans: Sequence[_EntitySpan]) ->
         _CANDIDATE_OBLIGATION_RE.search(sentence.text)
         or _CANDIDATE_RECRUITMENT_RE.search(sentence.text)
         or _CANDIDATE_JOB_ACTION_RE.search(sentence.text)
+        or _ROLE_DUTY_RE.search(sentence.text)
+        or _direct_action_clause(sentence.text)
     )
     if _APPLICATION_STEP_RE.search(sentence.text):
         return False, sentence.section.confidence, []
@@ -1134,6 +1244,91 @@ def _action_components(sentence: _Sentence, *, ignore_before: int = 0) -> list[_
     return components
 
 
+def _coordinated_action_components(
+    sentence: _Sentence,
+    *,
+    ignore_before: int = 0,
+) -> list[_Component]:
+    """Split coordinated duty predicates into source-backed atomic clauses.
+
+    The parser only acts when two recognized predicates are joined by an
+    ordinary list connector. It preserves each predicate's object phrase and
+    leaves AND/OR interpretation to ``_relation_tree`` using source offsets.
+    """
+
+    if _direct_action_clause(sentence.text) is None:
+        return []
+    examples = re.search(r"\b(?:including|such\s+as|for\s+example|e\.g\.)\b", sentence.text, re.I)
+    matches = [
+        match
+        for match in _COORDINATED_ACTION_RE.finditer(sentence.text)
+        if match.start() >= ignore_before
+        and (examples is None or match.start() < examples.start())
+    ]
+    if len(matches) < 2:
+        return []
+
+    groups: list[list[re.Match[str]]] = []
+    current: list[re.Match[str]] = [matches[0]]
+    for previous, candidate in zip(matches, matches[1:], strict=False):
+        gap = sentence.text[previous.end() : candidate.start()]
+        if re.search(r"(?:,\s*(?:(?:and|or)\s*)?|\s+(?:and|or)\s+|;\s*)$", gap, re.I):
+            current.append(candidate)
+        else:
+            if len(current) > 1:
+                groups.append(current)
+            current = [candidate]
+    if len(current) > 1:
+        groups.append(current)
+    if not groups:
+        return []
+
+    components: list[_Component] = []
+    connector = re.compile(r",\s*(?:(?:and|or)\s*)?|\s+(?:and|or)\s+|;\s*", re.I)
+    for group in groups:
+        if group[0] is not matches[0]:
+            # Lists of means after "by ..." or other subordinate wording are
+            # part of their umbrella activity, not new independent duties.
+            continue
+        # Coordinated verbs can share one object ("write and maintain tests").
+        # Splitting that form would manufacture a meaningless "write" leaf.
+        if any(not connector.sub(" ", sentence.text[left.end():right.start()]).strip()
+               for left, right in zip(group, group[1:])):
+            continue
+        for index, match in enumerate(group):
+            start = match.start()
+            end = len(sentence.text.rstrip(" \t,;:"))
+            if index + 1 < len(group):
+                gap_start = match.end()
+                gap_end = group[index + 1].start()
+                connectors = list(connector.finditer(sentence.text[gap_start:gap_end]))
+                if not connectors:
+                    continue
+                end = gap_start + connectors[-1].start()
+            while end > start and sentence.text[end - 1] in " \t,;:":
+                end -= 1
+            if end <= start:
+                continue
+            phrase = sentence.text[start:end].strip()
+            if not phrase or len(phrase) > 300:
+                continue
+            components.append(
+                _Component(
+                    concept=Concept(
+                        name=phrase,
+                        canonical_id=f"scanner:duty_{_normalize(phrase).replace(' ', '_')}"[:200],
+                        family="responsibility",
+                        source_text=phrase,
+                        confidence=0.72,
+                    ),
+                    start=sentence.start + start,
+                    end=sentence.start + end,
+                    label="coordinated_action",
+                )
+            )
+    return components
+
+
 def _pipeline_delivery_components(
     sentence: _Sentence,
     *,
@@ -1211,16 +1406,156 @@ def _derived_component(
 ) -> _Component:
     return _Component(
         concept=Concept(
-            name=name,
-            canonical_id=f"scanner:{_normalize(name).replace(' ', '_')}"[:200],
+            name=name[:300],
+            canonical_id=f"scanner:{_normalize(name).replace(' ', '_')}"[:200] if len(name) <= 300 else None,
             family=family,
-            source_text=source_text or sentence.text[start - sentence.start : end - sentence.start],
-            confidence=confidence,
+            source_text=(source_text or sentence.text[start - sentence.start : end - sentence.start])[:2_000],
+            confidence=confidence if len(name) <= 300 else 0.25,
         ),
         start=start,
         end=end,
         label="derived_semantic_component",
     )
+
+
+def _typed_constraint_components(sentence: _Sentence) -> list[_Component]:
+    """Create isolated leaves for deterministic eligibility and bandwidth facts."""
+
+    components: list[_Component] = []
+    authorization = parse_work_authorization(sentence.text, "constraint-source")
+    if authorization is not None and not re.search(
+        r"^\s*(?:(?:you|candidates?|applicants?)\s+)?"
+        r"(?:(?:must|should|already|be|are|have|hold|legally|the)\s+)*"
+        r"(?:authori[sz]ed|eligible|right\s+to\s+work|work\s+(?:authorization|permit)|visa\s+sponsorship)\b",
+        sentence.text, re.I,
+    ):
+        authorization = None
+    if re.search(r"\b(?:authorization|permit)\s+(?:is\s+)?not\s+required\b", sentence.text, re.I):
+        authorization = None
+    if authorization is not None:
+        cue = _WORK_AUTH_COMPONENT_CUE_RE.search(sentence.text)
+        if cue is not None:
+            start = cue.start()
+            end = cue.end()
+            if authorization.jurisdiction:
+                jurisdiction_match = re.search(
+                    r"\b(?:United\s+States|U\.S\.?|USA|Canada|United\s+Kingdom|U\.K\.?|"
+                    r"Australia|New\s+Zealand|Ireland|Germany|France)\b",
+                    sentence.text[cue.end() :],
+                    re.I,
+                )
+                if jurisdiction_match is not None:
+                    end = max(end, cue.end() + jurisdiction_match.end())
+            if authorization.sponsorship_available is not None:
+                sponsor = re.search(r"\b(?:visa\s+)?sponsorship\b", sentence.text[cue.end() :], re.I)
+                if sponsor is not None:
+                    end = max(end, cue.end() + sponsor.end())
+            source_text = sentence.text[start:end].strip()
+            if source_text:
+                components.append(
+                    _Component(
+                        concept=Concept(
+                            name="work authorization eligibility",
+                            canonical_id="constraint:work_authorization",
+                            family="eligibility",
+                            source_text=source_text,
+                            confidence=0.90,
+                        ),
+                        start=sentence.start + start,
+                        end=sentence.start + end,
+                        label="typed_constraint",
+                        typed_constraints=(authorization,),
+                    )
+                )
+
+    location = _LOCATION_REQUIREMENT_RE.search(sentence.text)
+    if location is not None:
+        prefix = sentence.text[:location.start()].strip()
+        explicit_modal = re.match(r"(?:you\s+)?(?:must|should|need\s+to|are\s+required\s+to)\b", location.group(0), re.I)
+        if prefix and prefix.casefold() not in {"candidates", "applicants", "candidate", "applicant"} and not (
+            explicit_modal and re.search(r"\band\s*$", prefix, re.I)
+        ):
+            location = None
+    if location is not None:
+        place_end = location.end("place")
+        place = sentence.text[location.start("place") : place_end].strip(" ,;:")
+        next_clause_starts = [
+            match.start()
+            for pattern in (_WORK_AUTH_COMPONENT_CUE_RE, _COORDINATED_ACTION_RE)
+            for match in pattern.finditer(place)
+            if re.search(r"\b(?:and|but)\s+$", place[: match.start()], re.I)
+        ]
+        if next_clause_starts:
+            place_end = location.start("place") + min(next_clause_starts)
+            place = sentence.text[location.start("place") : place_end].strip(" ,;:")
+        if place:
+            start = location.start()
+            end = location.start("place") + len(place)
+            components.append(
+                _Component(
+                    concept=Concept(
+                        name="geographic eligibility",
+                        canonical_id="constraint:geographic_eligibility",
+                        family="eligibility",
+                        source_text=sentence.text[start:end],
+                        confidence=0.88,
+                    ),
+                    start=sentence.start + start,
+                    end=sentence.start + end,
+                    label="typed_constraint",
+                        typed_constraints=(GeographicEligibilityConstraint(
+                            id="location", kind="geographic_eligibility",
+                            locations=[item.strip() for item in re.split(r"\s+or\s+", place, flags=re.I)],
+                            relation="any" if re.search(r"\bor\b", place, re.I) else "all",
+                            source_text=sentence.text[start:end], confidence=0.88,
+                        ),),
+                )
+            )
+
+    for numeric in parse_numeric_thresholds(sentence.text, "constraint-source"):
+        measure = _BANDWIDTH_MEASURE_RE.search(
+            sentence.text,
+            numeric.start,
+            min(numeric.end, len(sentence.text)),
+        )
+        if measure is None:
+            continue
+        scope_start = max(0, min(numeric.start, measure.start()))
+        domain = _BANDWIDTH_SOURCE_RE.search(
+            sentence.text,
+            scope_start,
+            measure.start(),
+        )
+        start = domain.start() if domain is not None else measure.start()
+        end = measure.end()
+        trailing = re.match(
+            r"\s*(?:(?:upload|download|upstream|downstream)\s+)?(?:speed|rate|bandwidth)\b",
+            sentence.text[end : min(numeric.end, len(sentence.text))],
+            re.I,
+        )
+        if trailing is not None:
+            end += trailing.end()
+        if end <= start:
+            continue
+        source_text = sentence.text[start:end].strip()
+        domain_text = source_text.casefold()
+        concept_name = "internet connection" if re.search(r"\b(?:internet|broadband)\b", domain_text) else "network bandwidth"
+        components.append(
+            _Component(
+                concept=Concept(
+                    name=concept_name,
+                    canonical_id="constraint:numeric_threshold:network_bandwidth",
+                    family="eligibility",
+                    source_text=source_text,
+                    confidence=0.90,
+                ),
+                start=sentence.start + start,
+                end=sentence.start + end,
+                label="typed_constraint",
+                typed_constraints=(numeric.constraint,),
+            )
+        )
+    return components
 
 
 def _education_components(sentence: _Sentence, *, ignore_before: int = 0) -> list[_Component]:
@@ -1404,12 +1739,30 @@ def _components_for(sentence: _Sentence, spans: Sequence[_EntitySpan]) -> list[_
         *_custom_components(sentence.text, sentence.start, ignore_before=ignore_before),
     ]
     components = [
+        *_typed_constraint_components(sentence),
         *_action_components(sentence, ignore_before=ignore_before),
         *_pipeline_delivery_components(sentence, ignore_before=ignore_before),
         *_qualified_semantic_components(sentence, ignore_before=ignore_before),
         *_education_components(sentence, ignore_before=ignore_before),
         *_compound_behavior_components(sentence),
     ]
+    if not components:
+        # Preserve the existing semantic normalizers when they understand a
+        # clause. Raw duty decomposition supplies structure for otherwise
+        # uninterpreted text; it must not hide known concepts under an opaque
+        # overlapping span and erase established matching coverage.
+        for clause in _coordinated_action_components(sentence, ignore_before=ignore_before):
+            known = [item for item in named if clause.start <= item.start and item.end <= clause.end]
+            if known:
+                components.extend(replace(item, clause_text=clause.concept.source_text) for item in known)
+            else:
+                components.append(clause)
+    # Typed condition leaves own only their condition. Avoid a second broad
+    # model/taxonomy/action node duplicating the same text and score weight.
+    typed_conditions = [item for item in components if item.label == "typed_constraint"]
+    components = [item for item in components if item.label == "typed_constraint" or not any(
+        max(item.start, condition.start) < min(item.end, condition.end) for condition in typed_conditions
+    )]
     experience = _experience_component(sentence, ignore_before=ignore_before)
     if experience is not None:
         components.append(experience)
@@ -1417,6 +1770,11 @@ def _components_for(sentence: _Sentence, spans: Sequence[_EntitySpan]) -> list[_
         local_start = max(span.start or sentence.start, sentence.start)
         local_end = min(span.end or sentence.end, sentence.end)
         raw_text = sentence.text[local_start - sentence.start : local_end - sentence.start]
+        # A model sometimes labels a paragraph rather than a concept. Named
+        # components below remain usable; otherwise preserve an uncertain
+        # source-backed label instead of violating the concept contract.
+        if len(raw_text) > 300:
+            continue
         nested_matches = [item for item in named if local_start <= item.start and item.end <= local_end]
         if len(nested_matches) > 1 or (local_end - local_start) / max(1, sentence.end - sentence.start) > 0.72 and named:
             continue
@@ -1480,11 +1838,32 @@ def _components_for(sentence: _Sentence, spans: Sequence[_EntitySpan]) -> list[_
         )
     components.sort(key=lambda item: (item.start, item.end, item.concept.name.casefold()))
     if not components:
+        action = _direct_action_clause(sentence.text)
+        if action is not None:
+            start = action.start()
+            end = len(sentence.text.rstrip(" \t,;:"))
+            phrase = sentence.text[start:end].strip()
+            if phrase and len(phrase) <= 300:
+                components.append(
+                    _Component(
+                        concept=Concept(
+                            name=phrase,
+                            canonical_id=f"scanner:duty_{_normalize(phrase).replace(' ', '_')}"[:200],
+                            family="responsibility",
+                            source_text=phrase,
+                            confidence=0.68,
+                        ),
+                        start=sentence.start + start,
+                        end=sentence.start + end,
+                        label="coordinated_action",
+                    )
+                )
+    if not components:
         family = (
             "eligibility"
             if _ELIGIBILITY_RE.search(sentence.text)
             else "behavioral"
-            if re.search(r"\b(?:communication|collaborat|curiosity|interest)\b", sentence.text, re.I)
+            if re.search(r"\b(?:communication|collaboration|curiosity|interest|emotional\s+intelligence|learn|learning)\b", sentence.text, re.I)
             else "other"
         )
         fallback_start = min(ignore_before, max(0, len(sentence.text) - 1))
@@ -1492,9 +1871,9 @@ def _components_for(sentence: _Sentence, spans: Sequence[_EntitySpan]) -> list[_
         components.append(
             _Component(
                 concept=Concept(
-                    name=fallback_text,
+                    name=fallback_text[:300],
                     family=family,
-                    source_text=fallback_text,
+                    source_text=fallback_text[:2_000],
                     confidence=0.25,
                 ),
                 start=sentence.start + fallback_start,
@@ -1641,12 +2020,33 @@ def _scope_trailing_domains(
 
 
 def _expectation_for(sentence: _Sentence, component: _Component) -> Expectation:
+    if component.clause_text is not None:
+        interpreted = _expectation_for(sentence, replace(component, clause_text=None))
+        return interpreted.model_copy(update={
+            "qualifier": component.clause_text[:500], "source_text": component.clause_text[:2_000],
+        })
     if component.concept.family == "education":
         return Expectation(
             kind=ExpectationKind.KNOWLEDGE,
             qualifier=component.concept.source_text or component.concept.name,
             source_text=component.concept.source_text or component.concept.name,
             confidence=0.86,
+        )
+    if component.label == "typed_constraint":
+        clause = component.concept.source_text or component.concept.name
+        return Expectation(
+            kind=ExpectationKind.OTHER,
+            qualifier=clause[:500],
+            source_text=clause[:2_000],
+            confidence=0.90,
+        )
+    if component.label == "coordinated_action":
+        clause = component.concept.source_text or component.concept.name
+        return Expectation(
+            kind=ExpectationKind.ABILITY_TO_PERFORM,
+            qualifier=clause[:500],
+            source_text=clause[:2_000],
+            confidence=0.82,
         )
     relative_start = max(0, component.start - sentence.start)
     cues: list[tuple[int, int, ExpectationKind, float, str]] = []
@@ -1678,7 +2078,7 @@ def _expectation_for(sentence: _Sentence, component: _Component) -> Expectation:
         return Expectation(
             kind=cue[2] if cue else ExpectationKind.ABILITY_TO_PERFORM,
             qualifier=sentence.text[:500],
-            source_text=cue[4] if cue else sentence.text,
+            source_text=(cue[4] if cue else sentence.text)[:2_000],
             confidence=cue[3] if cue else 0.58,
         )
     if cues:
@@ -1692,10 +2092,10 @@ def _expectation_for(sentence: _Sentence, component: _Component) -> Expectation:
         return Expectation(
             kind=ExpectationKind.ABILITY_TO_PERFORM,
             qualifier=sentence.text[:500],
-            source_text=sentence.text,
+            source_text=sentence.text[:2_000],
             confidence=0.58,
         )
-    return Expectation(kind=ExpectationKind.OTHER, source_text=sentence.text, confidence=0.35)
+    return Expectation(kind=ExpectationKind.OTHER, source_text=sentence.text[:2_000], confidence=0.35)
 
 
 def _expectations_for(sentence: _Sentence, component: _Component) -> list[Expectation]:
@@ -1748,6 +2148,9 @@ def _contextual_modifiers_for(sentence: _Sentence) -> list[RequirementContextual
 
 
 def _constraint_for(sentence: _Sentence, component: _Component, node_id: str) -> list[Any]:
+    if component.typed_constraints:
+        return [item.model_copy(update={"id": f"{node_id}-constraint-{index}"})
+                for index, item in enumerate(component.typed_constraints, 1)]
     constraints: list[Any] = []
     years = _YEAR_RE.search(sentence.text)
     if years and component.concept.family in {"hard_skill", "technical_skill", "experience", "responsibility", "other"}:
@@ -1766,19 +2169,7 @@ def _constraint_for(sentence: _Sentence, component: _Component, node_id: str) ->
         if is_range or is_approximate or is_upper_bound:
             duration_minimum = None if is_upper_bound else minimum
             duration_maximum = maximum if maximum is not None else minimum if is_approximate or is_upper_bound else None
-            allowed_sources: list[str] = []
-            source_context = sentence.text[years.end() :]
-            for phrase, label in (
-                ("internship", "internship"),
-                ("co-op", "co-op placement"),
-                ("co op", "co-op placement"),
-                ("academic project", "academic project"),
-                ("personal project", "personal project"),
-                ("professional experience", "professional experience"),
-            ):
-                if re.search(rf"\b{re.escape(phrase)}s?\b", source_context, re.I):
-                    if label not in allowed_sources:
-                        allowed_sources.append(label)
+            allowed_sources = parse_duration_allowed_sources(sentence.text)
             constraints.append(
                 ExperienceDurationConstraint(
                     id=f"{node_id}-duration",
@@ -1811,7 +2202,7 @@ def _constraint_for(sentence: _Sentence, component: _Component, node_id: str) ->
         credentials = list(_DEGREE_RE.finditer(credential_region)) or [degree]
         for credential in credentials:
             raw_degree = credential.group("degree").casefold().replace("’", "'").replace(".", "")
-            levels.append("doctorate" if "ph" in raw_degree or "doctor" in raw_degree else "master" if any(word in raw_degree for word in ("master", "msc", "ms", "mba")) else "bachelor" if any(word in raw_degree for word in ("bachelor", "bsc", "bs", "ba", "undergraduate")) else "high school" if "high school" in raw_degree else "associate")
+            levels.append("doctorate" if "ph" in raw_degree or "doctor" in raw_degree else "master" if any(word in raw_degree for word in ("master", "msc", "ms", "mba")) else "bachelor" if any(word in raw_degree for word in ("bachelor", "bsc", "bs", "ba", "undergraduate", "university")) else "high school" if "high school" in raw_degree else "associate")
         level = (
             min(levels, key=lambda value: ['high school', 'associate', 'bachelor', 'master', 'doctorate'].index(value))
             if len(levels) > 1 and re.search(r"\bor\b", credential_region, re.I)
@@ -1860,29 +2251,26 @@ def _constraint_for(sentence: _Sentence, component: _Component, node_id: str) ->
                 confidence=0.88,
             )
         )
-    if component.concept.family == "eligibility" and re.search(r"\b(?:authorized|eligible|right)\s+to\s+work\b", sentence.text, re.I):
-        constraints.append(
-            WorkAuthorizationConstraint(
-                id=f"{node_id}-authorization",
-                kind="work_authorization",
-                jurisdiction=None,
-                source_text=sentence.text,
-                confidence=0.88,
-            )
-        )
-    location = re.search(
-        r"\b(?:must\s+be\s+located\s+in|must\s+be\s+based\s+in|must\s+reside\s+in|reside\s+in)\s+(?P<place>[^,.;]+)",
-        sentence.text,
-        re.I,
-    )
-    if component.concept.family == "eligibility" and location:
+    if component.concept.canonical_id == "constraint:work_authorization":
+        authorization = parse_work_authorization(sentence.text, f"{node_id}-authorization")
+        if authorization is not None:
+            constraints.append(authorization)
+    location = _LOCATION_REQUIREMENT_RE.search(sentence.text)
+    if component.concept.canonical_id == "constraint:geographic_eligibility" and location:
+        raw_locations = location.group("place").strip(" ,;:")
+        relation = "any" if re.search(r"\bor\b", raw_locations, re.I) else "all"
+        locations = [
+            re.sub(r"^(?:the|a|an)\s+", "", item.strip(), flags=re.I)
+            for item in re.split(r"\s+or\s+", raw_locations, flags=re.I)
+            if item.strip()
+        ]
         constraints.append(
             GeographicEligibilityConstraint(
                 id=f"{node_id}-location",
                 kind="geographic_eligibility",
-                locations=[location.group("place").strip()],
-                relation="all",
-                source_text=location.group(0),
+                locations=locations or [raw_locations],
+                relation=relation,
+                source_text=sentence.text[location.start() : location.end()],
                 confidence=0.84,
             )
         )
@@ -2154,6 +2542,8 @@ def _component_node(
             id=node_id if len(expectations) == 1 else f"{node_id}-expectation-{expectation_index:02d}",
             concept=component.concept,
             expectation=expectation,
+            source_start=component.start,
+            source_end=component.end,
             constraints=(
                 _constraint_for(sentence, component, node_id)
                 if expectation_index == 1
@@ -2534,12 +2924,17 @@ def extract_requirements_from_entities(
     spans = _coerce_spans(source, model_output)
     requirements: list[Requirement] = []
     warnings: list[str] = []
+    truncated = False
     for sentence in _all_sentences(source):
         eligible, confidence, signals = _candidate_eligibility(sentence, spans)
         if not eligible:
             if any(span.label in _CONCEPT_LABELS and _overlaps(span, sentence) for span in spans):
                 warnings.append(f"concept_spans_not_promoted:{sentence.start}")
             continue
+        if len(requirements) >= _MAX_REQUIREMENTS:
+            truncated = True
+            warnings.insert(0, "requirement_limit_exceeded")
+            break
         components = _components_for(sentence, spans)
         if any(component.label == "derived_source_phrase" for component in components):
             warnings.append(f"uncertain_concept_fallback:{sentence.start}")
@@ -2555,7 +2950,7 @@ def extract_requirements_from_entities(
             )
         )
     return RequirementExtraction(
-        status="evaluated",
+        status="partial" if truncated else "evaluated",
         source_hash=hashlib.sha256(source.encode("utf-8")).hexdigest(),
         extractor_version=extractor_version,
         requirements=requirements,

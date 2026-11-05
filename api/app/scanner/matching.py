@@ -12,6 +12,7 @@ from datetime import date, datetime
 from difflib import SequenceMatcher
 
 from app.scanner.aggregation import evaluate_requirement as aggregate_requirement
+from app.scanner.constraint_matching import duration_source_is_allowed, evaluate_numeric_threshold
 from app.scanner.requirements import (
     CertificationConstraint,
     Constraint,
@@ -23,6 +24,7 @@ from app.scanner.requirements import (
     GeographicEligibilityConstraint,
     LanguageProficiencyConstraint,
     MinimumYearsConstraint,
+    NumericThresholdConstraint,
     Requirement,
     RequirementFamily,
     RequirementLeaf,
@@ -35,6 +37,7 @@ from app.scanner.results import (
     EvidenceMethod,
     EvidenceStrength,
     EvidenceStatus,
+    ExpressionEvaluation,
     RequirementEvaluation,
     SemanticAnalysis,
     AnalysisStatus,
@@ -868,6 +871,12 @@ def _has_active_predicate(context: str, matched_text: str) -> bool:
 
 
 def _qualifier_scope_satisfied(concept: object, qualifier: str, text: str) -> bool:
+    if re.search(r"\bin\s+production\b|\bproduction\s+(?:operations?|deployment|environments?)\b", qualifier, re.I):
+        if not re.search(r"\bproduction\b", text, re.I) or re.search(
+            r"\b(?:not|never|no)\b.{0,30}\bproduction\b|"
+            r"\bproduction\b.{0,60}\b(?:another|other)\s+team\b", text, re.I,
+        ):
+            return False
     canonical = _canonical_concept(concept)
     taxonomy_family = TAXONOMY.get(canonical, (None, ()))[0] if canonical else None
     if taxonomy_family != "responsibility" and canonical != "large language model pipelines":
@@ -914,9 +923,17 @@ def _is_unassessable_fallback(leaf: RequirementLeaf) -> bool:
     concept = leaf.concept
     if _canonical_concept(concept) or is_known_skill(concept.name):
         return False
-    if concept.confidence > 0.45:
+    if (concept.canonical_id or "").startswith("scanner:duty_"):
+        # Syntactic decomposition preserves an obligation, but does not add a
+        # semantic rule capable of judging its absence from the CV.
+        return True
+    if concept.confidence > 0.45 or leaf.constraints:
         return False
+    # Short opaque behavioral slogans are still uncertain. Concrete product
+    # names, in contrast, can be checked literally without a taxonomy entry.
     name = concept.name.strip()
+    if concept.family == "behavioral" or re.match(r"you(?:['’]re|\s)\b", name, re.I):
+        return True
     tokens = _WORD_RE.findall(_normalize(name))
     sentence_cues = len(tokens) >= 8 and (
         re.search(r"\b(?:experience|ability|responsible|demonstrated|translate|deliver|manage|"
@@ -924,7 +941,7 @@ def _is_unassessable_fallback(leaf: RequirementLeaf) -> bool:
                   r"support|work|while|across|into)\b", name, re.I)
         or sum(token.endswith(("ed", "ing")) for token in tokens) >= 2
     )
-    return sentence_cues and len(name) >= 45
+    return bool(sentence_cues and len(name) >= 45)
 
 
 def _matched_contexts(fields: Sequence[CVTextField], hit: _ConceptHit) -> tuple[list[CVTextField], list[str]]:
@@ -1125,11 +1142,19 @@ def _entry_groups(fields: Sequence[CVTextField], section_types: set[str] | None 
     return [group for group in groups if not section_types or group[0].section_type in section_types]
 
 
-def _year_intervals(fields: Sequence[CVTextField], concept: object, as_of: date) -> tuple[list[tuple[date, date]], list[CVTextField]]:
+def _year_intervals(
+    fields: Sequence[CVTextField], concept: object, as_of: date,
+    constraint: ExperienceDurationConstraint | None = None,
+) -> tuple[list[tuple[date, date]], list[CVTextField]]:
     intervals: list[tuple[date, date]] = []
     relevant: list[CVTextField] = []
     aliases = [item.phrase for item in _concept_aliases(concept)]
-    for group in _entry_groups(fields, {"experience", "work_experience"}):
+    section_types = {"experience", "work_experience"}
+    if constraint is not None and constraint.allowed_evidence_sources:
+        section_types |= {"projects", "project", "education"}
+    for group in _entry_groups(fields, section_types):
+        if constraint is not None and not duration_source_is_allowed(constraint, group):
+            continue
         text = " ".join(field.text for field in group)
         concept_name = _normalize(str(_value(concept, "name", "")))
         software_experience_context = (
@@ -1147,8 +1172,8 @@ def _year_intervals(fields: Sequence[CVTextField], concept: object, as_of: date)
         end_value = values.get("end_date", values.get("end", ""))
         current = values.get("current", "").casefold() in {"true", "yes", "1", "current"}
         end = as_of if current else _parse_date(end_value, end=True)
-        if start and end and end >= start:
-            intervals.append((start, end))
+        if start and end and min(end, as_of) >= start:
+            intervals.append((start, min(end, as_of)))
             relevant.extend(group)
     return intervals, relevant
 
@@ -1218,7 +1243,7 @@ def _constraint_result(constraint: Constraint, fields: Sequence[CVTextField], co
             status = EvidenceStatus.UNVERIFIABLE
             observation = "duration_unknown"
     elif isinstance(constraint, ExperienceDurationConstraint):
-        intervals, matched_fields = _year_intervals(fields, concept, as_of)
+        intervals, matched_fields = _year_intervals(fields, concept, as_of, constraint)
         if intervals:
             years = _merged_years(intervals)
             minimum_met = (
@@ -1316,27 +1341,79 @@ def _constraint_result(constraint: Constraint, fields: Sequence[CVTextField], co
             status = EvidenceStatus.NOT_EVIDENCED
     elif isinstance(constraint, WorkAuthorizationConstraint):
         candidates = [field for field in fields if field.section_type == "profile"]
-        matched_fields = [field for field in candidates if re.search(r"\b(?:authorized|eligible|right)\s+to\s+work\b", field.text, re.I)]
-        status = EvidenceStatus.SUPPORTED if matched_fields else EvidenceStatus.NOT_EVIDENCED
+        scoped_fields: list[CVTextField] = []
+        for field in candidates:
+            for match in re.finditer(r"\b(?:authori[sz]ed|eligible|right)\s+to\s+work\b", field.text, re.I):
+                context = _context_around_match(field.text, match.start(), match.end())
+                if any(_matched_polarity(context, match.group(0))) or re.search(
+                    r"\b(?:not|never|no\s+longer)\s+(?:legally\s+)?(?:authori[sz]ed|eligible)\b|"
+                    r"\bno\s+(?:legal\s+)?right\s+to\s+work\b", context, re.I,
+                ):
+                    continue
+                matched_fields.append(field)
+                if not constraint.jurisdiction or _contains_phrase(context, constraint.jurisdiction):
+                    scoped_fields.append(field)
+        status = EvidenceStatus.SUPPORTED if scoped_fields else EvidenceStatus.PARTIAL if matched_fields else EvidenceStatus.UNVERIFIABLE
+        observation = "authorization_confirmed" if scoped_fields else "authorization_unconfirmed"
+        if constraint.sponsorship_available is False:
+            sponsorship_free = [field for field in scoped_fields if re.search(
+                r"\b(?:without\s+(?:visa\s+)?sponsorship|no\s+(?:visa\s+)?sponsorship\s+(?:is\s+)?(?:needed|required))\b|"
+                r"\b(?:do\s+not|don't|will\s+not|won't)\s+(?:need|require)\s+(?:visa\s+)?sponsorship\b",
+                field.text, re.I,
+            )]
+            requires_sponsor = [field for field in scoped_fields if re.search(
+                r"\b(?:need|require|requires|requiring)\s+(?:visa\s+)?sponsorship\b", field.text, re.I,
+            ) and field not in sponsorship_free and not re.search(
+                r"\b(?:may|might|could|possibly|unsure|uncertain|whether|if)\b.{0,60}"
+                r"\b(?:need|require|requires|requiring)\s+(?:visa\s+)?sponsorship\b", field.text, re.I,
+            )]
+            if requires_sponsor:
+                status, observation = EvidenceStatus.CONFLICTING, "sponsorship_required_but_unavailable"
+            elif not sponsorship_free:
+                status, observation = EvidenceStatus.UNVERIFIABLE, "sponsorship_need_unconfirmed"
         evidence_text = matched_fields[0].text if matched_fields else None
     elif isinstance(constraint, GeographicEligibilityConstraint):
         candidates = [field for field in fields if field.section_type == "profile"]
-        location_matches = [
-            field
-            for field in candidates
-            if any(_contains_phrase(field.text, location) for location in constraint.locations)
-        ]
+        location_matches: list[CVTextField] = []
+        covered_locations: set[str] = set()
+        for field in candidates:
+            if field.field_key != "location" and not re.search(
+                r"\b(?:based|located|resid\w*|living)\s+in\b", field.text, re.I,
+            ):
+                continue
+            for location in constraint.locations:
+                match = re.search(re.escape(location), field.text, re.I)
+                if not match or not _contains_phrase(field.text, location):
+                    continue
+                context = _context_around_match(field.text, match.start(), match.end())
+                relocation = re.search(r"\bopen\s+to\s+relocation\b", context, re.I)
+                city = re.search(re.escape(location), context, re.I)
+                if (
+                    any(_matched_polarity(context, location))
+                    or relocation and city and relocation.start() < city.start()
+                    or re.search(r"\bnot\s+(?:currently\s+)?(?:based|located|living|resid\w*)\b", context, re.I)
+                ):
+                    continue
+                location_matches.append(field)
+                covered_locations.add(location)
         relocation = [field for field in candidates if re.search(r"\bopen to relocation\b", field.text, re.I)]
         if location_matches:
             matched_fields = location_matches
-            status = EvidenceStatus.SUPPORTED
+            status = EvidenceStatus.SUPPORTED if constraint.relation == "any" or len(covered_locations) == len(set(constraint.locations)) else EvidenceStatus.PARTIAL
             evidence_text = location_matches[0].text
         elif relocation:
             matched_fields = relocation
             status = EvidenceStatus.PARTIAL
             evidence_text = relocation[0].text
         else:
-            status = EvidenceStatus.NOT_EVIDENCED
+            status = EvidenceStatus.UNVERIFIABLE
+            observation = "location_unconfirmed"
+    elif isinstance(constraint, NumericThresholdConstraint):
+        outcome = evaluate_numeric_threshold(constraint, fields)
+        status = EvidenceStatus(outcome.status)
+        evidence_text, observation = outcome.evidence_text, outcome.observation
+        paths = set(outcome.field_paths)
+        matched_fields = [field for field in fields if field.field_path in paths]
     return _ConstraintResult(
         evidence=ConstraintEvidence(
             constraint_id=constraint.id,
@@ -1444,6 +1521,23 @@ def _evidence_for_leaf(
     *,
     skill_identity: bool = False,
 ) -> list[Evidence]:
+    condition_kinds = {
+        "constraint:work_authorization": "work_authorization",
+        "constraint:geographic_eligibility": "geographic_eligibility",
+        "constraint:numeric_threshold:network_bandwidth": "numeric_threshold",
+    }
+    condition_kind = condition_kinds.get(leaf.concept.canonical_id or "")
+    if condition_kind and leaf.constraints and all(item.kind == condition_kind for item in leaf.constraints):
+        outcomes = [_constraint_result(item, fields, leaf.concept, as_of) for item in leaf.constraints]
+        observed_fields = list({field.field_path: field for item in outcomes for field in item.fields}.values())
+        if not observed_fields:
+            return []
+        return [Evidence(
+            id=f"ev-{leaf.id}-001", locations=_locations(observed_fields),
+            concept_status=EvidenceStatus.SUPPORTED, expectation_status=EvidenceStatus.SUPPORTED,
+            constraints=[item.evidence for item in outcomes], confidence=0.95,
+            method=EvidenceMethod.STRUCTURED, strength=EvidenceStrength.DIRECT_DEMONSTRATION,
+        )]
     groups = _field_groups(fields)
     degree_constraints = [item for item in leaf.constraints if isinstance(item, DegreeConstraint)]
     constraint_results = [_constraint_result(item, fields, leaf.concept, as_of) for item in leaf.constraints if not isinstance(item, DegreeConstraint)]
@@ -1589,8 +1683,45 @@ _SKILL_EXPECTATIONS = frozenset({
 })
 
 
+def _explain_uncertainty(
+    evaluation: ExpressionEvaluation,
+    leaves: Mapping[str, RequirementLeaf],
+    evidence_by_node: Mapping[str, Sequence[Evidence]],
+) -> ExpressionEvaluation:
+    children = [_explain_uncertainty(child, leaves, evidence_by_node) for child in evaluation.children]
+    update: dict[str, object] = {"children": children}
+    if evaluation.status not in {EvidenceStatus.PARTIAL, EvidenceStatus.UNVERIFIABLE}:
+        return evaluation.model_copy(update=update)
+    leaf = leaves.get(evaluation.node_id)
+    reason = detail = None
+    if leaf is not None:
+        bundles = evidence_by_node.get(leaf.id, ())
+        unknown_constraints = {
+            constraint.id for constraint in leaf.constraints
+            if not any(
+                item.constraint_id == constraint.id and item.status not in {
+                    EvidenceStatus.UNVERIFIABLE, EvidenceStatus.NOT_EVIDENCED, EvidenceStatus.PARTIAL,
+                } for bundle in bundles for item in bundle.constraints
+            )
+        }
+        if any(isinstance(item, (WorkAuthorizationConstraint, GeographicEligibilityConstraint)) and item.id in unknown_constraints for item in leaf.constraints):
+            reason, detail = "eligibility_unconfirmed", "The CV does not confirm the required work authorization, sponsorship or location."
+        elif _is_unassessable_fallback(leaf):
+            reason, detail = "requirement_not_understood", "The scanner could not reliably interpret this requirement. Review the original wording."
+        else:
+            reason, detail = "ambiguous_evidence", "Related CV evidence does not establish every part of this requirement."
+    else:
+        relevant = next((child for child in children if not child.optional and child.uncertainty_reason), None)
+        if relevant is not None:
+            reason, detail = relevant.uncertainty_reason, relevant.uncertainty_detail
+    update.update(uncertainty_reason=reason, uncertainty_detail=detail)
+    return evaluation.model_copy(update=update)
+
+
 def _ordinary_skill_leaf(leaf: RequirementLeaf, requirement: Requirement) -> bool:
     if leaf.expectation.kind not in _SKILL_EXPECTATIONS:
+        return False
+    if re.search(r"\bin\s+production\b|\bproduction\s+(?:operations?|deployment|environments?)\b", leaf.expectation.qualifier or "", re.I):
         return False
     name = leaf.concept.name
     if is_known_skill(name):
@@ -1634,21 +1765,62 @@ def evaluate_semantic_coverage(
     as_of_date = as_of or date.today()
     evidence: list[Evidence] = []
     evaluations: list[RequirementEvaluation] = []
+    processing_limited = False
     for requirement in requirements:
         evidence_by_node: dict[str, list[Evidence]] = {}
         unverifiable_node_ids: set[str] = set()
-        for leaf in _walk_leaves(requirement.expression):
+        limited_node_ids: set[str] = set()
+        leaves = _walk_leaves(requirement.expression)
+        for leaf in leaves:
             skill_identity = _ordinary_skill_leaf(leaf, requirement)
             leaf_evidence = _evidence_for_leaf(leaf, fields, as_of_date, skill_identity=skill_identity)
-            if not leaf_evidence and _is_unassessable_fallback(leaf):
+            if _is_unassessable_fallback(leaf):
+                # Token overlap cannot establish interpretation of an opaque
+                # source sentence. Keep only evidence with a stable match.
+                leaf_evidence = [item for item in leaf_evidence if item.method not in {EvidenceMethod.FTS5, EvidenceMethod.FUZZY}]
+                if not leaf_evidence:
+                    unverifiable_node_ids.add(leaf.id)
+            if len(evidence) + len(leaf_evidence) > 1_000:
+                # Only retained evidence consumes the serialized budget.
+                # Never score a leaf using citations omitted from its report.
+                leaf_evidence = []
+                processing_limited = True
+                limited_node_ids.add(leaf.id)
+                unverifiable_node_ids.add(leaf.id)
+            if not leaf_evidence and any(isinstance(item, (
+                WorkAuthorizationConstraint, GeographicEligibilityConstraint,
+                NumericThresholdConstraint, MinimumYearsConstraint, ExperienceDurationConstraint,
+            )) for item in leaf.constraints):
                 unverifiable_node_ids.add(leaf.id)
             evidence_by_node[leaf.id] = leaf_evidence
             evidence.extend(leaf_evidence)
-        evaluations.append(aggregate_requirement(requirement, evidence_by_node, unverifiable_node_ids=unverifiable_node_ids))
+        evaluation = aggregate_requirement(requirement, evidence_by_node, unverifiable_node_ids=unverifiable_node_ids)
+        expression = _explain_uncertainty(evaluation.expression, {leaf.id: leaf for leaf in leaves}, evidence_by_node)
+        if limited_node_ids:
+            def mark_limit(node: ExpressionEvaluation) -> ExpressionEvaluation:
+                children = [mark_limit(child) for child in node.children]
+                if node.node_id in limited_node_ids or (
+                    node.status in {EvidenceStatus.PARTIAL, EvidenceStatus.UNVERIFIABLE}
+                    and any(not child.optional and child.uncertainty_reason == "processing_limit" for child in children)
+                ):
+                    return node.model_copy(update={
+                        "children": children, "uncertainty_reason": "processing_limit",
+                        "uncertainty_detail": "This requirement exceeded the scanner's evidence processing limit.",
+                    })
+                return node.model_copy(update={"children": children})
+
+            expression = mark_limit(expression)
+        evaluations.append(evaluation.model_copy(update={
+            "expression": expression,
+            "uncertainty_reason": expression.uncertainty_reason,
+            "uncertainty_detail": expression.uncertainty_detail,
+        }))
     return SemanticAnalysis(
-        status=AnalysisStatus.EVALUATED,
+        status=AnalysisStatus.NOT_EVALUATED if processing_limited else AnalysisStatus.EVALUATED,
         requirements=evaluations,
-        evidence=evidence[:1_000],
+        evidence=evidence,
+        uncertainty_reason="processing_limit" if processing_limited else None,
+        uncertainty_detail="The CV exceeded the scanner's evidence processing limit. The fit score is withheld." if processing_limited else None,
     )
 
 

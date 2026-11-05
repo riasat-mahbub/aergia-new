@@ -12,6 +12,7 @@ import type {
   ScannerRequirement,
   ScannerRequirementEvaluation,
   ScannerSemanticScoreSummary,
+  ScannerUncertaintyReason,
 } from "../types";
 
 export type ScannerReportTab = "overview" | "job-fit" | "keywords" | "ats" | "quality" | "pdf";
@@ -47,6 +48,7 @@ export interface ScannerComponentViewModel {
   status: ScannerEvidenceStatus;
   optional: boolean;
   illustrative: boolean;
+  uncertaintyExplanation: string | null;
   evidence: ScannerEvidenceViewModel[];
   allEvidence: ScannerEvidenceViewModel[];
 }
@@ -475,6 +477,59 @@ function containsKind(node: ScannerExpressionNode, kind: ScannerExpressionNode["
   return (node.children ?? []).some((child) => containsKind(child, kind));
 }
 
+function hasUncertaintyDetail(reason: ScannerUncertaintyReason | null | undefined, detail: string | null | undefined): boolean {
+  return (reason !== null && reason !== undefined) || Boolean(detail?.trim());
+}
+
+function uncertaintyExplanation(
+  reason: ScannerUncertaintyReason | null | undefined,
+  detail: string | null | undefined,
+  subject: string | null,
+): string {
+  const specificDetail = detail?.trim();
+  if (specificDetail) return specificDetail;
+
+  const subjectLabel = subject ? `“${subject}”` : "this requirement";
+  switch (reason) {
+    case "requirement_not_understood":
+      return `We couldn’t interpret ${subjectLabel} well enough to compare it with your CV.`;
+    case "ambiguous_evidence":
+      return `The CV information related to ${subjectLabel} could have more than one meaning, so we can’t tell whether it meets the requirement.`;
+    case "eligibility_unconfirmed":
+      return `Your CV doesn’t confirm the eligibility condition in ${subjectLabel}. This result can’t determine whether you meet it.`;
+    case "processing_failed":
+      return `The analysis didn’t finish evaluating ${subjectLabel}. Run it again to retry.`;
+    case "processing_limit":
+      return `The analysis couldn’t assess ${subjectLabel} within its limits.`;
+    default:
+      return subject
+        ? `The analysis could not evaluate ${subject} because it could not determine whether your CV supports this part of the requirement.`
+        : "The analysis could not determine whether your CV supports this requirement.";
+  }
+}
+
+function analysisUncertaintyExplanation(
+  reason: ScannerUncertaintyReason | null | undefined,
+  detail: string | null | undefined,
+): string | null {
+  const specificDetail = detail?.trim();
+  if (specificDetail) return specificDetail;
+  switch (reason) {
+    case "requirement_not_understood":
+      return "The analysis could not interpret the job requirements well enough to calculate Job Fit.";
+    case "ambiguous_evidence":
+      return "The available evidence was too ambiguous to calculate Job Fit.";
+    case "eligibility_unconfirmed":
+      return "An eligibility condition could not be confirmed, so Job Fit is unavailable.";
+    case "processing_failed":
+      return "The analysis didn’t finish, so Job Fit is unavailable. Run the analysis again to retry.";
+    case "processing_limit":
+      return "The analysis reached a limit before it could assess this CV against the job, so Job Fit is unavailable.";
+    default:
+      return null;
+  }
+}
+
 function coverageSummary(
   requirement: ScannerRequirement,
   components: ScannerComponentViewModel[],
@@ -504,17 +559,30 @@ function classificationLabel(requirement: ScannerRequirement): string {
   return humanize(value);
 }
 
-function requirementExplanation(status: ScannerEvidenceStatus, components: ScannerComponentViewModel[]): string {
+function requirementExplanation(
+  status: ScannerEvidenceStatus,
+  components: ScannerComponentViewModel[],
+  uncertaintyText: string | null,
+): string {
   if (status === "supported") return "Your CV provides evidence for this requirement.";
   if (status === "partial") {
     const unevaluable = components.filter((component) => !component.optional && !component.illustrative && component.status === "unverifiable");
     if (unevaluable.length > 0) {
       const missing = components.filter((component) => !component.optional && !component.illustrative && component.status === "not_evidenced");
-      const uncertainty = `Your CV supports part of this requirement; the scanner could not evaluate ${unevaluable.map((component) => component.title).join(", ")}.`;
+      const uncertainty = uncertaintyText
+        ? `Your CV supports part of this requirement. ${uncertaintyText}`
+        : `Your CV supports part of this requirement. The analysis could not evaluate ${unevaluable.map((component) => component.title).join(", ")}; see the explanations below.`;
       return missing.length > 0
         ? `${uncertainty} ${missing.map((component) => component.title).join(", ")} still needs evidence.`
         : uncertainty;
     }
+    const partlyUncertain = components.filter((component) => !component.optional && !component.illustrative && component.uncertaintyExplanation !== null);
+    if (partlyUncertain.length > 0) {
+      const names = partlyUncertain.map((component) => component.title).join(", ");
+      return uncertaintyText
+        ?? `Your CV supports part of this requirement, but ${names} could not be fully confirmed. See the explanations below.`;
+    }
+    if (uncertaintyText) return uncertaintyText;
     if (components.some((component) => component.evidence.some((item) => item.identityMatch))) {
       return "The skill is found in this CV. Review the separate conditions or other parts of the requirement.";
     }
@@ -524,18 +592,23 @@ function requirementExplanation(status: ScannerEvidenceStatus, components: Scann
       : "Your CV provides some supporting evidence, but the full expectation is not established.";
   }
   if (status === "conflicting") return "The available CV evidence conflicts with this requirement and needs review.";
-  if (status === "unverifiable") return "The scanner could not reasonably evaluate this requirement from the available CV representation.";
-  return "This CV does not currently show enough evidence for this requirement.";
+  if (status === "unverifiable") {
+    return uncertaintyText
+      ?? components.find((component) => component.status === "unverifiable")?.uncertaintyExplanation
+      ?? "The analysis could not determine whether your CV supports this requirement.";
+  }
+  return "The CV does not show evidence for this requirement.";
 }
 
 function buildRequirementViewModel(
   requirement: ScannerRequirement,
   evaluation: ScannerRequirementEvaluation | undefined,
   evidenceById: Map<string, ScanResult["semantic"]["evidence"][number]>,
+  semanticUncertainty: Pick<ScanResult["semantic"], "uncertainty_reason" | "uncertainty_detail">,
 ): ScannerRequirementViewModel {
   const fallbackEvaluation: ScannerExpressionEvaluation = {
     node_id: requirement.expression.id,
-    status: "not_evidenced",
+    status: "unverifiable",
     optional: false,
     mandatory_total: 0,
     mandatory_supported: 0,
@@ -555,12 +628,26 @@ function buildRequirementViewModel(
       status: component.evaluation.status,
       optional: component.optional,
       illustrative: component.illustrative,
+      uncertaintyExplanation: (component.evaluation.status === "unverifiable"
+        || (component.evaluation.status === "partial" && hasUncertaintyDetail(component.evaluation.uncertainty_reason, component.evaluation.uncertainty_detail)))
+        ? uncertaintyExplanation(component.evaluation.uncertainty_reason, component.evaluation.uncertainty_detail, nodeTitle(component.node, "this part of the requirement"))
+        : null,
       evidence: allEvidence.slice(0, 3),
       allEvidence,
     };
   });
   const evidence = dedupeEvidence(components.flatMap((component) => component.allEvidence));
-  const status = evaluation?.status ?? "not_evidenced";
+  const status = evaluation?.status ?? "unverifiable";
+  const requirementUncertaintyReason = evaluation?.uncertainty_reason
+    ?? evaluation?.expression.uncertainty_reason
+    ?? (status === "unverifiable" ? semanticUncertainty.uncertainty_reason : undefined);
+  const requirementUncertaintyDetail = evaluation?.uncertainty_detail
+    ?? evaluation?.expression.uncertainty_detail
+    ?? (status === "unverifiable" ? semanticUncertainty.uncertainty_detail : undefined);
+  const hasRequirementUncertainty = hasUncertaintyDetail(requirementUncertaintyReason, requirementUncertaintyDetail);
+  const requirementUncertainty = hasRequirementUncertainty
+    ? uncertaintyExplanation(requirementUncertaintyReason, requirementUncertaintyDetail, requirement.source.original_text)
+    : null;
   const importance = requirement.importance;
   const expectation = requirement.classification === "candidate_expectation";
   return {
@@ -578,14 +665,14 @@ function buildRequirementViewModel(
     coverageSummary: coverageSummary(requirement, components),
     classificationLabel: classificationLabel(requirement),
     evidence,
-    explanation: requirementExplanation(status, components),
+    explanation: requirementExplanation(status, components, requirementUncertainty),
     unclassified: importance === "unknown" && !expectation,
   };
 }
 
 function keywordCategory(term: ScannerLexicalTerm): ScannerKeywordCategory {
   if (term.illustrative_example) return "employer_vocabulary";
-  if (term.visibility !== "absent") return "visible";
+  if (term.visibility === "exact" || term.visibility === "normalized" || term.visibility === "variant") return "visible";
   if (term.semantic_support === "supported") return "safe_wording";
   if (term.semantic_support === "partial") return "review_before_adding";
   return "unsupported";
@@ -756,7 +843,7 @@ export function buildScannerReportViewModel(result: ScanResult, application: Sca
   const evidenceById = new Map(result.semantic.evidence.map((item) => [item.id, item]));
   const evaluationById = new Map(result.semantic.requirements.map((item) => [item.requirement_id, item]));
   const requirements = result.requirement_extraction.requirements.filter(isCandidateFacing).map((requirement) =>
-    buildRequirementViewModel(requirement, evaluationById.get(requirement.id), evidenceById),
+    buildRequirementViewModel(requirement, evaluationById.get(requirement.id), evidenceById, result.semantic),
   );
   const sortedNeeds = [...requirements].sort((left, right) => {
     const importanceRank = { required: 0, preferred: 1, unknown: 2 } as const;
@@ -778,6 +865,9 @@ export function buildScannerReportViewModel(result: ScanResult, application: Sca
   const covered = requirements.filter((requirement) => requirement.status === "supported");
   const gaps = sortedNeeds.filter((requirement) => requirement.status !== "supported");
   const score = summary?.job_fit ?? null;
+  const semanticUnavailableReason = score === null
+    ? analysisUncertaintyExplanation(result.semantic.uncertainty_reason, result.semantic.uncertainty_detail)
+    : null;
   const ats = atsStatus(result);
   const atsGuidance = buildAtsGuidanceViewModel(result.ats_guidance);
   const quality = qualityStatus(result);
@@ -786,7 +876,7 @@ export function buildScannerReportViewModel(result: ScanResult, application: Sca
     score: {
       status: summary?.status ?? "unavailable",
       jobFit: score,
-      unavailableReason: scannerScoreUnavailableReason(summary),
+      unavailableReason: semanticUnavailableReason ?? scannerScoreUnavailableReason(summary),
       classifiedFraction: summary?.classified_fraction ?? null,
       evidenceScorableFraction: summary?.evidence_scorable_fraction ?? summary?.scorable_fraction ?? null,
       lowClassificationWarning: summary?.classification_warning_code === "low_requirement_classification_coverage",

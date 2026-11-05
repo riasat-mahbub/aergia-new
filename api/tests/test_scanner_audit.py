@@ -84,3 +84,20 @@ def test_audit_report_does_not_copy_job_or_cv_content() -> None:
     serialized = json.dumps(build_scanner_audit([record]))
 
     assert source_text not in serialized
+
+
+def test_audit_counts_withheld_and_empty_results_without_hiding_them_in_numeric_stats():
+    def record(identifier, score, requirements, status):
+        return {"application_id": identifier, "freshness": {"current": True}, "scanner_result": {
+            "semantic": {"summary": {"job_fit": score, "status": status, "classified_fraction": 0 if not requirements else 1}},
+            "requirement_extraction": {"status": "evaluated", "requirements": requirements},
+        }}
+    report = build_scanner_audit([
+        record("numeric", 0.5, [{"id": "req"}], "available"),
+        record("empty", None, [], "insufficient_scorable_evidence"),
+    ])
+    assert report["job_fit_availability"] == {
+        "numeric": 1, "withheld": 1,
+        "status_counts": {"available": 1, "insufficient_scorable_evidence": 1},
+        "empty_extractions": 1, "failed_extractions": 0, "zero_classification": 1,
+    }

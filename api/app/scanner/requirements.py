@@ -311,6 +311,16 @@ class RequirementLeaf(ScannerModel):
     constraints: list[Constraint] = Field(default_factory=list)
     modifiers: ExpressionModifiers = Field(default_factory=ExpressionModifiers)
     confidence: float = Field(ge=0.0, le=1.0)
+    source_start: int | None = Field(default=None, ge=0)
+    source_end: int | None = Field(default=None, ge=0)
+
+    @model_validator(mode="after")
+    def validate_source_range(self) -> RequirementLeaf:
+        if (self.source_start is None) != (self.source_end is None):
+            raise ValueError("leaf source_start and source_end must be provided together")
+        if self.source_start is not None and self.source_end <= self.source_start:
+            raise ValueError("leaf source_end must be greater than source_start")
+        return self
 
 
 class AllExpression(ScannerModel):

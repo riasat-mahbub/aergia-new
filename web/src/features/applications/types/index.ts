@@ -150,6 +150,12 @@ export type ScannerEvidenceStrength = "direct_demonstration" | "strong_related_e
 export type ScannerAnalysisStatus = "evaluated" | "not_evaluated" | "failed";
 export type ScannerImportance = "required" | "preferred" | "unknown";
 export type ScannerScoreStatus = "available" | "insufficient_scorable_evidence" | "unavailable";
+export type ScannerUncertaintyReason =
+  | "requirement_not_understood"
+  | "ambiguous_evidence"
+  | "eligibility_unconfirmed"
+  | "processing_failed"
+  | "processing_limit";
 
 export interface ScannerCVLocation {
   section_id: string | null;
@@ -169,6 +175,8 @@ export interface ScannerExpressionNode {
   subject?: ScannerExpressionNode;
   examples?: ScannerExpressionNode[];
   min_supporting_examples?: number;
+  source_start?: number | null;
+  source_end?: number | null;
 }
 
 export interface ScannerRequirement {
@@ -201,12 +209,16 @@ export interface ScannerExpressionEvaluation {
   mandatory_supported: number;
   evidence_ids: string[];
   children: ScannerExpressionEvaluation[];
+  uncertainty_reason?: ScannerUncertaintyReason | null;
+  uncertainty_detail?: string | null;
 }
 
 export interface ScannerRequirementEvaluation {
   requirement_id: string;
   status: ScannerEvidenceStatus;
   expression: ScannerExpressionEvaluation;
+  uncertainty_reason?: ScannerUncertaintyReason | null;
+  uncertainty_detail?: string | null;
 }
 
 export interface ScannerLexicalTerm {
@@ -377,6 +389,7 @@ export interface ScanResult {
     lexical_score_version?: string | null;
     pdf_score_version?: string | null;
     ats_guidance_version?: string | null;
+    semantic_shadow_version?: string | null;
   };
   requirement_extraction: {
     status: "evaluated" | "partial" | "failed";
@@ -386,6 +399,8 @@ export interface ScanResult {
   semantic: {
     status: ScannerAnalysisStatus;
     requirements: ScannerRequirementEvaluation[];
+    uncertainty_reason?: ScannerUncertaintyReason | null;
+    uncertainty_detail?: string | null;
     evidence: Array<{
       id: string;
       locations: ScannerCVLocation[];

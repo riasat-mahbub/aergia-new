@@ -18,7 +18,7 @@ from app.scanner.results import (
 )
 from app.services.relevance_taxonomy import ALIAS_TO_CANONICAL, TAXONOMY
 
-QUALITY_VERSION = "resume-presentation-v3"
+QUALITY_VERSION = "resume-presentation-v4"
 _ACTION_LEMMAS = frozenset(
     {
         "analyze",
@@ -52,8 +52,10 @@ _ACTION_LEMMAS = frozenset(
         "link",
         "maintain",
         "manage",
+        "match",
         "migrate",
         "optimize",
+        "organize",
         "provision",
         "publish",
         "record",
@@ -65,6 +67,7 @@ _ACTION_LEMMAS = frozenset(
         "support",
         "test",
         "update",
+        "unify",
         "write",
     }
 )
@@ -198,6 +201,8 @@ def _action_lemma(token: str) -> str | None:
         return token
     candidates: list[str] = []
     if token.endswith("ies"):
+        candidates.append(token[:-3] + "y")
+    if token.endswith("ied"):
         candidates.append(token[:-3] + "y")
     if token.endswith("ed"):
         stem = token[:-2]

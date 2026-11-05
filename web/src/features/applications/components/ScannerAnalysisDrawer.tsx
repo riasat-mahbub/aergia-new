@@ -140,7 +140,7 @@ function EvidenceList({ evidence, allEvidence }: { evidence: ScannerComponentVie
 
 function ComponentRow({ component }: { component: ScannerComponentViewModel }) {
   const icon = componentStatusIcon(component.status);
-  const iconLabel = icon === "check" ? "Covered" : icon === "partial" ? "Partial" : icon === "missing" ? "Not shown" : icon === "conflict" ? "Conflicting evidence" : "Could not evaluate";
+  const iconLabel = icon === "check" ? "Covered" : icon === "partial" ? "Partial" : icon === "missing" ? "Not shown" : icon === "conflict" ? "Conflicting evidence" : "Couldn’t evaluate";
   return (
     <li className="rounded-lg border border-app-rule-soft bg-app-canvas p-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -157,7 +157,8 @@ function ComponentRow({ component }: { component: ScannerComponentViewModel }) {
       </div>
       {component.evidence.length > 0
         ? <div className="mt-3"><EvidenceList evidence={component.evidence} allEvidence={component.allEvidence} /></div>
-        : !component.illustrative && <p className="mt-3 text-xs text-app-ink-3">No supporting CV evidence was found.</p>}
+        : !component.illustrative && component.status === "not_evidenced" && <p className="mt-3 text-xs text-app-ink-3">No matching CV evidence was found.</p>}
+      {component.uncertaintyExplanation && <p className="mt-3 text-xs leading-5 text-app-ink-2">{component.uncertaintyExplanation}</p>}
     </li>
   );
 }

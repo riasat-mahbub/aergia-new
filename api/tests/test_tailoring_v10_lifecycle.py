@@ -38,7 +38,7 @@ from app.services.tailoring import TailoringService
 
 
 class _FixtureExtractor:
-    extractor_version = "gliner2.5-structured-v14"
+    extractor_version = "gliner2.5-structured-v16"
 
     def extract(self, description: str):
         return extract_requirements_from_entities(description, {"entities": {}})
@@ -55,7 +55,7 @@ def offline_tailoring_and_pdf(monkeypatch):
 
     monkeypatch.setattr(application_service_module, "ScannerService", _FixtureScanner)
     monkeypatch.setattr(tailoring_service_module, "ScannerService", _FixtureScanner)
-    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "gliner2.5-structured-v14")
+    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "gliner2.5-structured-v16")
     rendered: list[bytes] = []
 
     async def render_manifest_payload(self, manifest, sections, customizations):

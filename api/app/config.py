@@ -1,6 +1,7 @@
 from ipaddress import ip_network
+from typing import Literal
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings
 
 
@@ -21,6 +22,17 @@ class Settings(BaseSettings):
     gliner2_model_revision: str = "cab1bddfd30fda7b803a4691c41f90378a2d517a"
     gliner2_chunk_size: int = 384
     gliner2_chunk_overlap: int = 64
+    # Experimental local inference is diagnostic only. Enabling it never
+    # changes official matching, constraints, score thresholds or CV content.
+    scanner_semantic_mode: Literal["off", "shadow"] = "off"
+    scanner_semantic_backend: Literal["nli", "local_json"] = "nli"
+    scanner_nli_model: str = "cross-encoder/nli-deberta-v3-small"
+    scanner_nli_revision: str = "fa2804872c3b4bd748f38c0185cc85775361e735"
+    scanner_nli_threshold: float = Field(default=0.9, gt=0.5, le=1)
+    scanner_local_json_endpoint: str = "http://127.0.0.1:11434"
+    scanner_local_json_model: str = ""
+    scanner_local_json_digest: str = ""
+    scanner_semantic_timeout_seconds: float = Field(default=10, ge=0.1, le=30)
     allow_bearer_tokens: bool = False
     expose_tokens_in_response: bool = False
     csrf_protection_enabled: bool = True

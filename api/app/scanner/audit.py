@@ -149,6 +149,9 @@ def build_scanner_audit(
             {
                 "application_id": application_id,
                 "job_fit": job_fit,
+                "score_status": summary.get("status", "unavailable"),
+                "extraction_status": _path(result_mapping, "requirement_extraction", "status"),
+                "empty_extraction": not _path(result_mapping, "requirement_extraction", "requirements"),
                 "classified_fraction": classified_fraction,
                 "evidence_scorable_fraction": evidence_scorable_fraction,
                 "partial_count": partial_count if partial_count is not None else 0,
@@ -238,6 +241,14 @@ def build_scanner_audit(
         },
         "scanner_versions": {field: dict(sorted(counter.items())) for field, counter in versions.items()},
         "job_fit": _numeric_stats(job_fit_values),
+        "job_fit_availability": {
+            "numeric": len(job_fit_values),
+            "withheld": len(current_rows) - len(job_fit_values),
+            "status_counts": dict(sorted(Counter(str(row["score_status"]) for row in current_rows).items())),
+            "empty_extractions": sum(row["empty_extraction"] for row in current_rows),
+            "failed_extractions": sum(row["extraction_status"] == "failed" for row in current_rows),
+            "zero_classification": sum(row["classified_fraction"] == 0 for row in current_rows),
+        },
         "classified_fraction": _numeric_stats(classified_values),
         "evidence_scorable_fraction": _numeric_stats(evidence_values),
         "requirement_counts": {status: requirement_counts[status] for status in _REQUIREMENT_STATUSES},
@@ -273,6 +284,10 @@ def format_scanner_audit(report: Mapping[str, Any]) -> str:
         f"Applications total                        {applications.get('total', 0)}",
         f"Scanner results current / stale / missing {applications.get('current_scanner_results', 0)} / {applications.get('stale_scanner_results', 0)} / {applications.get('without_scanner_result', 0)}",
         f"Job Fit                                    {_format_stats(_mapping(report.get('job_fit')))}",
+        "Job Fit availability                      " + ", ".join(
+            f"{key}={value}" for key, value in _mapping(report.get("job_fit_availability")).items()
+            if key != "status_counts"
+        ),
         f"Classified fraction                       {_format_stats(_mapping(report.get('classified_fraction')))}",
         f"Evidence scorable fraction                {_format_stats(_mapping(report.get('evidence_scorable_fraction')))}",
         f"Term visibility                           {_format_stats(_mapping(lexical.get('visibility_score')))}",

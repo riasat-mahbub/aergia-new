@@ -1,0 +1,285 @@
+[
+  {
+    "id": "banking-01-account-alerts",
+    "sector": "banking",
+    "split": "development",
+    "job_text": "Responsibilities: Triage customer account alerts and resolve routine servicing issues. Investigate suspicious transfers, document case decisions, and escalate confirmed fraud concerns. Qualifications: At least three years of direct KYC review experience is required. Applicants must already be legally authorized to work in the hiring jurisdiction. Our institution is an equal opportunity employer. The use of AI does not replace human decision making.",
+    "excluded_job_text": ["Our institution is an equal opportunity employer.", "The use of AI does not replace human decision making."],
+    "scanner_concepts": {"b1-triage": "customer account alerts", "b1-fraud-compound": "suspicious transfers", "b1-kyc-years": "KYC review", "b1-work-authorization": "work authorization"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "bank-alert-role", "position": "Account operations analyst", "description": "Triaged customer account alerts and resolved routine servicing requests within branch workflow. Reviewed suspicious wire-transfer alerts and flagged unusual activity."},
+        {"id": "service-role", "position": "Retail service associate", "description": "Documented routine service requests for retail customers."}
+      ]},
+      {"id": "profile", "type": "profile", "enabled": true, "data": [
+        {"id": "qualification-note", "summary": "No direct KYC review experience is stated. Work authorization information is not provided in this CV sample."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "b1-triage", "source_text": "Triage customer account alerts and resolve routine servicing issues.", "hypothesis": "The candidate has demonstrated experience triaging customer account alerts and resolving routine servicing issues.", "expected_status": "supported", "reference_evidence": [{"entry_id": "bank-alert-role", "field_path": "sections[0].data[0][description]", "quote": "Triaged customer account alerts and resolved routine servicing requests"}]},
+      {"id": "b1-fraud-compound", "source_text": "Investigate suspicious transfers, document case decisions, and escalate confirmed fraud concerns.", "hypothesis": "The candidate has demonstrated experience investigating suspicious transfers, documenting case decisions, and escalating confirmed fraud concerns.", "expected_status": "partial", "reference_evidence": [{"entry_id": "bank-alert-role", "field_path": "sections[0].data[0][description]", "quote": "Reviewed suspicious wire-transfer alerts and flagged unusual activity."}]},
+      {"id": "b1-kyc-years", "source_text": "At least three years of direct KYC review experience is required.", "hypothesis": "The candidate has at least three years of direct KYC review experience.", "expected_status": "not_evidenced", "reference_evidence": [{"entry_id": "qualification-note", "field_path": "sections[1].data[0][summary]", "quote": "No direct KYC review experience is stated."}]},
+      {"id": "b1-work-authorization", "source_text": "Applicants must already be legally authorized to work in the hiring jurisdiction.", "hypothesis": "The candidate is legally authorized to work in the hiring jurisdiction.", "expected_status": "unverifiable", "reference_evidence": []}
+    ]
+  },
+  {
+    "id": "banking-02-loan-operations",
+    "sector": "banking",
+    "split": "development",
+    "job_text": "Responsibilities: Reconcile loan files with underwriting checklists and record missing documents. Qualifications: A master's degree in finance is required. An active CPA license is preferred. We offer a generous wellness program.",
+    "excluded_job_text": ["We offer a generous wellness program."],
+    "scanner_concepts": {"b2-file-reconciliation": "loan files", "b2-masters-finance": "degree", "b2-cpa": "CPA"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "loan-ops-role", "position": "Loan documentation specialist", "description": "Reconciled mortgage application files against underwriting checklists and recorded missing documents for review."}
+      ]},
+      {"id": "education", "type": "education", "enabled": true, "data": [
+        {"id": "business-degree", "degree": "Bachelor of Commerce"}
+      ]},
+      {"id": "certifications", "type": "certifications", "enabled": true, "data": [
+        {"id": "license-record", "credentials": "No active CPA license is held."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "b2-file-reconciliation", "source_text": "Reconcile loan files with underwriting checklists and record missing documents.", "hypothesis": "The candidate has demonstrated experience reconciling loan files against underwriting checklists and recording missing documents.", "expected_status": "supported", "reference_evidence": [{"entry_id": "loan-ops-role", "field_path": "sections[0].data[0][description]", "quote": "Reconciled mortgage application files against underwriting checklists and recorded missing documents"}]},
+      {"id": "b2-masters-finance", "source_text": "A master's degree in finance is required.", "hypothesis": "The candidate holds a master's degree in finance.", "expected_status": "conflicting", "reference_evidence": [{"entry_id": "business-degree", "field_path": "sections[1].data[0][degree]", "quote": "Bachelor of Commerce"}]},
+      {"id": "b2-cpa", "source_text": "An active CPA license is preferred.", "hypothesis": "The candidate holds an active CPA license.", "expected_status": "not_evidenced", "reference_evidence": [{"entry_id": "license-record", "field_path": "sections[2].data[0][credentials]", "quote": "No active CPA license is held."}]}
+    ]
+  },
+  {
+    "id": "banking-03-compliance-review",
+    "sector": "banking",
+    "split": "development",
+    "job_text": "Responsibilities: Review suspicious activity alerts under documented regulatory procedures. Investigate cases, document the rationale, and escalate unresolved concerns. Qualifications: Three years of AML investigation experience is required. The employer supports local community programs.",
+    "excluded_job_text": ["The employer supports local community programs."],
+    "scanner_concepts": {"b3-alert-review": "suspicious activity alerts", "b3-case-investigation": "investigation cases", "b3-aml-years": "AML investigation"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "compliance-role", "position": "Compliance operations associate", "description": "Reviewed suspicious transaction alerts and escalated high-risk cases to a senior investigator. Recorded the reason for each escalation."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "b3-alert-review", "source_text": "Review suspicious activity alerts under documented regulatory procedures.", "hypothesis": "The candidate has demonstrated experience reviewing suspicious activity alerts under regulatory procedures.", "expected_status": "supported", "reference_evidence": [{"entry_id": "compliance-role", "field_path": "sections[0].data[0][description]", "quote": "Reviewed suspicious transaction alerts"}]},
+      {"id": "b3-case-investigation", "source_text": "Investigate cases, document the rationale, and escalate unresolved concerns.", "hypothesis": "The candidate has demonstrated experience investigating cases, documenting rationale, and escalating unresolved concerns.", "expected_status": "partial", "reference_evidence": [{"entry_id": "compliance-role", "field_path": "sections[0].data[0][description]", "quote": "escalated high-risk cases to a senior investigator. Recorded the reason for each escalation."}]},
+      {"id": "b3-aml-years", "source_text": "Three years of AML investigation experience is required.", "hypothesis": "The candidate has three years of AML investigation experience.", "expected_status": "not_evidenced", "reference_evidence": []}
+    ]
+  },
+  {
+    "id": "banking-04-branch-supervision",
+    "sector": "banking",
+    "split": "held_out",
+    "job_text": "Responsibilities: Balance branch cash and reconcile daily till differences. Coach tellers and help resolve complex customer concerns. Qualifications: Fluent French is required for this location. Benefits include paid personal days.",
+    "excluded_job_text": ["Benefits include paid personal days."],
+    "scanner_concepts": {"b4-cash-reconciliation": "branch cash", "b4-teller-coaching": "coaching tellers", "b4-french-fluency": "French"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "branch-role", "position": "Senior teller", "description": "Balanced branch cash at close and reconciled daily till differences. Helped resolve escalated customer concerns during peak hours."}
+      ]},
+      {"id": "skills", "type": "skills", "enabled": true, "data": [
+        {"id": "language-skill", "items": "French: conversational; not fluent."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "b4-cash-reconciliation", "source_text": "Balance branch cash and reconcile daily till differences.", "hypothesis": "The candidate has demonstrated experience balancing branch cash and reconciling daily till differences.", "expected_status": "supported", "reference_evidence": [{"entry_id": "branch-role", "field_path": "sections[0].data[0][description]", "quote": "Balanced branch cash at close and reconciled daily till differences."}]},
+      {"id": "b4-teller-coaching", "source_text": "Coach tellers and help resolve complex customer concerns.", "hypothesis": "The candidate has demonstrated experience coaching tellers and resolving complex customer concerns.", "expected_status": "partial", "reference_evidence": [{"entry_id": "branch-role", "field_path": "sections[0].data[0][description]", "quote": "Helped resolve escalated customer concerns"}]},
+      {"id": "b4-french-fluency", "source_text": "Fluent French is required for this location.", "hypothesis": "The candidate is fluent in French.", "expected_status": "conflicting", "reference_evidence": [{"entry_id": "language-skill", "field_path": "sections[1].data[0][items]", "quote": "French: conversational; not fluent."}]}
+    ]
+  },
+  {
+    "id": "banking-05-credit-risk",
+    "sector": "banking",
+    "split": "held_out",
+    "job_text": "Responsibilities: Analyze credit risk reports and prepare portfolio summaries. Monitor loan performance and document model limitations for review. Applicants may need to complete regulated access screening. Our team uses AI tools, but AI does not make hiring decisions.",
+    "excluded_job_text": ["Our team uses AI tools, but AI does not make hiring decisions."],
+    "scanner_concepts": {"b5-risk-analysis": "credit risk reports", "b5-model-limitations": "model limitations", "b5-access-screening": "regulated access screening"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "risk-role", "position": "Portfolio reporting analyst", "description": "Analyzed credit portfolio risk dashboards and prepared monthly delinquency summaries for lending managers. Monitored loan performance trends."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "b5-risk-analysis", "source_text": "Analyze credit risk reports and prepare portfolio summaries.", "hypothesis": "The candidate has demonstrated experience analyzing credit risk reports and preparing portfolio summaries.", "expected_status": "supported", "reference_evidence": [{"entry_id": "risk-role", "field_path": "sections[0].data[0][description]", "quote": "Analyzed credit portfolio risk dashboards and prepared monthly delinquency summaries"}]},
+      {"id": "b5-model-limitations", "source_text": "Monitor loan performance and document model limitations for review.", "hypothesis": "The candidate has demonstrated experience monitoring loan performance and documenting model limitations.", "expected_status": "partial", "reference_evidence": [{"entry_id": "risk-role", "field_path": "sections[0].data[0][description]", "quote": "Monitored loan performance trends."}]},
+      {"id": "b5-access-screening", "source_text": "Applicants may need to complete regulated access screening.", "hypothesis": "The candidate is eligible to complete regulated access screening.", "expected_status": "unverifiable", "reference_evidence": []}
+    ]
+  },
+  {
+    "id": "customer-support-01-service-desk",
+    "sector": "customer_support",
+    "split": "development",
+    "job_text": "Responsibilities: Resolve customer software tickets, troubleshoot common access problems, and track each resolution. Escalate network faults while keeping users informed. ITIL certification is preferred. This organization is an equal opportunity employer.",
+    "excluded_job_text": ["This organization is an equal opportunity employer."],
+    "scanner_concepts": {"s1-ticket-resolution": "software tickets", "s1-network-troubleshooting": "network faults", "s1-itil": "ITIL"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "service-desk-role", "position": "Help desk technician", "description": "Resolved customer software tickets for account access and tracked fixes through closure. Triaged network interruptions and escalated them to infrastructure staff while updating users."}
+      ]},
+      {"id": "certifications", "type": "certifications", "enabled": true, "data": [
+        {"id": "certification-record", "credentials": "No ITIL certification is held."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "s1-ticket-resolution", "source_text": "Resolve customer software tickets, troubleshoot common access problems, and track each resolution.", "hypothesis": "The candidate has demonstrated experience resolving software tickets, troubleshooting access problems, and tracking resolutions.", "expected_status": "supported", "reference_evidence": [{"entry_id": "service-desk-role", "field_path": "sections[0].data[0][description]", "quote": "Resolved customer software tickets for account access and tracked fixes through closure."}]},
+      {"id": "s1-network-troubleshooting", "source_text": "Escalate network faults while keeping users informed.", "hypothesis": "The candidate has demonstrated experience escalating network faults and keeping users informed.", "expected_status": "supported", "reference_evidence": [{"entry_id": "service-desk-role", "field_path": "sections[0].data[0][description]", "quote": "Triaged network interruptions and escalated them to infrastructure staff while updating users."}]},
+      {"id": "s1-itil", "source_text": "ITIL certification is preferred.", "hypothesis": "The candidate holds an ITIL certification.", "expected_status": "not_evidenced", "reference_evidence": [{"entry_id": "certification-record", "field_path": "sections[1].data[0][credentials]", "quote": "No ITIL certification is held."}]}
+    ]
+  },
+  {
+    "id": "customer-support-02-contact-center",
+    "sector": "customer_support",
+    "split": "development",
+    "job_text": "Responsibilities: De-escalate billing disputes and explain account adjustments in plain language. Maintain an average of at least 50 customer contacts per shift. Experience with Zendesk is preferred. Wellness benefits are available to all employees.",
+    "excluded_job_text": ["Wellness benefits are available to all employees."],
+    "scanner_concepts": {"s2-dispute-resolution": "billing disputes", "s2-contact-volume": "customer contacts", "s2-zendesk": "Zendesk"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "contact-center-role", "position": "Billing support representative", "description": "De-escalated billing disputes and explained account adjustments in plain language. Handled an average of 30 customer contacts per shift."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "s2-dispute-resolution", "source_text": "De-escalate billing disputes and explain account adjustments in plain language.", "hypothesis": "The candidate has demonstrated experience de-escalating billing disputes and explaining adjustments in plain language.", "expected_status": "supported", "reference_evidence": [{"entry_id": "contact-center-role", "field_path": "sections[0].data[0][description]", "quote": "De-escalated billing disputes and explained account adjustments in plain language."}]},
+      {"id": "s2-contact-volume", "source_text": "Maintain an average of at least 50 customer contacts per shift.", "hypothesis": "The candidate has maintained an average of at least 50 customer contacts per shift.", "expected_status": "conflicting", "reference_evidence": [{"entry_id": "contact-center-role", "field_path": "sections[0].data[0][description]", "quote": "Handled an average of 30 customer contacts per shift."}]},
+      {"id": "s2-zendesk", "source_text": "Experience with Zendesk is preferred.", "hypothesis": "The candidate has practical experience using Zendesk.", "expected_status": "not_evidenced", "reference_evidence": []}
+    ]
+  },
+  {
+    "id": "customer-support-03-technical-support",
+    "sector": "customer_support",
+    "split": "held_out",
+    "job_text": "Responsibilities: Produce knowledge articles with screenshots and clear step-by-step guidance. Diagnose workstation issues and administer Linux systems when needed. An associate degree is preferred. Our company celebrates a culture of service.",
+    "excluded_job_text": ["Our company celebrates a culture of service."],
+    "scanner_concepts": {"s3-knowledge-articles": "knowledge articles", "s3-linux-admin": "Linux administration", "s3-associate-degree": "associate degree"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "tech-support-role", "position": "Product support specialist", "description": "Wrote knowledge articles with annotated screenshots and plain-language steps for common product issues. I did not configure production Linux systems; operations staff managed the hosts. I plan to learn Linux administration next year."}
+      ]},
+      {"id": "education", "type": "education", "enabled": true, "data": [
+        {"id": "education-record", "degree": "High school diploma; no associate degree."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "s3-knowledge-articles", "source_text": "Produce knowledge articles with screenshots and clear step-by-step guidance.", "hypothesis": "The candidate has demonstrated experience producing knowledge articles with screenshots and clear steps.", "expected_status": "supported", "reference_evidence": [{"entry_id": "tech-support-role", "field_path": "sections[0].data[0][description]", "quote": "Wrote knowledge articles with annotated screenshots and plain-language steps"}]},
+      {"id": "s3-linux-admin", "source_text": "Diagnose workstation issues and administer Linux systems when needed.", "hypothesis": "The candidate has demonstrated practical experience administering Linux systems.", "expected_status": "not_evidenced", "reference_evidence": [{"entry_id": "tech-support-role", "field_path": "sections[0].data[0][description]", "quote": "I did not configure production Linux systems; operations staff managed the hosts. I plan to learn Linux administration next year."}]},
+      {"id": "s3-associate-degree", "source_text": "An associate degree is preferred.", "hypothesis": "The candidate holds an associate degree.", "expected_status": "conflicting", "reference_evidence": [{"entry_id": "education-record", "field_path": "sections[1].data[0][degree]", "quote": "High school diploma; no associate degree."}]}
+    ]
+  },
+  {
+    "id": "customer-support-04-customer-success",
+    "sector": "customer_support",
+    "split": "held_out",
+    "job_text": "Responsibilities: Onboard business accounts, review customer health indicators, and document renewal risks with account owners. Fluent French is an asset. We use AI to summarize customer feedback; this is not a candidate qualification.",
+    "excluded_job_text": ["We use AI to summarize customer feedback; this is not a candidate qualification."],
+    "scanner_concepts": {"s4-onboarding-health": "business account onboarding", "s4-renewal-risk-context": "renewal risks", "s4-french-fluent": "French"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "success-role", "position": "Customer onboarding coordinator", "description": "Onboarded new business accounts and reviewed customer health indicators with account owners."},
+        {"id": "renewal-project", "position": "Retention process project", "description": "Prepared renewal status summaries for a separate volunteer membership program."}
+      ]},
+      {"id": "skills", "type": "skills", "enabled": true, "data": [
+        {"id": "language-skill", "items": "French: conversational."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "s4-onboarding-health", "source_text": "Onboard business accounts, review customer health indicators, and document renewal risks with account owners.", "hypothesis": "The candidate has demonstrated experience onboarding business accounts, reviewing health indicators, and documenting renewal risks with account owners.", "expected_status": "partial", "reference_evidence": [{"entry_id": "success-role", "field_path": "sections[0].data[0][description]", "quote": "Onboarded new business accounts and reviewed customer health indicators with account owners."}, {"entry_id": "renewal-project", "field_path": "sections[0].data[1][description]", "quote": "Prepared renewal status summaries"}]},
+      {"id": "s4-renewal-risk-context", "source_text": "document renewal risks with account owners.", "hypothesis": "The candidate has demonstrated experience documenting renewal risks with business account owners.", "expected_status": "partial", "reference_evidence": [{"entry_id": "renewal-project", "field_path": "sections[0].data[1][description]", "quote": "Prepared renewal status summaries for a separate volunteer membership program."}]},
+      {"id": "s4-french-fluent", "source_text": "Fluent French is an asset.", "hypothesis": "The candidate is fluent in French.", "expected_status": "partial", "reference_evidence": [{"entry_id": "language-skill", "field_path": "sections[1].data[0][items]", "quote": "French: conversational."}]}
+    ]
+  },
+  {
+    "id": "software-ai-01-platform-engineer",
+    "sector": "software_ai",
+    "split": "development",
+    "job_text": "Responsibilities: Design and ship REST API features, write integration tests, and own production deployment and monitoring. Kubernetes administration is required. Practical experience with coding agents is preferred. The employer is an equal opportunity employer.",
+    "excluded_job_text": ["The employer is an equal opportunity employer."],
+    "scanner_concepts": {"sw1-api-tests": "REST API features", "sw1-kubernetes": "Kubernetes", "sw1-coding-agent": "coding agents"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "platform-role", "position": "Backend software developer", "description": "Built Python REST API endpoints and authored integration tests for a billing service. Handed releases to the platform group and reviewed application logs after launch. I did not administer Kubernetes in production; the platform group owned clusters. I plan to try a coding agent on my next project."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "sw1-api-tests", "source_text": "Design and ship REST API features, write integration tests, and own production deployment and monitoring.", "hypothesis": "The candidate has demonstrated experience designing and shipping REST API features, writing integration tests, and owning production deployment and monitoring.", "expected_status": "partial", "reference_evidence": [{"entry_id": "platform-role", "field_path": "sections[0].data[0][description]", "quote": "Built Python REST API endpoints and authored integration tests for a billing service."}]},
+      {"id": "sw1-kubernetes", "source_text": "Kubernetes administration is required.", "hypothesis": "The candidate has practical experience administering Kubernetes in production.", "expected_status": "not_evidenced", "reference_evidence": [{"entry_id": "platform-role", "field_path": "sections[0].data[0][description]", "quote": "I did not administer Kubernetes in production; the platform group owned clusters."}]},
+      {"id": "sw1-coding-agent", "source_text": "Practical experience with coding agents is preferred.", "hypothesis": "The candidate has practical experience using coding agents.", "expected_status": "not_evidenced", "reference_evidence": [{"entry_id": "platform-role", "field_path": "sections[0].data[0][description]", "quote": "I plan to try a coding agent on my next project."}]}
+    ]
+  },
+  {
+    "id": "software-ai-02-ml-engineer",
+    "sector": "software_ai",
+    "split": "development",
+    "job_text": "Responsibilities: Evaluate recommendation quality, identify model drift, and document findings. Train and deploy machine learning models from source data. Experience with Python is required. Our AI-assisted recruitment process keeps human decision makers involved.",
+    "excluded_job_text": ["Our AI-assisted recruitment process keeps human decision makers involved."],
+    "scanner_concepts": {"sw2-model-evaluation": "recommendation quality", "sw2-model-training": "machine learning models", "sw2-python": "Python"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "ml-role", "position": "Applied AI analyst", "description": "Benchmarked recommendation outputs against a labeled test set and documented drift findings for product review. Integrated hosted LLM inference APIs into an internal support prototype. I did not train foundation models; I planned training experiments for a later quarter."}
+      ]},
+      {"id": "profile", "type": "profile", "enabled": true, "data": [
+        {"id": "skills-note", "summary": "Python is not listed in this synthetic profile."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "sw2-model-evaluation", "source_text": "Evaluate recommendation quality, identify model drift, and document findings.", "hypothesis": "The candidate has demonstrated experience evaluating recommendation quality, identifying model drift, and documenting findings.", "expected_status": "supported", "reference_evidence": [{"entry_id": "ml-role", "field_path": "sections[0].data[0][description]", "quote": "Benchmarked recommendation outputs against a labeled test set and documented drift findings"}]},
+      {"id": "sw2-model-training", "source_text": "Train and deploy machine learning models from source data.", "hypothesis": "The candidate has demonstrated experience training and deploying machine learning models from source data.", "expected_status": "not_evidenced", "reference_evidence": [{"entry_id": "ml-role", "field_path": "sections[0].data[0][description]", "quote": "I did not train foundation models; I planned training experiments for a later quarter."}]},
+      {"id": "sw2-python", "source_text": "Experience with Python is required.", "hypothesis": "The candidate has practical experience with Python.", "expected_status": "not_evidenced", "reference_evidence": [{"entry_id": "skills-note", "field_path": "sections[1].data[0][summary]", "quote": "Python is not listed in this synthetic profile."}]}
+    ]
+  },
+  {
+    "id": "software-ai-03-full-stack",
+    "sector": "software_ai",
+    "split": "development",
+    "job_text": "Responsibilities: Develop React interfaces that integrate with REST APIs. Review accessibility issues and implement accessible components. Five years of commercial software engineering experience is required. Flexible work arrangements are available.",
+    "excluded_job_text": ["Flexible work arrangements are available."],
+    "scanner_concepts": {"sw3-react-api": "React interfaces", "sw3-accessibility": "accessible components", "sw3-five-years": "commercial software engineering experience"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "web-role", "position": "Web application developer", "description": "Developed React screens connected to REST APIs for a scheduling product. Fixed keyboard navigation on two dialogs after an accessibility review."}
+      ]},
+      {"id": "profile", "type": "profile", "enabled": true, "data": [
+        {"id": "summary", "summary": "Two years of professional software development experience."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "sw3-react-api", "source_text": "Develop React interfaces that integrate with REST APIs.", "hypothesis": "The candidate has demonstrated experience developing React interfaces integrated with REST APIs.", "expected_status": "supported", "reference_evidence": [{"entry_id": "web-role", "field_path": "sections[0].data[0][description]", "quote": "Developed React screens connected to REST APIs"}]},
+      {"id": "sw3-accessibility", "source_text": "Review accessibility issues and implement accessible components.", "hypothesis": "The candidate has demonstrated experience reviewing accessibility issues and implementing accessible components.", "expected_status": "partial", "reference_evidence": [{"entry_id": "web-role", "field_path": "sections[0].data[0][description]", "quote": "Fixed keyboard navigation on two dialogs after an accessibility review."}]},
+      {"id": "sw3-five-years", "source_text": "Five years of commercial software engineering experience is required.", "hypothesis": "The candidate has at least five years of commercial software engineering experience.", "expected_status": "conflicting", "reference_evidence": [{"entry_id": "summary", "field_path": "sections[1].data[0][summary]", "quote": "Two years of professional software development experience."}]}
+    ]
+  },
+  {
+    "id": "software-ai-04-data-engineer",
+    "sector": "software_ai",
+    "split": "held_out",
+    "job_text": "Responsibilities: Build scheduled SQL transformations and apply data quality checks. Design event-stream consumers and operate Kafka in production. Snowflake certification is preferred. The company uses AI to assist internal research.",
+    "excluded_job_text": ["The company uses AI to assist internal research."],
+    "scanner_concepts": {"sw4-sql-quality": "SQL transformations", "sw4-kafka-production": "Kafka in production", "sw4-snowflake-cert": "Snowflake"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "data-platform-role", "position": "Analytics engineer", "description": "Created scheduled SQL transformations and dbt quality tests for finance reporting tables."},
+        {"id": "streaming-project", "position": "Event ingestion prototype", "description": "Used Kafka in a development sandbox to consume sample events; production operations were handled by another team."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "sw4-sql-quality", "source_text": "Build scheduled SQL transformations and apply data quality checks.", "hypothesis": "The candidate has demonstrated experience building scheduled SQL transformations and applying data quality checks.", "expected_status": "supported", "reference_evidence": [{"entry_id": "data-platform-role", "field_path": "sections[0].data[0][description]", "quote": "Created scheduled SQL transformations and dbt quality tests"}]},
+      {"id": "sw4-kafka-production", "source_text": "Design event-stream consumers and operate Kafka in production.", "hypothesis": "The candidate has demonstrated experience designing event-stream consumers and operating Kafka in production.", "expected_status": "partial", "reference_evidence": [{"entry_id": "streaming-project", "field_path": "sections[0].data[1][description]", "quote": "Used Kafka in a development sandbox to consume sample events"}]},
+      {"id": "sw4-snowflake-cert", "source_text": "Snowflake certification is preferred.", "hypothesis": "The candidate holds a Snowflake certification.", "expected_status": "not_evidenced", "reference_evidence": []}
+    ]
+  },
+  {
+    "id": "software-ai-05-ai-product-engineer",
+    "sector": "software_ai",
+    "split": "held_out",
+    "job_text": "Responsibilities: Integrate an LLM assistant into a customer workflow, test prompt changes, and review model failures before release. Run privacy reviews for customer-facing AI features. Experience shipping a customer-facing chatbot is required. The employer's AI use does not replace human decisions.",
+    "excluded_job_text": ["The employer's AI use does not replace human decisions."],
+    "scanner_concepts": {"sw5-llm-prompt-review": "LLM assistant", "sw5-privacy-review": "privacy reviews", "sw5-customer-chatbot": "customer-facing chatbot"},
+    "cv": {"sections": [
+      {"id": "experience", "type": "experience", "enabled": true, "data": [
+        {"id": "ai-product-role", "position": "AI product developer", "description": "Integrated an LLM assistant into an internal support tool and wrote prompt regression cases reviewed by a support analyst. Monitored user feedback after pilot release. I plan to build a customer-facing chatbot next year."}
+      ]}
+    ]},
+    "criteria": [
+      {"id": "sw5-llm-prompt-review", "source_text": "Integrate an LLM assistant into a customer workflow, test prompt changes, and review model failures before release.", "hypothesis": "The candidate has demonstrated experience integrating an LLM assistant into a workflow, testing prompt changes, and reviewing model failures.", "expected_status": "partial", "reference_evidence": [{"entry_id": "ai-product-role", "field_path": "sections[0].data[0][description]", "quote": "Integrated an LLM assistant into an internal support tool and wrote prompt regression cases reviewed by a support analyst."}]},
+      {"id": "sw5-privacy-review", "source_text": "Run privacy reviews for customer-facing AI features.", "hypothesis": "The candidate has demonstrated experience running privacy reviews for customer-facing AI features.", "expected_status": "not_evidenced", "reference_evidence": []},
+      {"id": "sw5-customer-chatbot", "source_text": "Experience shipping a customer-facing chatbot is required.", "hypothesis": "The candidate has demonstrated experience shipping a customer-facing chatbot.", "expected_status": "not_evidenced", "reference_evidence": [{"entry_id": "ai-product-role", "field_path": "sections[0].data[0][description]", "quote": "I plan to build a customer-facing chatbot next year."}]}
+    ]
+  }
+]

@@ -261,6 +261,135 @@ test("keeps badge states explicit for current, stale, and not-scanned applicatio
   assert.equal(scannerBadgeState(application(null)).label, "Analyze CV");
 });
 
+test("missing semantic evaluations are uncertainty rather than candidate gaps", () => {
+  const result = makeResult();
+  result.semantic.status = "failed";
+  result.semantic.requirements = [];
+  const report = buildScannerReportViewModel(result, application(result));
+  assert.ok(report.requirements.length > 0);
+  assert.ok(report.requirements.every((item) => item.status === "unverifiable"));
+  assert.ok(report.requirements.every((item) => item.statusLabel === "Couldn’t evaluate"));
+  assert.ok(report.requirements.every((item) => item.explanation === "The analysis could not determine whether your CV supports this requirement."));
+  assert.ok(report.requirements.every((item) => item.components.every((component) =>
+    component.status !== "unverifiable"
+      || component.uncertaintyExplanation?.startsWith("The analysis could not evaluate "),
+  )));
+  assert.ok(report.requirements.every((item) => !item.explanation.includes("does not currently show")));
+});
+
+test("projects each explicit uncertainty reason into plain language without changing summary scores", () => {
+  const cases = [
+    ["requirement_not_understood", /couldn’t interpret/],
+    ["ambiguous_evidence", /could have more than one meaning/],
+    ["eligibility_unconfirmed", /doesn’t confirm the eligibility condition/],
+    ["processing_failed", /didn’t finish evaluating/],
+    ["processing_limit", /couldn’t assess .* within its limits/],
+  ] as const;
+
+  for (const [reason, expected] of cases) {
+    const result = makeResult();
+    const evaluation = result.semantic.requirements.find((item) => item.requirement_id === "req-all")!;
+    evaluation.status = "unverifiable";
+    evaluation.uncertainty_reason = reason;
+    evaluation.expression.status = "unverifiable";
+    evaluation.expression.uncertainty_reason = reason;
+    const docker = evaluation.expression.children[1]!;
+    docker.status = "unverifiable";
+    docker.uncertainty_reason = reason;
+
+    const report = buildScannerReportViewModel(result, application(result));
+    const requirement = report.requirements.find((item) => item.id === "req-all")!;
+    const component = requirement.components.find((item) => item.title === "Docker")!;
+
+    assert.equal(requirement.status, "unverifiable");
+    assert.equal(requirement.statusLabel, "Couldn’t evaluate");
+    assert.match(requirement.explanation, expected);
+    assert.match(component.uncertaintyExplanation ?? "", expected);
+    assert.equal(report.score.jobFit, 0.51);
+    assert.equal(report.score.partialCount, 1);
+    assert.equal(report.score.notShownCount, 1);
+  }
+});
+
+test("falls back to expression or analysis-level uncertainty details for missing requirement reasons", () => {
+  const result = makeResult();
+  const evaluation = result.semantic.requirements.find((item) => item.requirement_id === "req-all")!;
+  evaluation.status = "unverifiable";
+  evaluation.expression.status = "unverifiable";
+  evaluation.expression.uncertainty_reason = "processing_limit";
+  const firstReport = buildScannerReportViewModel(result, application(result));
+  assert.match(firstReport.requirements.find((item) => item.id === "req-all")!.explanation, /couldn’t assess .* within its limits/);
+
+  result.semantic.requirements = [];
+  result.semantic.status = "failed";
+  result.semantic.uncertainty_reason = "processing_failed";
+  result.semantic.uncertainty_detail = "The analysis stopped before this requirement could be checked.";
+  const failedReport = buildScannerReportViewModel(result, application(result));
+  assert.ok(failedReport.requirements.every((item) => item.explanation === result.semantic.uncertainty_detail));
+
+  result.requirement_extraction.requirements = [];
+  result.semantic.summary!.status = "unavailable";
+  result.semantic.summary!.job_fit = null;
+  result.semantic.uncertainty_reason = "processing_limit";
+  result.semantic.uncertainty_detail = "The job description could not be assessed within this analysis.";
+  const emptyReport = buildScannerReportViewModel(result, application(result));
+  assert.equal(emptyReport.requirements.length, 0);
+  assert.equal(emptyReport.score.status, "unavailable");
+  assert.equal(emptyReport.score.jobFit, null);
+  assert.equal(emptyReport.score.unavailableReason, "The job description could not be assessed within this analysis.");
+});
+
+test("shows uncertainty on a partial component without changing its status", () => {
+  const result = makeResult();
+  const evaluation = result.semantic.requirements.find((item) => item.requirement_id === "req-all")!;
+  const docker = evaluation.expression.children[1]!;
+  docker.status = "partial";
+  docker.uncertainty_reason = "eligibility_unconfirmed";
+
+  const report = buildScannerReportViewModel(result, application(result));
+  const requirement = report.requirements.find((item) => item.id === "req-all")!;
+  const dockerComponent = requirement.components.find((item) => item.title === "Docker")!;
+
+  assert.equal(requirement.status, "partial");
+  assert.equal(dockerComponent.status, "partial");
+  assert.match(dockerComponent.uncertaintyExplanation ?? "", /doesn’t confirm the eligibility condition/);
+  assert.match(requirement.explanation, /could not be fully confirmed/);
+  assert.equal(report.score.jobFit, 0.51);
+});
+
+test("prefers trimmed, user-facing detail and keeps not shown separate from unknown", () => {
+  const result = makeResult();
+  const evaluation = result.semantic.requirements.find((item) => item.requirement_id === "req-all")!;
+  evaluation.status = "unverifiable";
+  evaluation.uncertainty_reason = "ambiguous_evidence";
+  evaluation.uncertainty_detail = "  The CV entry could describe a different kind of work.  ";
+  evaluation.expression.status = "unverifiable";
+  const docker = evaluation.expression.children[1]!;
+  docker.status = "unverifiable";
+  docker.uncertainty_reason = "ambiguous_evidence";
+  docker.uncertainty_detail = "  The Docker reference may describe a different use.  ";
+
+  const report = buildScannerReportViewModel(result, application(result));
+  const requirement = report.requirements.find((item) => item.id === "req-all")!;
+  const dockerComponent = requirement.components.find((item) => item.title === "Docker")!;
+  const notShownRequirement = report.requirements.find((item) => item.id === "req-examples")!;
+
+  assert.equal(requirement.explanation, "The CV entry could describe a different kind of work.");
+  assert.equal(dockerComponent.uncertaintyExplanation, "The Docker reference may describe a different use.");
+  assert.equal(dockerComponent.status, "unverifiable");
+  assert.equal(notShownRequirement.status, "not_evidenced");
+  assert.equal(notShownRequirement.statusLabel, "Not shown");
+  assert.match(notShownRequirement.explanation, /does not show evidence/);
+});
+
+test("unevaluable lexical terms are not presented as visible keywords", () => {
+  const result = makeResult();
+  result.lexical.terms[0]!.visibility = "unverifiable";
+  result.lexical.terms[0]!.semantic_support = null;
+  const report = buildScannerReportViewModel(result, application(result));
+  assert.equal(report.keywords.visible.some((item) => item.id === result.lexical.terms[0]!.id), false);
+});
+
 test("compact list metadata and full detail produce the same fit badge", () => {
   const result = makeResult();
   const detail = application(result);

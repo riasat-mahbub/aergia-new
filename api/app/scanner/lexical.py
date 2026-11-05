@@ -9,6 +9,7 @@ from collections.abc import Sequence
 
 from app.scanner.extraction import CandidateTextSegment, candidate_facing_segments
 from app.scanner.matching import CVTextField, flatten_cv_text
+from app.scanner.skills import find_skill
 from app.scanner.requirements import (
     AllExpression,
     AnyExpression,
@@ -33,7 +34,7 @@ _DASHES = str.maketrans({char: "-" for char in "‐‑‒–—―−﹘﹣－"}
 _BOUNDARY_CHARS = r"\w"
 _PREFERRED_CUE_RE = re.compile(
     r"\b(?:preferred|preferably|nice\s+to\s+have|good\s+to\s+have|a\s+plus|bonus|"
-    r"desirable|advantageous|beneficial|optional|asset)\b",
+    r"desirable|advantageous|beneficial|optional|(?:is|be|considered)\s+(?:an?\s+)?asset)\b",
     re.I,
 )
 _REQUIRED_CUE_RE = re.compile(
@@ -165,9 +166,11 @@ def _term_inventory(segments: Sequence[CandidateTextSegment]) -> list[dict[str, 
         selected_ranges: list[tuple[int, int]] = []
         for alias, canonical in candidates:
             for match in re.finditer(
-                rf"(?<![{_BOUNDARY_CHARS}]){re.escape(alias.casefold())}(?![{_BOUNDARY_CHARS}])",
+                rf"(?<![\w+#]){re.escape(alias.casefold())}(?![\w+#])",
                 folded,
             ):
+                if canonical in {"c", "r", "go"} and find_skill(segment.text, canonical) is None:
+                    continue
                 key = _custom_id(canonical) if canonical not in TAXONOMY else canonical
                 if any(
                     match.start() < previous_end and match.end() > previous_start

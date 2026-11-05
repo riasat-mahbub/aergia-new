@@ -19,6 +19,7 @@ from app.scanner.scoring import (
 )
 from app.scanner.service import LEXICAL_VERSION, MATCHER_VERSION, fingerprint_scan_inputs
 from app.scanner.results import SemanticScoreSummary
+from app.scanner.semantic_evidence import configured_shadow_judge, shadow_version
 
 
 class ScannerFreshness(TypedDict):
@@ -53,6 +54,7 @@ _VERSION_REASON_NAMES = (
     ("pdf_score_version", "pdf_score_version_changed"),
     ("classification_warning_version", "classification_warning_version_changed"),
     ("ats_guidance_version", "ats_guidance_version_changed"),
+    ("semantic_shadow_version", "semantic_shadow_version_changed"),
 )
 
 
@@ -124,6 +126,7 @@ def scanner_result_freshness(
         "pdf_score_version": PDF_SCORE_VERSION,
         "classification_warning_version": CLASSIFICATION_WARNING_VERSION,
         "ats_guidance_version": ATS_GUIDANCE_VERSION,
+        "semantic_shadow_version": shadow_version(configured_shadow_judge()),
     }
     if extractor_version is not None:
         expected_versions["extractor_version"] = extractor_version
@@ -131,6 +134,10 @@ def scanner_result_freshness(
     for name, reason in _VERSION_REASON_NAMES:
         expected = expected_versions.get(name)
         if expected is not None and versions.get(name) != expected:
+            if name == "semantic_shadow_version" and expected == "off" and versions.get(name) is None:
+                # Older results have no diagnostic branch; disabled shadow
+                # inference does not change their scored interpretation.
+                continue
             # Pre-ATS scanner-v1 rows predate the guidance branch. They remain
             # readable and are refreshed by the explicit ATS backfill, while
             # results that already carry the branch are checked normally.
