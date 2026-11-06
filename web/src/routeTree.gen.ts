@@ -22,6 +22,7 @@ import { Route as AuthenticatedWorkspaceLibraryRouteImport } from './routes/_aut
 import { Route as AuthenticatedWorkspaceSettingsRouteImport } from './routes/_authenticated/_workspace/settings'
 import { Route as AuthenticatedBuilderIndexRouteImport } from './routes/_authenticated/builder/index'
 import { Route as AuthenticatedBuilderIdRouteImport } from './routes/_authenticated/builder/$id'
+import { Route as AgentFitSessionIdRouteImport } from './routes/agent/fit/$sessionId'
 import { Route as AgentTailorSessionIdRouteImport } from './routes/agent/tailor/$sessionId'
 import { Route as AuthenticatedWorkspaceApplicationsIndexRouteImport } from './routes/_authenticated/_workspace/applications/index'
 import { Route as AuthenticatedWorkspaceApplicationsIdRouteImport } from './routes/_authenticated/_workspace/applications/$id'
@@ -97,6 +98,11 @@ const AuthenticatedBuilderIdRoute = AuthenticatedBuilderIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => AuthenticatedBuilderRouteRoute,
 } as any)
+const AgentFitSessionIdRoute = AgentFitSessionIdRouteImport.update({
+  id: '/agent/fit/$sessionId',
+  path: '/agent/fit/$sessionId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AgentTailorSessionIdRoute = AgentTailorSessionIdRouteImport.update({
   id: '/agent/tailor/$sessionId',
   path: '/agent/tailor/$sessionId',
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/library': typeof AuthenticatedWorkspaceLibraryRoute
   '/settings': typeof AuthenticatedWorkspaceSettingsRoute
   '/builder/$id': typeof AuthenticatedBuilderIdRoute
+  '/agent/fit/$sessionId': typeof AgentFitSessionIdRoute
   '/agent/tailor/$sessionId': typeof AgentTailorSessionIdRoute
   '/builder/': typeof AuthenticatedBuilderIndexRoute
   '/applications/$id': typeof AuthenticatedWorkspaceApplicationsIdRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/library': typeof AuthenticatedWorkspaceLibraryRoute
   '/settings': typeof AuthenticatedWorkspaceSettingsRoute
   '/builder/$id': typeof AuthenticatedBuilderIdRoute
+  '/agent/fit/$sessionId': typeof AgentFitSessionIdRoute
   '/agent/tailor/$sessionId': typeof AgentTailorSessionIdRoute
   '/builder': typeof AuthenticatedBuilderIndexRoute
   '/applications/$id': typeof AuthenticatedWorkspaceApplicationsIdRoute
@@ -159,6 +167,7 @@ export interface FileRoutesById {
   '/_authenticated/_workspace/library': typeof AuthenticatedWorkspaceLibraryRoute
   '/_authenticated/_workspace/settings': typeof AuthenticatedWorkspaceSettingsRoute
   '/_authenticated/builder/$id': typeof AuthenticatedBuilderIdRoute
+  '/agent/fit/$sessionId': typeof AgentFitSessionIdRoute
   '/agent/tailor/$sessionId': typeof AgentTailorSessionIdRoute
   '/_authenticated/builder/': typeof AuthenticatedBuilderIndexRoute
   '/_authenticated/_workspace/applications/$id': typeof AuthenticatedWorkspaceApplicationsIdRoute
@@ -177,6 +186,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/settings'
     | '/builder/$id'
+    | '/agent/fit/$sessionId'
     | '/agent/tailor/$sessionId'
     | '/builder/'
     | '/applications/$id'
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/settings'
     | '/builder/$id'
+    | '/agent/fit/$sessionId'
     | '/agent/tailor/$sessionId'
     | '/builder'
     | '/applications/$id'
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/_authenticated/_workspace/library'
     | '/_authenticated/_workspace/settings'
     | '/_authenticated/builder/$id'
+    | '/agent/fit/$sessionId'
     | '/agent/tailor/$sessionId'
     | '/_authenticated/builder/'
     | '/_authenticated/_workspace/applications/$id'
@@ -220,6 +232,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  AgentFitSessionIdRoute: typeof AgentFitSessionIdRoute
   AgentTailorSessionIdRoute: typeof AgentTailorSessionIdRoute
 }
 
@@ -315,6 +328,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/builder/$id'
       preLoaderRoute: typeof AuthenticatedBuilderIdRouteImport
       parentRoute: typeof AuthenticatedBuilderRouteRoute
+    }
+    '/agent/fit/$sessionId': {
+      id: '/agent/fit/$sessionId'
+      path: '/agent/fit/$sessionId'
+      fullPath: '/agent/fit/$sessionId'
+      preLoaderRoute: typeof AgentFitSessionIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/agent/tailor/$sessionId': {
       id: '/agent/tailor/$sessionId'
@@ -416,6 +436,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  AgentFitSessionIdRoute: AgentFitSessionIdRoute,
   AgentTailorSessionIdRoute: AgentTailorSessionIdRoute,
 }
 export const routeTree = rootRouteImport

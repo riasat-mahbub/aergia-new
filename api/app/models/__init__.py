@@ -9,6 +9,7 @@ from app.models.tailoring_evaluation import TailoringEvaluationRecord
 from app.models.tailoring_preview_reservation import TailoringPreviewReservation
 from app.models.tailoring_replacement_reservation import TailoringReplacementReservation
 from app.models.tailoring_provider import TailoringOAuthAttempt, TailoringProviderConnection
+from app.models.hybrid_fit import HybridFitSession
 
 __all__ = [
     "User",
@@ -25,4 +26,5 @@ __all__ = [
     "TailoringReplacementReservation",
     "TailoringOAuthAttempt",
     "TailoringProviderConnection",
+    "HybridFitSession",
 ]

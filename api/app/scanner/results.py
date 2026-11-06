@@ -40,6 +40,7 @@ class EvidenceMethod(StrEnum):
     DERIVED_STRUCTURED_CALCULATION = "derived_structured_calculation"
     SEMANTIC_RULE = "semantic_rule"
     HUMAN_ANNOTATION = "human_annotation"
+    AGENT_ANNOTATION = "agent_annotation"
 
 
 class EvidenceStrength(StrEnum):

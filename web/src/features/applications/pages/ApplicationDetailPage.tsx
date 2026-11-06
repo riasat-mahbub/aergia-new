@@ -74,6 +74,9 @@ export default function ApplicationDetailPage({ applicationId }: ApplicationDeta
   }, [fetch, fetchCVs, id]);
 
   const linkedCV = useLinkedCv(application?.cv_id);
+  const hybridFitInputRevision = application
+    ? `${application.updated_at}:${application.cv_id ?? "no-cv"}:${linkedCV?.revision ?? "cv-loading"}:${linkedCV?.updated_at ?? ""}`
+    : "application-loading";
 
   const [scannerAnalysisOpen, setScannerAnalysisOpen] = useState(false);
   const sections = useMemo(() => sectionTypes(linkedCV), [linkedCV]);
@@ -167,6 +170,7 @@ export default function ApplicationDetailPage({ applicationId }: ApplicationDeta
         onOpenAnalysis={() => setScannerAnalysisOpen(true)}
         onCloseAnalysis={() => setScannerAnalysisOpen(false)}
         onTailor={handleTailorFromScanner}
+        hybridFitInputRevision={hybridFitInputRevision}
       />
 
       <ApplicationCvPanel

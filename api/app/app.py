@@ -26,6 +26,7 @@ from app.routes.templates import router as templates_router
 from app.routes.render import router as render_router
 from app.routes.imports import router as imports_router
 from app.routes.tailoring import router as tailoring_router
+from app.routes.hybrid_fit import router as hybrid_fit_router
 from app.services.renderer._pdf_runtime import close_browser as _close_browser
 
 settings = get_settings()
@@ -35,6 +36,7 @@ OPENAPI_TAGS = [
     {"name": "auth", "description": "Session and account authentication."},
     {"name": "cvs", "description": "CV documents and export operations."},
     {"name": "applications", "description": "Job applications and relevance analysis."},
+    {"name": "hybrid-fit", "description": "Optional manual hybrid job-fit assessments."},
     {"name": "profile", "description": "The signed-in user's profile."},
     {"name": "library", "description": "Reusable CV library entries."},
     {"name": "assets", "description": "Uploaded profile assets."},
@@ -55,6 +57,7 @@ REQUEST_BODY_LIMITS = {
     # Complete candidates include all sections plus mutable customization
     # data; keep a bounded but useful envelope for whole-document generation.
     "/api/v1/tailoring/submit": 2 * 1024 * 1024,
+    "/api/v1/hybrid-fit/submit": 1 * 1024 * 1024,
     "/api/v1/tailoring/preview": 2 * 1024 * 1024,
 }
 
@@ -208,6 +211,7 @@ app.include_router(templates_router, prefix="/api/v1/templates", tags=["template
 app.include_router(render_router, prefix="/api/v1", tags=["render"])
 app.include_router(imports_router, prefix="/api/v1", tags=["imports"])
 app.include_router(tailoring_router, prefix="/api/v1", tags=["tailoring"])
+app.include_router(hybrid_fit_router, prefix="/api/v1", tags=["hybrid-fit"])
 
 
 @app.exception_handler(RequestValidationError)
