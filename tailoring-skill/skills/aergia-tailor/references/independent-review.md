@@ -20,6 +20,11 @@ advisory, not a factual judgment of the candidate's qualifications.
 
 ## What to inspect
 
+- Proofread the visible prose for spelling, grammar, missing or joined words,
+  duplicated phrases, and inconsistent names or terminology. Flag summaries
+  that unnecessarily describe a strength demonstrated elsewhere in the PDF
+  as something still to learn. Recommend specific existing-content edits;
+  do not infer factual errors that would require access to the dossier.
 - Check whether a recruiter can scan the document quickly: clear headings,
   hierarchy, role or project names, organizations, dates, links, and distinct
   contributions should be easy to locate. Consider whether separate

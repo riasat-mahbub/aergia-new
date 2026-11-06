@@ -1,4 +1,5 @@
 from uuid import uuid4
+import asyncio
 
 import pytest
 
@@ -207,3 +208,69 @@ async def test_scanner_endpoint_persists_new_result_separately_from_legacy_relev
         json={"cv_id": cv_id},
     )
     assert duplicate_link.status_code == 409
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("change", ["cv", "job", "link", "notes"])
+async def test_scan_cannot_overwrite_newer_inputs(client, monkeypatch, change):
+    headers = await _auth_headers(client)
+    monkeypatch.setattr(application_service_module, "ScannerService", lambda: ScannerService(extractor=_FixtureExtractor()))
+    monkeypatch.setattr(application_routes_module, "configured_extractor_version", lambda: "gliner2.5-structured-v16")
+    cv = await client.post("/api/v1/cvs", headers=headers, json={
+        "title": "Concurrent CV", "sections": [{
+            "id": "work", "type": "experience", "title": "Experience", "data": [
+                {"id": "job", "position": "Developer", "description": "Built Python APIs."},
+            ],
+        }],
+    })
+    assert cv.status_code == 201
+    cv_id = cv.json()["id"]
+    created = await client.post("/api/v1/applications", headers=headers, json={
+        "company": "Concurrent Labs", "role": "Developer", "cv_id": cv_id,
+        "job_description": "Requirements\nExperience with Python.",
+    })
+    assert created.status_code == 201
+    application_id = created.json()["id"]
+    entered, resume = asyncio.Event(), asyncio.Event()
+    linked = await client.patch(f"/api/v1/applications/{application_id}", headers=headers, json={"cv_id": cv_id})
+    assert linked.status_code == 200 and linked.json()["cv_id"] == cv_id
+
+    async def paused_pdf(self, template_id, sections, customizations):
+        if not entered.is_set():
+            entered.set()
+            await resume.wait()
+        raise PDFUnavailableError("test render skipped")
+
+    monkeypatch.setattr(pdf_service_module.PDFService, "render_payload", paused_pdf)
+    request = asyncio.create_task(client.post(f"/api/v1/applications/{application_id}/scan", headers=headers))
+    try:
+        await asyncio.wait_for(entered.wait(), timeout=10)
+        if change == "cv":
+            edited = await client.patch(f"/api/v1/cvs/{cv_id}", headers=headers, json={
+                "sections": [{"id": "work", "type": "experience", "title": "Experience", "data": [
+                    {"id": "job", "position": "Developer", "description": "Built Docker services."},
+                ]}],
+            })
+        elif change == "job":
+            edited = await client.patch(f"/api/v1/applications/{application_id}", headers=headers, json={
+                "job_description": "Requirements\nExperience with Docker.",
+            })
+        elif change == "link":
+            edited = await client.patch(f"/api/v1/applications/{application_id}", headers=headers, json={"cv_id": None})
+        else:
+            edited = await client.patch(f"/api/v1/applications/{application_id}", headers=headers, json={"notes": "Keep this newer note"})
+        assert edited.status_code == 200
+    finally:
+        resume.set()
+    response = await asyncio.wait_for(request, timeout=10)
+    assert response.status_code == 200
+    body = response.json()
+    if change == "notes":
+        assert body["scanner_status"] == "current"
+        assert body["scanner_result"] is not None
+        assert body["notes"] == "Keep this newer note"
+    else:
+        assert body["scanner_result"] is None
+        assert body["scanner_status"] != "current"
+    persisted = await client.get(f"/api/v1/applications/{application_id}", headers=headers)
+    assert persisted.json()["scanner_result"] == body["scanner_result"]

@@ -70,3 +70,4 @@ export type {
   ScannerRequirement,
   ScannerRequirementEvaluation,
 } from "./types";
+export { useAutomaticScanner } from "./hooks/useAutomaticScanner";

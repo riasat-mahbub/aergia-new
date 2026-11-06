@@ -79,6 +79,7 @@ await build({
         contents: `
           import ScannerAnalysisDrawer from ${JSON.stringify(join(webRoot, "src/features/applications/components/ScannerAnalysisDrawer.tsx"))};
           import ScannerJobFitBadge from ${JSON.stringify(join(webRoot, "src/features/applications/components/ScannerJobFitBadge.tsx"))};
+          export { useAutomaticScanner } from ${JSON.stringify(join(webRoot, "src/features/applications/hooks/useAutomaticScanner.ts"))};
           export const createApplication = async () => ({});
           export const deleteApplication = async () => {};
           export const getApplication = (id) => window.__builderMock.getApplication(id);
@@ -340,6 +341,11 @@ MOCK_BOOTSTRAP = r"""
       saved.customizations = clone(data.customizations ?? current.customizations);
       if (data.template_id) saved.template_id = data.template_id;
       serverCvs.set(id, saved);
+      for (const [applicationId, application] of applications) {
+        if (application.cv_id === id) applications.set(applicationId, {
+          ...application, scanner_result: null, scanner_status: "needs_rescan", updated_at: String(saved.revision),
+        });
+      }
       const context = contexts.get(id);
       if (context) {
         context.draft_review.state = "needs_reevaluation";
@@ -556,11 +562,29 @@ async def main():
             await page.get_by_role("button", name="Analyze CV").click()
             ordinary_drawer = page.get_by_role("dialog")
             await ordinary_drawer.get_by_role("heading", name="Synthetic Company — Engineer").wait_for()
-            await ordinary_drawer.get_by_role("button", name="Analyze CV").click()
             await page.wait_for_function("window.__builderMock.calls.scans.includes('application-linked')")
             await ordinary_drawer.get_by_text("94%", exact=True).wait_for()
             await ordinary_drawer.get_by_role("button", name="Close resume analysis").click()
-            print("PASS ordinary linked CV keeps its scanner badge, drawer, and scan action", flush=True)
+            scans_before_save = await page.evaluate("window.__builderMock.calls.scans.length")
+            await page.get_by_role("button", name="Edit CV", exact=True).click()
+            await page.get_by_role("button", name="Save", exact=True).click()
+            await page.wait_for_function("window.__builderMock.calls.scans.length > " + str(scans_before_save))
+            await page.get_by_role("button", name="Job Fit 94%", exact=True).wait_for()
+            print("PASS ordinary linked CV analyzes automatically on open and after save, preserving its scanner drawer", flush=True)
+
+            # Owner draft refresh uses its frozen session, never the source
+            # application's scanner, and waits until edits have been saved.
+            await navigate(page, "draft-pending", "application-wrong")
+            scans_before_draft_save = await page.evaluate("window.__builderMock.calls.scans.length")
+            reviews_before_draft_save = await page.evaluate("window.__builderMock.calls.reevaluations.length")
+            await page.get_by_role("button", name="Edit CV", exact=True).click()
+            await page.wait_for_timeout(1_200)
+            assert await page.evaluate("window.__builderMock.calls.reevaluations.length") == reviews_before_draft_save
+            await page.get_by_role("button", name="Save", exact=True).click()
+            await page.wait_for_function("window.__builderMock.calls.reevaluations.length > " + str(reviews_before_draft_save))
+            await page.get_by_text("Review current for saved draft.").wait_for()
+            assert await page.evaluate("window.__builderMock.calls.scans.length") == scans_before_draft_save
+            print("PASS a saved owner draft refreshes automatically against its own frozen session; unsaved edits do not trigger a scan", flush=True)
 
             late_context = await page.evaluate("window.__builderMock.defer('context', 'context-late')")
             await navigate(page, "context-late")

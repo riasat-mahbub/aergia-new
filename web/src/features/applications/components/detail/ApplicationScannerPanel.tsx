@@ -5,6 +5,7 @@ import type { Application } from "../../types";
 import ScannerAnalysisDrawer from "../ScannerAnalysisDrawer";
 import ScannerJobFitBadge from "../ScannerJobFitBadge";
 import { buildScannerReportViewModel, scannerStatusLabel } from "../../domain/scannerReport";
+import { useAutomaticScanner } from "../../hooks/useAutomaticScanner";
 
 interface ApplicationScannerPanelProps {
   application: Application;
@@ -51,6 +52,8 @@ export default function ApplicationScannerPanel({
       setIsScanning(false);
     }
   };
+
+  useAutomaticScanner({ application, onScan: handleScan, enabled: !isLinkingCV });
 
   const handleCVChange = async (cvId: string) => {
     setIsLinkingCV(true);
@@ -99,7 +102,7 @@ export default function ApplicationScannerPanel({
         {linkError && <p role="alert" className="mt-2 text-sm text-app-danger">{linkError}</p>}
         {error && <p role="alert" className="mt-3 rounded-md bg-app-danger-soft px-3 py-2 text-sm text-app-danger">{error}</p>}
         {!application.cv_id && <p className="mt-3 text-sm text-app-ink-2">Link a CV to this application before running the scanner.</p>}
-        {(scannerStatus === "needs_rescan" || scannerStatus === "stale") && <p className="mt-3 text-sm text-app-warning">This analysis is out of date because the CV, job, or scanner contract changed. Analyze again to refresh it.</p>}
+        {(scannerStatus === "needs_rescan" || scannerStatus === "stale") && <p className="mt-3 text-sm text-app-warning">This analysis is out of date. It refreshes automatically after saved changes.{error ? " Use Analyze CV to retry." : ""}</p>}
         {report && (
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg bg-app-primary-soft px-3 py-3"><p className="text-xs text-app-ink-3">Job Fit</p><p className="mt-1 text-xl font-semibold text-app-ink">{report.score.jobFit === null ? "—" : `${Math.round(report.score.jobFit * 100)}%`}</p></div>

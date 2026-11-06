@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 
 import BuilderHeader from "./components/BuilderHeader";
 import BuilderWorkspace from "./components/BuilderWorkspace";
-import { ScannerAnalysisDrawer } from "@/features/applications";
+import { ScannerAnalysisDrawer, useAutomaticScanner } from "@/features/applications";
 import type { ScannerAnalysisContext } from "@/features/applications";
 import { fetchCV } from "@/features/cvs";
 import type { CVDetail } from "@/features/cvs";
@@ -230,6 +230,19 @@ export default function BuilderPage({ cvId, applicationId }: BuilderPageProps) {
       if (pageActionResourceRef.current === active) active.draftActionInFlight = false;
     }
   }, [applyPendingDraftReview, id, pendingDraftContext, refreshApplicationAnalysis, resourceKey, saveForTailoringReview, syncSavedDocument]);
+
+  useAutomaticScanner({
+    application: pendingDraftContext && draftReview?.state !== "unavailable" ? {
+      id: `draft:${pendingDraftContext.session_id}`,
+      cv_id: pendingDraftContext.draft_cv_id,
+      updated_at: String(currentCV?.revision ?? draftReview?.cv_revision),
+      scanner_status: draftReview?.state === "current" && draftReview.cv_revision === currentCV?.revision
+        ? "current" : "needs_rescan",
+    } : null,
+    onScan: reevaluateDraft,
+    enabled: isLoaded && currentCV?.id === id && !hasUnsavedChanges && !isSaving
+      && !saveError && !draftContextRefreshFailed && !draftActionCurrent.working && !draftActionCurrent.error,
+  });
 
   const retryDraftContextRefresh = useCallback(async () => {
     await refreshApplicationAnalysis();

@@ -14,6 +14,7 @@ import logging
 import re
 import threading
 import unicodedata
+from collections import OrderedDict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from enum import StrEnum
@@ -1211,6 +1212,7 @@ class GlinerRuntime:
         self._model_lock = threading.Lock()
         self._inference_lock = threading.Lock()
         self.last_inference_path = "short"
+        self._span_cache: OrderedDict[tuple, tuple[tuple[_RawSpan, ...], str]] = OrderedDict()
 
     def load(self) -> EntityModel:
         if self._model is not None:
@@ -1241,6 +1243,12 @@ class GlinerRuntime:
         if not source.strip():
             raise GlinerRuntimeError("Unable to run GLiNER entity extraction")
         with self._inference_lock:
+            cache_key = (source, tuple(sorted(labels.items())), self.model_name, self.revision, self.chunk_size, self.chunk_overlap)
+            cached = self._span_cache.get(cache_key)
+            if cached is not None:
+                self._span_cache.move_to_end(cache_key)
+                spans, self.last_inference_path = cached
+                return spans
             model = self.load()
             try:
                 word_count = _word_count(source)
@@ -1294,7 +1302,11 @@ class GlinerRuntime:
             except Exception as exc:
                 logger.exception("gliner2_entity_extraction_failed", extra={"model": self.model_name})
                 raise GlinerRuntimeError("Unable to run GLiNER entity extraction") from exc
-            return tuple(spans)
+            result = tuple(spans)
+            self._span_cache[cache_key] = (result, self.last_inference_path)
+            if len(self._span_cache) > 64:
+                self._span_cache.popitem(last=False)
+            return result
 
 
 class Gliner2RequirementExtractor:

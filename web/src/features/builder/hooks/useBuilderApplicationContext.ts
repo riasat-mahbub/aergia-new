@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { getApplication, scanApplication } from "@/features/applications";
+import { getApplication, scanApplication, useAutomaticScanner } from "@/features/applications";
 import type { Application } from "@/features/applications";
 import {
   getTailoringDraftContext,
@@ -267,8 +267,8 @@ export function useBuilderApplicationContext({
     if (!linkedApplication) return;
     setScannerState({ resourceKey, refreshing: false, error: false });
     try {
-      // Saving a linked CV invalidates its scanner result. Refresh application
-      // state without automatically starting another scan.
+      // Load the saved input state. The automatic scanner debounces refreshes
+      // outside the save queue, so scanning cannot delay or fail a CV save.
       const refreshed = await getApplication(linkedApplication.id);
       if (!isCurrentResource(resourceKey, generation)) return;
       if (applicationMatchesCv(refreshed, cvId)) {
@@ -352,6 +352,11 @@ export function useBuilderApplicationContext({
   const currentScannerState = scannerState.resourceKey === resourceKey
     ? scannerState
     : { resourceKey, refreshing: false, error: false };
+
+  useAutomaticScanner({
+    application: currentState.kind === "ordinary" ? currentState.applicationContext : null,
+    onScan: runScanner,
+  });
 
   return {
     applicationContext: currentState.applicationContext,

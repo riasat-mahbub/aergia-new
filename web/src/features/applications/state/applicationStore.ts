@@ -136,18 +136,19 @@ export const useApplicationStore = create<ApplicationState>((set) => ({
   },
 
   scan: async (id) => {
-    set({ isSaving: true });
-    try {
-      const application = await applicationApi.scanApplication(id);
-      set((state) => ({
-        applications: replaceApplication(state.applications, application),
-        currentApplication: state.currentApplication?.id === id ? application : state.currentApplication,
-        isSaving: false,
-      }));
-      return application;
-    } catch (error) {
-      set({ isSaving: false });
-      throw error;
-    }
+    // Background analysis has its own progress UI. It must not block job edits
+    // or clear the saving state of an unrelated update in progress.
+    const application = await applicationApi.scanApplication(id);
+    set((state) => {
+      const newer = (existing: Application | null | undefined) => Boolean(existing
+        && Date.parse(existing.updated_at) > Date.parse(application.updated_at));
+      const listed = state.applications.find((item) => item.id === id);
+      return {
+        applications: newer(listed) ? state.applications : replaceApplication(state.applications, application),
+        currentApplication: state.currentApplication?.id === id && !newer(state.currentApplication)
+          ? application : state.currentApplication,
+      };
+    });
+    return application;
   },
 }));

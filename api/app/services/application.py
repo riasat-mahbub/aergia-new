@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from copy import deepcopy
 from datetime import datetime, timezone
 from typing import Any
 
@@ -18,7 +19,7 @@ from app.models.tailoring_replacement_reservation import (
     TailoringReplacementReservation,
 )
 from app.models.tailoring_session import TailoringSession
-from app.scanner.service import ScannerService
+from app.scanner.service import ScannerService, canonicalize_scanner_cv
 from app.http_schemas.application import (
     ApplicationCreate,
     ApplicationStatus,
@@ -335,6 +336,11 @@ class ApplicationService:
         cv = await self.cv_service.get_cv(application.cv_id, user_id)
         if cv is None:
             raise ValueError("Application's linked CV is unavailable")
+        cv_id, cv_revision = cv.id, cv.revision
+        job_description = application.job_description
+        # Freeze the same input for rendering and matching while other requests
+        # may save a newer CV or change the application's job/CV link.
+        snapshot = deepcopy(canonicalize_scanner_cv(cv))
         pdf_bytes: bytes | None = None
         render_manifest = None
         template_data = await self.cv_service.get_template_data(cv.template_id)
@@ -342,24 +348,44 @@ class ApplicationService:
             render_manifest = template_data.get("manifest")
         try:
             pdf_bytes = await self.pdf_service.render_payload(
-                cv.template_id,
-                cv.sections or [],
-                cv.customizations or {},
+                snapshot["template_id"],
+                snapshot["sections"],
+                snapshot["customizations"],
             )
         except Exception as exc:  # noqa: BLE001 - other scanner branches remain useful without a PDF
             logger.info("scanner_pdf_render_unavailable", extra={"exception_type": type(exc).__name__})
         result = await asyncio.to_thread(
             self.scanner_service.scan,
-            application.job_description,
-            cv,
+            job_description,
+            snapshot,
             pdf_bytes=pdf_bytes,
             render_manifest=render_manifest,
         )
-        application.scanner_result = result.model_dump(mode="json")
-        application.scanner_rescan_required = False
-        application.updated_at = datetime.now(timezone.utc)
+        # Publish only if the saved document and job still match this scan.
+        # An older scan must never clear a newer edit's invalidation flag.
+        await self.db.execute(
+            update(Application)
+            .where(
+                Application.id == application_id,
+                Application.user_id == user_id,
+                Application.cv_id == cv_id,
+                Application.job_description == job_description,
+                select(CV.id).where(
+                    CV.id == cv_id,
+                    CV.user_id == user_id,
+                    CV.revision == cv_revision,
+                    CV.is_active.is_(True),
+                ).exists(),
+            )
+            .values(
+                scanner_result=result.model_dump(mode="json"),
+                scanner_rescan_required=False,
+                updated_at=datetime.now(timezone.utc),
+            )
+            .execution_options(synchronize_session=False)
+        )
         await self.db.flush()
-        return application
+        return await self.get_application(application_id, user_id)
 
     async def _recompute(self, application: Application, user_id: str) -> None:
         requirements = extract_requirements(application.role, application.job_description)

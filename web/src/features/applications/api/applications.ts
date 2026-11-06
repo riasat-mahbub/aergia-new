@@ -34,7 +34,23 @@ export async function recomputeApplicationRelevance(id: string): Promise<Applica
   return data;
 }
 
-export async function scanApplication(id: string): Promise<Application> {
-  const { data } = await client.post(`/applications/${id}/scan`);
-  return data;
+const pendingScans = new Map<string, Promise<Application>>();
+
+export function scanApplication(id: string): Promise<Application> {
+  const pending = pendingScans.get(id);
+  if (pending) return pending;
+  const request = (async () => {
+    let { data } = await client.post<Application>(`/applications/${id}/scan`);
+    // The server discards a scan overtaken by a save or job/CV-link change.
+    // Follow it once with the latest saved snapshot, sharing that work across
+    // the builder and application view. Continued edits remain visibly stale.
+    if (data.cv_id && (data.scanner_status === "stale" || data.scanner_status === "needs_rescan" || data.scanner_status === "not_scanned")) {
+      ({ data } = await client.post<Application>(`/applications/${id}/scan`));
+    }
+    return data;
+  })();
+  pendingScans.set(id, request);
+  const clear = () => { pendingScans.delete(id); };
+  void request.then(clear, clear);
+  return request;
 }

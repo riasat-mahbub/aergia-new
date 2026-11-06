@@ -37,6 +37,12 @@ transferable skills, or intent.
   attribution intact. Do not invent results, metrics, tools, credentials, or
   anecdotes, and do not add a fixed number of bullets or metrics to meet a
   quota.
+- Broaden domain-specific work into relevant, transferable capabilities when
+  the inference is reasonable; a capability need not appear verbatim in the
+  dossier. State those strengths confidently and retain concrete examples
+  that make the connection credible. For example, explaining research
+  findings can demonstrate clear communication. Preserve the actual role,
+  tools, work, and results when broadening its framing.
 - Avoid generic praise, inflated language, and conclusions that merely repeat
   the evidence. Phrases such as “results-driven professional” or “proven track
   record” rarely say what this candidate did.
@@ -46,3 +52,22 @@ transferable skills, or intent.
   artificially irregular.
 - Preserve distinctive candidate phrasing when it is clear and useful. Edit
   weak wording without replacing it with generic corporate language.
+
+## Proofread the complete CV before selection
+
+Read the whole candidate as prose, including text reused from the dossier or
+an earlier CV. Check spelling, grammar, punctuation, missing or joined words,
+duplicated phrases, and consistent names, dates, and technical terms. Fix
+obvious defects rather than assuming source wording is ready to submit.
+
+Within the bounded factual correction, reconcile contradictory claims using
+the frozen evidence; do not guess a tool, database, or result to make entries
+agree. Check that the summary does not describe an established strength as
+something the candidate still needs to learn, or replace useful examples with
+broad claims that could describe almost any applicant. Preserve defensible
+transferable framing during these corrections.
+
+Inspect the selected PDF's visible prose for broken words, dropped text, and
+awkward wrapping. Correct the candidate and render again after any text edit;
+proofreading uses the existing review budget and does not require a filler
+edit, separate report, or additional preview when the wording is already sound.

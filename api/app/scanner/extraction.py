@@ -14,6 +14,7 @@ import threading
 import unicodedata
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
+from functools import lru_cache
 from typing import Any, Protocol
 
 from app.scanner.requirements import (
@@ -2958,6 +2959,17 @@ def extract_requirements_from_entities(
     )
 
 
+@lru_cache(maxsize=64)
+def _cached_provider_extraction(provider: object, source: str, version: str) -> RequirementExtraction:
+    """Reuse the job interpretation across saves and scanner instances.
+
+    Provider identity and its model/normalizer version fence the cache. Raised
+    extraction failures are not cached, so a later scan can recover.
+    """
+    spans = provider.extract_raw_spans(source)  # type: ignore[attr-defined]
+    return extract_requirements_from_entities(source, spans, extractor_version=version)
+
+
 class ScannerRequirementExtractor:
     """New scanner extraction contract over the shared lazy GLiNER runtime."""
 
@@ -2989,14 +3001,19 @@ class ScannerRequirementExtractor:
         extract_raw = getattr(provider, "extract_raw_spans", None)
         if not callable(extract_raw):
             raise RequirementExtractionError("The configured GLiNER provider cannot return raw entity spans")
-        spans = extract_raw(source)
         provider_version = configured_scanner_extractor_version(
             provider,
             contract_version=self.extractor_version,
         )
         if provider_version is None:
             provider_version = self.extractor_version
-        return extract_requirements_from_entities(source, spans, extractor_version=provider_version)
+        try:
+            hash(provider)
+        except TypeError:
+            # Custom providers need not implement a stable hash identity.
+            spans = extract_raw(source)
+            return extract_requirements_from_entities(source, spans, extractor_version=provider_version)
+        return _cached_provider_extraction(provider, source, provider_version).model_copy(deep=True)
 
 
 __all__ = [

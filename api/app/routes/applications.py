@@ -171,7 +171,7 @@ async def recompute_application_relevance(
 
 
 @router.post("/{application_id}/scan", response_model=ApplicationResponse)
-@limiter.limit("5/minute")
+@limiter.limit("30/minute")
 async def scan_application(
     request: Request,
     response: Response,

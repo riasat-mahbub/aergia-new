@@ -10,6 +10,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
 from difflib import SequenceMatcher
+from functools import lru_cache
 
 from app.scanner.aggregation import evaluate_requirement as aggregate_requirement
 from app.scanner.constraint_matching import duration_source_is_allowed, evaluate_numeric_threshold
@@ -1514,7 +1515,7 @@ def _evidence_strength(
     return EvidenceStrength.STRONG_RELATED_EVIDENCE
 
 
-def _evidence_for_leaf(
+def _uncached_evidence_for_leaf(
     leaf: RequirementLeaf,
     fields: Sequence[CVTextField],
     as_of: date,
@@ -1669,6 +1670,43 @@ def _evidence_for_leaf(
             results[0] = results[0].model_copy(
                 update={"constraints": [*results[0].constraints, *missing_constraints]}
             )
+    return results
+
+
+@lru_cache(maxsize=4_096)
+def _cached_group_evidence(
+    leaf_json: str,
+    fields: tuple[CVTextField, ...],
+    as_of: date,
+    skill_identity: bool,
+) -> tuple[Evidence, ...]:
+    """Reuse pure matching for an unchanged AST entry, including negative hits.
+
+    Field provenance is part of the key: moving an entry cannot reuse citations
+    pointing at its old position. The bounded cache is private process memory.
+    """
+    leaf = RequirementLeaf.model_validate_json(leaf_json)
+    return tuple(_uncached_evidence_for_leaf(leaf, fields, as_of, skill_identity=skill_identity))
+
+
+def _evidence_for_leaf(
+    leaf: RequirementLeaf,
+    fields: Sequence[CVTextField],
+    as_of: date,
+    *,
+    skill_identity: bool = False,
+) -> list[Evidence]:
+    # Degrees, experience durations, eligibility and other constraints can
+    # depend on several entries. Reevaluate them over the complete snapshot.
+    if leaf.constraints:
+        return _uncached_evidence_for_leaf(leaf, fields, as_of, skill_identity=skill_identity)
+    leaf_json = leaf.model_dump_json()
+    results: list[Evidence] = []
+    for group in _field_groups(fields):
+        for cached in _cached_group_evidence(leaf_json, tuple(group), as_of, skill_identity):
+            result = cached.model_copy(deep=True)
+            result.id = f"ev-{leaf.id}-{len(results) + 1:03d}"
+            results.append(result)
     return results
 
 
