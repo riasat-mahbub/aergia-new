@@ -116,6 +116,7 @@ def _raise_service_error(exc: Exception) -> HTTPException:
 @limiter.limit("10/minute")
 async def create_hybrid_fit_session(
     request: Request,
+    response: Response,
     application_id: str,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
@@ -137,6 +138,7 @@ async def create_hybrid_fit_session(
 @limiter.limit("30/minute")
 async def get_application_hybrid_fit_status(
     request: Request,
+    response: Response,
     application_id: str,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
@@ -154,6 +156,7 @@ async def get_application_hybrid_fit_status(
 @limiter.limit("30/minute")
 async def get_hybrid_fit_session_status(
     request: Request,
+    response: Response,
     session_id: str,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
@@ -168,6 +171,7 @@ async def get_hybrid_fit_session_status(
 @limiter.limit("10/minute")
 async def exchange_hybrid_fit_code(
     request: Request,
+    response: Response,
     data: HybridFitCodeExchange,
     db: AsyncSession = Depends(get_db),
 ):
@@ -181,6 +185,7 @@ async def exchange_hybrid_fit_code(
 @limiter.limit("30/minute")
 async def get_hybrid_fit_context(
     request: Request,
+    response: Response,
     authorization: str | None = Header(default=None, alias="Authorization"),
     db: AsyncSession = Depends(get_db),
 ):
@@ -194,6 +199,7 @@ async def get_hybrid_fit_context(
 @limiter.limit("10/minute")
 async def submit_hybrid_fit_report(
     request: Request,
+    response: Response,
     data: HybridFitSubmitRequest,
     authorization: str | None = Header(default=None, alias="Authorization"),
     db: AsyncSession = Depends(get_db),

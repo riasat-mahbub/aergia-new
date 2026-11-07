@@ -79,8 +79,8 @@ export default function HybridFitPanel({
   }, [applicationId]);
 
   useEffect(() => {
-    setStatus(null);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- mark the previous saved input result unavailable while its replacement is loading
+    setStatus(null);
     setLoading(true);
     void refreshStatus();
   }, [inputRevision, refreshStatus]);

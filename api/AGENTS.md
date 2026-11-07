@@ -45,6 +45,10 @@ Playwright singleton in `services/renderer/_pdf_runtime.py`.
   ordered and update it when adding a router.
 - Auth uses secure cookies, CSRF checks, bcrypt, JWT rotation, and slowapi
   limits. Do not log passwords, tokens, API keys, or tailoring capabilities.
+- Every rate-limited handler that returns JSON must accept a `response: Response`
+  parameter so SlowAPI can attach its `X-RateLimit-*` headers. Handlers that
+  return an explicit `Response` object, such as a file or binary download, do
+  not need that JSON response parameter.
 - Production rejects the default secret and unsafe token settings.
 
 ## Commands

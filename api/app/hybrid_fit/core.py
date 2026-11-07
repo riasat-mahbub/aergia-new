@@ -41,7 +41,6 @@ from app.scanner.results import (
     EvidenceStatus,
     EvidenceStrength,
     ExpressionEvaluation,
-    RequirementEvaluation,
     SemanticAnalysis,
     ScoreStatus,
 )
@@ -1066,7 +1065,7 @@ def _validate_assessments(
         extra = sorted(set(by_id) - set(expected))
         raise HybridFitError(f"Every reconciled leaf needs exactly one assessment (missing={missing}, extra={extra}).")
 
-    fields = _current_fields(context)
+    _current_fields(context)
     normalized: dict[str, LeafAssessment] = {}
     all_citations: list[CVLocation] = []
     for leaf_id, assessment in by_id.items():
