@@ -1,0 +1,1328 @@
+{
+  "version": "scanner2-corpus-v1",
+  "kind": "benefit_sweep_tasks",
+  "source": "indicator-sweep-v1",
+  "count": 220,
+  "items": [
+    {
+      "id": "jd-0001-18",
+      "sentence": "The successful applicant will be eligible for hybrid work (combination of in-person work on campus and remote work from within Nova Scotia) as agreed by all parties based on operational requirements and university guidelines.",
+      "current_family": "eligibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0001-35",
+      "sentence": "Our total compensation package includes a defined benefit pension plan, health and dental plans, a health spending account, an employee and family assistance program and a tuition assistance program.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0003-20",
+      "sentence": "Base pay is part of a total compensation package that may include monthly stipends for health, wellness and tech spending, and benefits (including 100% subsidized medical coverage, dental and vision for you and your dependents).",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0003-23",
+      "sentence": "CAN base pay range per year: CAD $133,000 - $183,000",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0003-30",
+      "sentence": "We’re extremely proud to offer competitive benefits that are anchored to our core value of people come first.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0003-31",
+      "sentence": "Some key highlights of our benefits package include:",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0003-33",
+      "sentence": "Flexible Spending Wallets - generous stipends for spending on Technology, Food, various Lifestyle needs, and family forming expenses",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0003-34",
+      "sentence": "Time off - competitive vacation and holiday schedules allowing you to take time off to rest and recharge",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0006-42",
+      "sentence": "For work arrangements that are ‘Hybrid’, successful candidates must be based in Canada and report to a set Bell office for a minimum of 3 days a week.",
+      "current_family": "eligibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0006-47",
+      "sentence": "As part of our team, you’ll enjoy a comprehensive compensation package that includes a competitive salary and a wide range of benefits to support the well-being of you and your family.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0006-48",
+      "sentence": "As soon as you join us, you'll be eligible for medical, dental, vision and mental health benefits that you can tailor to your specific needs.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0007-25",
+      "sentence": "Hybrid role based in Toronto, ON, or Sunnyvale CA",
+      "current_family": "eligibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0008-11",
+      "sentence": "While we are an experienced team that can provide constant guidance and mentorship, we value engineers who can scope and solve difficult technical challenges.",
+      "current_family": "behavioral",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0008-19",
+      "sentence": "Ability to work on-site at our Toronto office (hybrid schedule)",
+      "current_family": "eligibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0008-25",
+      "sentence": "The salary range for this role is CA$121,000 - CA$126,000.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0008-30",
+      "sentence": "🦷 Health, vision & dental coverage",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0008-32",
+      "sentence": "🚍 Commuter benefit",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0009-51",
+      "sentence": "BMO Financial Group’s total compensation package will vary based on the pay type of the position and may include performance-based incentives, discretionary bonuses, as well as other perks and rewards.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0009-52",
+      "sentence": "BMO also offers health insurance, tuition reimbursement, accident and life insurance, and retirement savings plans.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0009-53",
+      "sentence": "To view more details of our benefits, please visit: https://jobs.bmo.com/global/en/Total-Rewards",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0010-13",
+      "sentence": "Step in wherever the team needs help - we're a small, flexible team where no task is beneath anyone and the best solution wins regardless of who proposes it",
+      "current_family": "responsibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0010-27",
+      "sentence": "Competitive compensation and equity",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0010-29",
+      "sentence": "Comprehensive health plan and PTO",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0010-31",
+      "sentence": "Real mentorship - you'll write code that ships to production, not tickets that sit in a backlog",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0010-33",
+      "sentence": "Base salary range: For this role, candidates can expect a base salary range, described in the posting.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0011-24",
+      "sentence": "Remote work",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0011-26",
+      "sentence": "Eligible for benefits after 3 months",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0012-02",
+      "sentence": "We’re on a mission to modernize insurance, making it simpler, more accessible, and customer-first.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0012-03",
+      "sentence": "The insurance industry is a $1T market that’s remained largely untouched by the digital revolution, and PolicyMe is here to change that.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0012-04",
+      "sentence": "As a remote-first, Toronto-based startup with big ambitions, we’re building the future of insurance in Canada and beyond.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0012-05",
+      "sentence": "We're building a groundbreaking new product line that will transform the insurance broker experience through AI and machine learning.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0012-30",
+      "sentence": "Generous PTO - 20 vacation days",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0012-31",
+      "sentence": "A comprehensive benefits plan with premiums paid in full by PolicyMe",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0012-34",
+      "sentence": "Option to work from home or our Toronto-based office (bonus: we cover the costs to bring all our employees in-person twice a year for experiential socials!)",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0012-35",
+      "sentence": "Access to stock options based on performance",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0012-38",
+      "sentence": "At PolicyMe, we are Canada’s leading digital insurance solution, offering straightforward and affordable financial protection for families from coast to coast.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0012-39",
+      "sentence": "Our product suite includes Life Insurance, Critical Illness Insurance, and Health & Dental Insurance, all tailored to Canadians' evolving needs.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0012-40",
+      "sentence": "We also offer B2B2C solutions, partnering with organizations to provide seamless digital insurance options.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0012-41",
+      "sentence": "Founded by a team of insurance experts and technology entrepreneurs, PolicyMe is committed to making insurance simpler and more accessible.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0012-42",
+      "sentence": "Since our launch in 2018, we have grown exponentially, selling over $10 billion in insurance coverage to Canadians.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0013-03",
+      "sentence": "Our compensation policies and practices have been designed to allow colleagues to progress through the salary range over time as they progress in their role.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0013-04",
+      "sentence": "The base pay actually offered may vary based upon the candidate's skills and experience, job-related knowledge, geographic location, and other specific business and organizational needs.",
+      "current_family": "benefit",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0013-42",
+      "sentence": "Our Total Rewards package reflects the investments we make in our colleagues to help them and their families achieve their financial, physical, and mental well-being goals.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0013-43",
+      "sentence": "Total Rewards at TD includes a base salary, variable compensation, and several other key plans such as health and well-being benefits, savings and retirement programs, paid time off, banking benefits and discounts, career development, and reward and recognition programs.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0013-46",
+      "sentence": "Through regular development conversations, training programs, and a competitive benefits plan, we’re committed to providing the support our colleagues need to thrive both at work and at home.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0014-01",
+      "sentence": "Transforming the insurance industry is ambitious, we know.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0014-23",
+      "sentence": "Mentorship from experienced engineers committed to your growth.",
+      "current_family": "benefit",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0014-31",
+      "sentence": "We thrive on the benefits of our different experiences and celebrate the uniqueness our teammates bring to work with them every day.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0014-33",
+      "sentence": "A comprehensive benefits and compensation package that centers our teammates and helps them to bring their best to work every day:",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0014-37",
+      "sentence": "Depending on the role, team members may also be eligible to participate in additional compensation plans such as bonus and commission.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0014-46",
+      "sentence": "#LI-Hybrid OR #LI-Remote",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0015-02",
+      "sentence": "For 30 years, we’ve been on a mission to change banking for good.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0015-29",
+      "sentence": "By that, we mean that you, as a member of one of our great Agile teams will be responsible for the design, coding, testing and delivery of solutions that benefit our customers and Canadians in general.",
+      "current_family": "responsibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0015-54",
+      "sentence": "Take ownership of your own potential: As you begin your career, you’ll define your own path by gaining exposure across the business, learning new skills, and having access to tools and mentorship to understand your potential.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0015-56",
+      "sentence": "We support a hybrid model – with 3 days in the office per week – that gives room for both collaboration and personal commitments.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0015-57",
+      "sentence": "Benefits built for your life: We take a holistic approach to well-being, providing support for you and those who are most important to you.",
+      "current_family": "benefit",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0015-58",
+      "sentence": "This includes: full coverage for spouses, domestic partners and dependents, a one-time Work From Home allowance to build your comfortable workspace, up to $3,000 in mental health coverage and up to $5,000 in annual tuition subsidies.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0015-62",
+      "sentence": "This role is also eligible to earn performance based incentive compensation, which may include cash bonus(es).",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0016-37",
+      "sentence": "You can find more information about Yelp's five star benefits here!",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0017-03",
+      "sentence": "The Engineering team builds systems that power Affirm’s mission.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0017-24",
+      "sentence": "Base pay is part of a total compensation package that may include equity rewards, monthly stipends for health, wellness and tech spending, and benefits (including 100% subsidized medical coverage, dental and vision for you and your dependents.)",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0017-25",
+      "sentence": "CAN base pay range per year:  101,000 - 151,000 CAD",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0017-33",
+      "sentence": "Benefits designed for you",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0017-34",
+      "sentence": "Our benefits reflect our commitment to care, transparency, and flexibility.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0017-38",
+      "sentence": "Time off to recharge: Flexible time off and generous holiday calendars help you rest when you need to.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-05",
+      "sentence": "EvenUp is on a mission to close the justice gap using technology and AI.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-30",
+      "sentence": "Bonus: experience with React/Typescript and experience in AI, legal tech, and social impact projects.",
+      "current_family": "technical_skill",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0018-31",
+      "sentence": "As part of our total rewards package, we offer attractive benefits and perks to our employees, including:",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-32",
+      "sentence": "Choice of medical, dental, and vision insurance plans for you and your family.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-33",
+      "sentence": "Additional insurance coverage options for life, accident, or critical illness.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-34",
+      "sentence": "Flexible paid time off, sick leave, short-term and long-term disability.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-35",
+      "sentence": "10 US observed holidays, and Canadian statutory holidays by province.",
+      "current_family": "benefit",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-37",
+      "sentence": "401(k) for US-based employees and RRSP for Canada-based employees.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-41",
+      "sentence": "(Please note the above benefits & perks are for full-time employees)",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-55",
+      "sentence": "Medical insurance",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-56",
+      "sentence": "Dental insurance",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-57",
+      "sentence": "Vision insurance",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-58",
+      "sentence": "Life insurance",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-59",
+      "sentence": "Accident insurance",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-60",
+      "sentence": "Critical illness insurance",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-61",
+      "sentence": "Flexible paid time off",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-65",
+      "sentence": "US observed holidays",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-66",
+      "sentence": "Canadian statutory holidays",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0018-69",
+      "sentence": "RRSP",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0019-04",
+      "sentence": "Yelp’s mission of connecting people with great local businesses requires the use of cutting-edge Machine Learning (ML) and Artificial Intelligence (AI) to scale across a vast and diverse base of users and businesses spanning various geographical locations.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0019-31",
+      "sentence": "You can find more information about Yelp's five star benefits here!",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0020-15",
+      "sentence": "We are headquartered in Bedford Nova Scotia with international offices in Scotland and the United States.",
+      "current_family": "eligibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0020-18",
+      "sentence": "VTScada, is used globally and probably already touches your life by supporting many mission-critical systems.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0020-29",
+      "sentence": "Trihedral offers competitive salaries and benefits, offices with doors overlooking the Bedford Basin and prides itself in treating staff, customers and suppliers the way we wish to be treated.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0021-25",
+      "sentence": "Compensation and benefits",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0021-26",
+      "sentence": "The salary range for this role is $75,000 - 90,000 CAD.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0021-27",
+      "sentence": "ReelData AI also offers group benefits, an RRSP matching program, a health and wellness allowance, and an office equipment allowance.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0022-19",
+      "sentence": "But because this is mission-critical software, humans still own quality, judgment, and what ships.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0023-16",
+      "sentence": "At Amazon, you'll grow into the high-impact engineer you know you can be, supported by a culture of learning and mentorship.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0023-51",
+      "sentence": "The base salary range for this position is listed below.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0023-54",
+      "sentence": "Amazon offers comprehensive benefits including health insurance (medical, dental, vision, prescription, basic life & AD&D insurance), Registered Retirement Savings Plan (RRSP), Deferred Profit Sharing Plan (DPSP), paid time off, and other resources to improve health and well-being.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0025-07",
+      "sentence": "This is an amazing opportunity for you to join a mission-driven high-growth company.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0025-22",
+      "sentence": "The base salary range for this full-time position is $90,000 to $92,000 CAD + benefits.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0025-33",
+      "sentence": "Our mission is to create innovative products that will make a real, positive difference for learners and educators and we're looking for passionate, mission-minded people to join us in achieving this goal.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0026-46",
+      "sentence": "Direct mentorship from a senior strategist building production AI systems.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0026-49",
+      "sentence": "Room to grow into a full-stack automation / AI engineering role as the function scales.",
+      "current_family": "benefit",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0026-56",
+      "sentence": "Dental care",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0026-57",
+      "sentence": "Disability insurance",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0026-59",
+      "sentence": "Life insurance",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0026-61",
+      "sentence": "RRSP match",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0027-03",
+      "sentence": "With 650+ employees across Canada, the US, Australia, and Brazil, we’re united by a shared mission and a strong culture of transparency, growth, and human connection.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0027-26",
+      "sentence": "Here, you’ll feel safe to share your ideas and career goals, and be supported to achieve them through mentorship, career mobility, and a promote-from-within philosophy.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0027-30",
+      "sentence": "At AlayaCare, our hybrid model includes set in-office collaboration days, and it is expected that team members are present in the office on those days to foster connection, innovation, and teamwork.",
+      "current_family": "eligibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0028-16",
+      "sentence": "We have the technologies to keep your inner fires burning, and benefits that can help you sustain a better lifestyle.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0028-43",
+      "sentence": "#LI-Hybrid #LI-DP1",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0029-30",
+      "sentence": "Competitive salary and benefits package.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0029-32",
+      "sentence": "Career advancement, mentorship, and professional development opportunities.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0030-45",
+      "sentence": "A competitive rewards package that includes a base salary, a performance bonus, company matching programs on pension and profit sharing, paid vacation, personal & sick days, medical, vision, and dental and much more",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0031-49",
+      "sentence": "We offer a competitive package to help with your individual needs and goals.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0031-51",
+      "sentence": "The salary range for this position is",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0031-53",
+      "sentence": "Short-Term Variable Compensation Plan: Your pay also includes the opportunity for an annual bonus.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0031-54",
+      "sentence": "Actual bonus payouts are based on performance of the business against the unit’s objectives, individual performance, and the individual bonus target.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0031-56",
+      "sentence": "Ericsson offers excellent health benefits including the choice of 3 medical and dental plan options that allow an employee to select the level of coverage that suits their needs.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0031-58",
+      "sentence": "We invest in both your short and long-term financial wellbeing.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0031-59",
+      "sentence": "Ericsson’s Group Retirement & Savings Program offers an automatic 2% company contribution into the Pension Plan.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0031-60",
+      "sentence": "Ericsson also offers a 50% match of employee’s contribution into the Registered Retirement Savings Plan, up to 8% of the employee’s contribution (maximum of 4% match).",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0031-62",
+      "sentence": "Employees will also basic life insurance and basic accidental death and dismemberment coverage at two-times annual base pay at no cost, as well as short-term disability coverage.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0031-65",
+      "sentence": "New employees are provided a minimum of 18 days of accrued vacation, at least 3personal days, minimum 10 holidays, 1 volunteer day, and sick days.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0031-66",
+      "sentence": "Please note paid time off is pro-rated based on the employee’s start date.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0031-68",
+      "sentence": "Ericsson offers many other company-paid benefits such as financial wellness programs, educational assistance, matching gifts, wellness account, and recognition programs.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0032-17",
+      "sentence": "Attractive equity packages, highly competitive salary, and bonus.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0032-18",
+      "sentence": "Comprehensive dental coverage and group benefit plan",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0033-45",
+      "sentence": "Comprehensive health coverage, generous PTO, and flexible work options",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0033-51",
+      "sentence": "Base salary for this position: $ 73,100 - $105,380 CAD plus annual bonus.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0034-32",
+      "sentence": "Bonus: APIs, integrations, enterprise systems, CI/CD pipelines, cloud platforms, or modern DevOps practices",
+      "current_family": "technical_skill",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0034-45",
+      "sentence": "A flexible, inclusive workplace where you can be your authentic self",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0034-48",
+      "sentence": "Mentorship and collaboration with experienced engineering teams",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0034-49",
+      "sentence": "A flexible group insurance program starting on your first day of work to meet your needs and those of your family",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0034-52",
+      "sentence": "The Base Pay range is for the primary location for which the job is posted.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0034-54",
+      "sentence": "In addition to Base Pay, eligible Sun Life employees participate in various incentive plans, payment under which is discretionary and subject to individual and company performance.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0034-57",
+      "sentence": "A diverse workforce with wide perspectives and creative ideas benefits our Clients, the communities where we operate and all of us as colleagues.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0034-60",
+      "sentence": "We are proud to be a hybrid organization that offers our employees the choice and flexibility to work from both the office and virtually based on the needs of the business, our Clients and you.",
+      "current_family": "benefit",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0036-02",
+      "sentence": "Our mission is to give small businesses the confidence to think big.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0036-21",
+      "sentence": "Bonus: exposure to REST APIs, Git workflows, or basic automation/scripting outside of Python.",
+      "current_family": "technical_skill",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0036-28",
+      "sentence": "Excellent Health, HSA, Dental, Vision, Matching 401K, Life/AD&D/STD/LTD, Tuition Reimbursement, Pet Insurance, and generous PTO.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0036-30",
+      "sentence": "Mentorship, new challenges, and real career growth.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0037-55",
+      "sentence": "We work hard to offer holistic benefits packages, provide flexible work arrangements, cultivate a workforce culture that allows employees to grow personally and professionally, and deliver competitive salaries to our team members.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0037-56",
+      "sentence": "Employees scheduled to work 30 or more hours per week are eligible for benefits.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0037-57",
+      "sentence": "This position qualifies for the following benefits package:  comprehensive medical, vision, dental, and life, AD&D, short-term and long-term disability insurance, sleep care management, RRSP, Employee Stock Purchase Plan (ESPP), Employee Assistance Program (EAP), and tuition assistance.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0037-58",
+      "sentence": "Employees receive Flexible Time Off (FTO), 11 paid holidays plus 3 floating days and are eligible for 14 weeks of primary caregiver or two weeks of secondary caregiver leave when welcoming new family members.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0038-01",
+      "sentence": "Quora’s mission is to grow the world's collective intelligence.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0038-10",
+      "sentence": "Machine Learning is central to Quora's mission of growing the world's collective intelligence.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0038-24",
+      "sentence": "https://quoraengineering.quora.com/Building-a-Service-Mesh-in-a-Hybrid-Environment",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0038-44",
+      "sentence": "Passion for Quora's mission and goals",
+      "current_family": "behavioral",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0038-49",
+      "sentence": "Quora offers a wide range of benefits including medical/dental/vision coverage, equity refreshers, remote work reimbursement, paid time off, employee assistance programs, and more.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0038-50",
+      "sentence": "Benefits are country-specific and may vary.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0038-52",
+      "sentence": "US candidates only: For US based applicants, the salary range is $97,600 - $139,000 USD + equity + benefits.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0038-53",
+      "sentence": "Canada candidates only: For Toronto and Vancouver based applicants, the salary range is $125,320 - $142,783 CAD + equity + benefits.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0038-54",
+      "sentence": "For all other locations in Canada, the salary range is $116,965 - $133,264 CAD + equity + benefits.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0038-55",
+      "sentence": "In equity-eligible countries, we currently also offer a flexible equity program where a portion of equity compensation may be taken as cash.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0039-04",
+      "sentence": "We provide complete end-to-end solutions to improve sustainable fish farming and better understand and preserve our marine and freshwater habitats.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0039-18",
+      "sentence": "Work with marine biology and ocean engineering stakeholders to ensure outputs support fish well-being, operational excellence, and scientific validity",
+      "current_family": "responsibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0039-34",
+      "sentence": "Paid time off and holidays",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0039-36",
+      "sentence": "Employer-paid medical, dental, vision",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0039-37",
+      "sentence": "Hybrid schedule option available (must be located in HRM and available to be onsite weekly)",
+      "current_family": "eligibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0040-36",
+      "sentence": "Thales may offer additional benefits and other compensation, depending on circumstances not related to an applicant’s status protected by local, state, or federal law.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0041-02",
+      "sentence": "We’re on a mission to modernize insurance, making it simpler, more accessible, and customer-first.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0041-03",
+      "sentence": "The insurance industry is a $1T market that’s remained largely untouched by the digital revolution, and PolicyMe is here to change that.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0041-04",
+      "sentence": "As a remote-first, Toronto-based startup with big ambitions, we’re building the future of insurance in Canada and beyond.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0041-05",
+      "sentence": "We're building a groundbreaking new product line that will transform the insurance broker experience through AI and machine learning.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0041-30",
+      "sentence": "Generous PTO - 20 vacation days",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0041-31",
+      "sentence": "A comprehensive benefits plan with premiums paid in full by PolicyMe",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0041-34",
+      "sentence": "Option to work from home or our Toronto-based office (bonus: we cover the costs to bring all our employees in-person twice a year for experiential socials!)",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0041-35",
+      "sentence": "Access to stock options based on performance",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0041-38",
+      "sentence": "At PolicyMe, we are Canada’s leading digital insurance solution, offering straightforward and affordable financial protection for families from coast to coast.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0041-39",
+      "sentence": "Our product suite includes Life Insurance, Critical Illness Insurance, and Health & Dental Insurance, all tailored to Canadians' evolving needs.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0041-40",
+      "sentence": "We also offer B2B2C solutions, partnering with organizations to provide seamless digital insurance options.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0041-41",
+      "sentence": "Founded by a team of insurance experts and technology entrepreneurs, PolicyMe is committed to making insurance simpler and more accessible.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0041-42",
+      "sentence": "Since our launch in 2018, we have grown exponentially, selling over $10 billion in insurance coverage to Canadians.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0042-07",
+      "sentence": "Participate in incident response activities under mentorship.",
+      "current_family": "responsibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0042-36",
+      "sentence": "The Canada base salary range for this position is $70,000 -$80,000 and fulltime benefits.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0043-18",
+      "sentence": "You’re flexible to work our banking centre hours which may include evenings and weekends.",
+      "current_family": "behavioral",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0043-19",
+      "sentence": "To help deliver a great client experience, you’re flexible to work at multiple banking centres within a reasonable travel distance.",
+      "current_family": "eligibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0043-53",
+      "sentence": "We work to recognize you in meaningful, personalized ways including a competitive salary, incentive pay, banking benefits, a benefits program*, defined benefit pension plan*, an employee share purchase plan, a vacation offering, wellbeing support, and MomentMakers, our social, points-based recognition program.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0043-60",
+      "sentence": "We seek applicants with a wide range of abilities and we provide an accessible candidate experience.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0044-18",
+      "sentence": "Bonus (not required): exposure to Docker or cloud platforms",
+      "current_family": "technical_skill",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0045-03",
+      "sentence": "commercial and SMB organizations, as well as the entire Canadian market, we help organizations turn ambition into real‑world outcomes.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0045-09",
+      "sentence": "Softchoice is on a mission to help our clients unleash the power of AI and cloud-native software.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0045-40",
+      "sentence": "A reasonable estimate of the current base pay range for this position in Canada is $91,200 to $114,000, annually + % as target incentives.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0045-43",
+      "sentence": "Softchoice offers a comprehensive and competitive benefit plan to all full-time employees, which includes:",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0045-44",
+      "sentence": "Financial Benefits: RRSP/DPSP Retirement Savings Plan with Company Matching, Life and Disability Insurance",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0045-45",
+      "sentence": "Paid Time Off: Vacation and Sick Leave, Holidays, Parental Leave, Volunteer Days, Bereavement Leave",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0045-50",
+      "sentence": "At Softchoice, we offer opportunities to a diverse group including those with a variety of workplace experiences and backgrounds.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0045-57",
+      "sentence": "Competitive Benefits: Benefit from competitive perks that start on day one",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0046-04",
+      "sentence": "In turn, we offer an award-winning environment that fosters a people-first culture with a high priority on your personal and professional growth.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0046-32",
+      "sentence": "Salary range for this role is between $84,000 and $128,000.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0046-47",
+      "sentence": "We provide comprehensive benefits from day one, and a flexible personal time off policy.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0046-48",
+      "sentence": "We’re committed to supporting your overall wellbeing and provide reimbursement for wellness initiatives that fit your lifestyle.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0046-55",
+      "sentence": "Our model is a blended approach designed to support the flexible needs of our people, the firm and our clients.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0047-50",
+      "sentence": "We provide a range of benefits, training and education support, and flexible working arrangements to help you achieve success in your career while balancing personal needs.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0047-51",
+      "sentence": "Ask us about specific benefits in your location.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0048-41",
+      "sentence": "We provide the platform, catalog and execution features that help teams deliver resilient agents and flows to customers.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0049-32",
+      "sentence": "Strong experience in LLM patterns like RAG, Vector DB, Hybrid Search, Agent development, Agentic workflows, prompt engineering, etc.",
+      "current_family": "technical_skill",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0049-45",
+      "sentence": "ZS is committed to a Flexible and Connected way of working.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0049-53",
+      "sentence": "We offer a comprehensive total rewards package that supports your health and well‑being, financial future, time away, and professional development.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0049-56",
+      "sentence": "We are committed to giving our employees a flexible and connected way of working.",
+      "current_family": "benefit",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0049-57",
+      "sentence": "A flexible and connected ZS allows us to combine work from home and on-site presence at clients/ZS offices for the majority of our week.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0050-33",
+      "sentence": "A comprehensive Total Rewards Program including bonuses and flexible benefits, competitive compensation, commissions, and stock where applicable",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0050-38",
+      "sentence": "Flexible work/life balance options",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0050-44",
+      "sentence": "Note: Applications will be accepted until 11:59 PM on the day prior to the application deadline date above",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0050-52",
+      "sentence": "Find out how we use our passion and drive to enhance the well-being of our clients and communities at jobs.rbc.com.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0051-47",
+      "sentence": "#TechInnovation #LI-hybrid",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0051-50",
+      "sentence": "For work arrangements that are ‘Hybrid’, successful candidates must be based in Canada and report to a set Bell office for a minimum of 3 days a week.",
+      "current_family": "eligibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0051-55",
+      "sentence": "As part of our team, you’ll enjoy a comprehensive compensation package that includes a competitive salary and a wide range of benefits to support the well-being of you and your family.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0051-56",
+      "sentence": "As soon as you join us, you'll be eligible for medical, dental, vision and mental health benefits that you can tailor to your specific needs.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0052-33",
+      "sentence": "A comprehensive Total Rewards Program including bonuses and flexible benefits, competitive compensation, commissions, and stock where applicable",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0052-38",
+      "sentence": "Flexible work/life balance options",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0052-44",
+      "sentence": "Note: Applications will be accepted until 11:59 PM on the day prior to the application deadline date above",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0052-52",
+      "sentence": "Find out how we use our passion and drive to enhance the well-being of our clients and communities at jobs.rbc.com.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0053-20",
+      "sentence": "Continuously learn about relevant emerging technologies or practices and foster the growth of the organization through mentorship, tech talks, and other means",
+      "current_family": "responsibility",
+      "current_facing": true
+    },
+    {
+      "id": "jd-0054-40",
+      "sentence": "Our Total Rewards program is designed to help you grow your career, support your well-being and keep you meaningfully connected:",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0054-41",
+      "sentence": "Flexibility: A hybrid work model and flexible vacation offers agility to meet the needs of our global business and workforce, allowing us to inspire the best from our people.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0054-43",
+      "sentence": "Health & Wellness support: Competitive healthcare and wellness benefits that care for both body and mind including Medical, Dental, Vision, Health Care Spending Account, Employee Assistance Program, access to 24/7 virtual healthcare and/or consultation services for you and your family — all available from your first day.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0054-44",
+      "sentence": "Future-focused: Retirement planning assistance with company matching.",
+      "current_family": "other",
+      "current_facing": false
+    },
+    {
+      "id": "jd-0054-45",
+      "sentence": "Career development: Access to learning programs, mentorship, stretch projects, and internal mobility to keep you moving forward.",
+      "current_family": "other",
+      "current_facing": false
+    }
+  ]
+}
