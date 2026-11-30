@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import html
 import importlib.util
 import json
@@ -217,3 +218,190 @@ def test_page_escapes_html(tmp_path: Path) -> None:
 
     assert "<b>x</b>" not in page
     assert "&lt;b&gt;x&lt;/b&gt;" in page
+
+
+# SHA-256 of the sample-mode page produced by the pre-extensions generator for
+# the fixture above.  The corrections work is additive, so this snapshot must
+# never move.
+EXPECTED_SAMPLE_SHA256 = "705ef720cd755603b142ad0cf40a4281fc2ca5d569c4af29a7ea514bffa99cb6"
+
+
+def _build_corrections_fixture(tmp_path: Path) -> str:
+    text = "Intro paragraph. We offer Docker training today. Outro paragraph."
+    sentence = "We offer Docker training today."
+    sentence_start = text.index(sentence)
+    sentence_end = sentence_start + len(sentence)
+    concept_start = text.index("Docker")
+    concept_span = {
+        "text": "Docker",
+        "start": concept_start,
+        "end": concept_start + len("Docker"),
+    }
+
+    correction_ids = [f"jd-0001-{index:02d}" for index in range(1, 16)]
+    train_ids = correction_ids[:-1]
+    eval_id = correction_ids[-1]
+
+    sweep_labels = [
+        {
+            "id": "jd-0038-52",
+            "candidate_facing": False,
+            "importance": "unknown",
+            "family": "benefit",
+            "confidence": 0.55,
+        },
+        {
+            "id": "jd-0055-01",
+            "candidate_facing": False,
+            "importance": "unknown",
+            "family": "benefit",
+            "confidence": 0.9,
+        },
+        {
+            "id": "jd-0007-25",
+            "candidate_facing": True,
+            "importance": "required",
+            "family": "eligibility",
+            "confidence": 0.55,
+        },
+        {
+            "id": "jd-0015-56",
+            "candidate_facing": True,
+            "importance": "required",
+            "family": "eligibility",
+            "confidence": 0.6,
+        },
+        {
+            "id": "jd-0012-02",
+            "candidate_facing": False,
+            "importance": "unknown",
+            "family": "company_info",
+            "confidence": 0.97,
+        },
+        {
+            "id": "jd-0050-44",
+            "candidate_facing": False,
+            "importance": "unknown",
+            "family": "process",
+            "confidence": 0.97,
+        },
+    ]
+    sweep_ids = [entry["id"] for entry in sweep_labels]
+    old_labels = {
+        "jd-0038-52": ("other", False),
+        "jd-0055-01": ("other", False),
+        "jd-0007-25": ("eligibility", True),
+        "jd-0015-56": ("other", False),
+        "jd-0012-02": ("other", False),
+        "jd-0050-44": ("other", False),
+    }
+    sweep_tasks = [
+        {
+            "id": entry["id"],
+            "sentence": sentence,
+            "current_family": old_labels[entry["id"]][0],
+            "current_facing": old_labels[entry["id"]][1],
+        }
+        for entry in sweep_labels
+    ]
+
+    train_labels = [
+        _label(item_id, False, [concept_span]) | {"family": "company_info"}
+        for item_id in train_ids
+    ]
+    train_labels.extend(
+        _label(item_id, False, [concept_span]) | {"family": "other"}
+        for item_id in sweep_ids
+    )
+    train_sentences = [
+        {
+            "id": item_id,
+            "jd_index": 1,
+            "sentence": sentence,
+            "start": sentence_start,
+            "end": sentence_end,
+        }
+        for item_id in train_ids + sweep_ids
+    ]
+    train_texts = [{"jd_index": 1, "text": text}]
+
+    eval_labels = [
+        _label(eval_id, False, [concept_span]) | {"family": "company_info"}
+    ]
+    eval_sentence = "Docker experience is required."
+    eval_sentences = [
+        {
+            "id": eval_id,
+            "jd_index": 9001,
+            "sentence": eval_sentence,
+            "start": 0,
+            "end": len(eval_sentence),
+        }
+    ]
+    eval_texts = [{"jd_index": 9001, "text": eval_sentence}]
+
+    corrections = {
+        "version": "scanner2-corrections-v1",
+        "sentence_labels": [
+            {"id": item_id, "family": "benefit"} for item_id in train_ids
+        ]
+        + [{"id": eval_id, "split": "eval", "family": "benefit"}],
+        "adjudication_pairs": [
+            {"id": "pair-S-1200", "gold_status": "partial"},
+            {"id": "pair-S-1592", "gold_status": "not_evidenced"},
+        ],
+    }
+    corrections_path = tmp_path / "review_corrections.json"
+    corrections_path.write_text(json.dumps(corrections), encoding="utf-8")
+
+    pairs = [
+        _pair("pair-S-1200", "synth", "supported"),
+        _pair("pair-S-1592", "synth", "supported"),
+    ]
+
+    return review.build_corrections(
+        corrections_path=corrections_path,
+        labels_path=_write_envelope(tmp_path / "labels.json", train_labels),
+        sentences_path=_write_envelope(tmp_path / "sentences.json", train_sentences),
+        texts_path=_write_envelope(tmp_path / "texts.json", train_texts),
+        pairs_path=_write_envelope(tmp_path / "pairs.json", pairs),
+        eval_labels_paths=(
+            _write_envelope(tmp_path / "eval_a.json", eval_labels),
+            _write_envelope(tmp_path / "eval_b.json", []),
+        ),
+        eval_sentences_path=_write_envelope(
+            tmp_path / "eval_sentences.json", eval_sentences
+        ),
+        eval_texts_path=_write_envelope(tmp_path / "eval_texts.json", eval_texts),
+        sweep_labels_path=_write_envelope(
+            tmp_path / "sweep_labels.json", sweep_labels
+        ),
+        sweep_tasks_path=_write_envelope(tmp_path / "sweep_tasks.json", sweep_tasks),
+    )
+
+
+def test_corrections_mode_contains_correction(tmp_path: Path) -> None:
+    page = _build_corrections_fixture(tmp_path)
+
+    assert "family: benefit" in page
+    assert "now labeled not candidate-facing/benefit" in page
+    assert "pair-S-1200" in page
+    assert "pair-S-1592" in page
+    assert "corrected to partial" in page
+    assert "corrected to not_evidenced" in page
+    assert "Relabeled other/not candidate-facing->eligibility/candidate-facing" in page
+    assert "Relabeled eligibility/candidate-facing->eligibility/candidate-facing" in page
+
+
+def test_corrections_mode_sections(tmp_path: Path) -> None:
+    page = _build_corrections_fixture(tmp_path)
+
+    assert "<h2>Direct review corrections (15)</h2>" in page
+    assert "<h2>Sweep relabels (sample of 220)</h2>" in page
+    assert "<h2>Recording decisions</h2>" in page
+
+
+def test_sample_mode_unchanged(tmp_path: Path) -> None:
+    page = _build_fixture(tmp_path)
+
+    assert hashlib.sha256(page.encode("utf-8")).hexdigest() == EXPECTED_SAMPLE_SHA256

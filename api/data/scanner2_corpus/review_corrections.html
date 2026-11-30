@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scanner2 corrections review</title>
+<style>
+:root {
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --muted: #6b7280;
+  --text: #111827;
+  --accent: #2563eb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+header.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px 10px;
+  backdrop-filter: blur(6px);
+}
+.header-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+h1 { margin: 0; font-size: 20px; line-height: 1.25; }
+.subtitle { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+.instructions {
+  max-width: 980px;
+  margin: 7px auto 0;
+  color: #4b5563;
+  font-size: 13px;
+}
+main { max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
+section { margin-bottom: 44px; }
+h2 { font-size: 18px; margin: 0 0 4px; }
+.section-note { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px 17px 14px;
+  margin: 13px 0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 9px; }
+.index { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge {
+  display: inline-block;
+  font-size: 11.5px;
+  line-height: 1.6;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  color: #374151;
+}
+.badge.eval-tag { background: #ede9fe; border-color: #c4b5fd; color: #5b21b6; }
+.badge.candidate-facing { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.badge.candidate-not-facing { background: #f9fafb; color: #6b7280; }
+.status-supported { background: #dcfce7; border-color: #86efac; color: #166534; }
+.status-partial { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+.status-conflicting { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+.status-not-evidenced { background: #f3f4f6; border-color: #d1d5db; color: #4b5563; }
+.status-unverifiable { background: #dbeafe; border-color: #93c5fd; color: #1e40af; }
+.jd-context {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-size: 14px;
+}
+strong.sentence { font-weight: 650; background: #fff7ed; }
+mark.concept { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; }
+span.constraint {
+  background: #dbeafe;
+  border-bottom: 2px solid #60a5fa;
+  padding: 0 1px;
+  border-radius: 2px;
+}
+mark.gold-quote { background: #bbf7d0; color: inherit; padding: 0 2px; border-radius: 2px; }
+.hypothesis { margin: 8px 0; font-size: 14px; }
+.evidence {
+  margin: 8px 0;
+  padding: 9px 11px;
+  background: #fafafa;
+  border-left: 3px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.label { font-weight: 650; color: #374151; }
+.decisions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.decision {
+  appearance: none;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  border-radius: 7px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.decision:hover { border-color: #9ca3af; background: #f9fafb; }
+.decision.selected[data-decision="agree"] { background: #16a34a; border-color: #16a34a; color: #fff; }
+.decision.selected[data-decision="disagree"] { background: #dc2626; border-color: #dc2626; color: #fff; }
+.decision.selected[data-decision="unsure"] { background: #d97706; border-color: #d97706; color: #fff; }
+.note-wrap { display: block; margin-top: 10px; font-size: 13px; color: #4b5563; }
+.note-wrap[hidden] { display: none; }
+.note {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 9px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+}
+.export-btn {
+  appearance: none;
+  border: 1px solid #1d4ed8;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 9px 15px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.export-btn:hover { background: #1d4ed8; }
+.bottom-export { text-align: center; margin-top: 10px; }
+.missing { color: #b91c1c; }
+.framing {
+  margin: 8px 0;
+  padding: 8px 11px;
+  background: #eff6ff;
+  border-left: 3px solid #60a5fa;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 550;
+}
+</style>
+</head>
+<body>
+<header class="sticky">
+  <div class="header-inner">
+    <div>
+      <h1>Scanner2 corrections review</h1>
+      <p class="subtitle">15 corrections &middot; 2 pair corrections &middot; 12 of 220 sweep relabels &middot; seed 7</p>
+    </div>
+    <button type="button" class="export-btn" id="export-top">Export decisions</button>
+  </div>
+  <p class="instructions">For each item choose <strong>Agree</strong>, <strong>Disagree</strong>, or <strong>Unsure</strong>. Disagree accepts an optional note. Unanswered items export as &ldquo;skipped&rdquo;. Nothing leaves this page.</p>
+</header>
+<main>
+<section id="direct-corrections">
+  <h2>Direct review corrections (15)</h2>
+  <p class="section-note">Each card restates the corrected label and, for sentence items, the annotated sentence. Judge whether the correction is right.</p>
+  <article class="card" data-item-id="jd-0013-04" data-section="corrections"><div class="card-head"><span class="index">#1</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.85</span></div></div><p class="framing">You flagged this; it is now labeled not candidate-facing/benefit — do you agree with the correction?</p><div class="jd-context"> to progress through the salary range over time as they progress in their role. <strong class="sentence">The base pay actually offered may vary based upon the candidate&#x27;s skills and experience, job-related knowledge, geographic location, and other specific business and organizational needs.</strong>
+
+As a candidate, you are encouraged to ask compensation related questions and h</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0014-23" data-section="corrections"><div class="card-head"><span class="index">#2</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.97</span></div></div><p class="framing">You flagged this; it is now labeled not candidate-facing/benefit — do you agree with the correction?</p><div class="jd-context">oud Platform, Kubernetes, Terraform) and DevOps practices.
+
+What We Offer 
+
+    <strong class="sentence">Mentorship from experienced engineers committed to your growth.</strong>
+    Opportunities to work on impactful projects 
+    Access to modern developme</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0015-57" data-section="corrections"><div class="card-head"><span class="index">#3</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.95</span></div></div><p class="framing">You flagged this; it is now labeled not candidate-facing/benefit — do you agree with the correction?</p><div class="jd-context">er week – that gives room for both collaboration and personal commitments.
+
+    <strong class="sentence">Benefits built for your life: We take a holistic approach to well-being, providing support for you and those who are most important to you.</strong> This includes: full coverage for spouses, domestic partners and dependents, a o</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0018-35" data-section="corrections"><div class="card-head"><span class="index">#4</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.97</span></div></div><p class="framing">You flagged this; it is now labeled not candidate-facing/benefit — do you agree with the correction?</p><div class="jd-context">lness. Flexible paid time off, sick leave, short-term and long-term disability. <strong class="sentence">10 US observed holidays, and Canadian statutory holidays by province.</strong> A home office stipend. 401(k) for US-based employees and RRSP for Canada-based </div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0026-49" data-section="corrections"><div class="card-head"><span class="index">#5</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.93</span></div></div><p class="framing">You flagged this; it is now labeled not candidate-facing/benefit — do you agree with the correction?</p><div class="jd-context">ork ships to dealers, corporate stores, and leadership, not into a backlog.
+    <strong class="sentence">Room to grow into a full-stack automation / AI engineering role as the function scales.</strong>
+
+Closing Statement
+
+BFM is an equal opportunity employer; we value diversity in</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0034-60" data-section="corrections"><div class="card-head"><span class="index">#6</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.65</span></div></div><p class="framing">You flagged this; it is now labeled not candidate-facing/benefit — do you agree with the correction?</p><div class="jd-context">s in an alternative format, may e-mail a request to thebrightside@sunlife.com.
+
+<strong class="sentence">We are proud to be a hybrid organization that offers our employees the choice and flexibility to work from both the office and virtually based on the needs of the business, our Clients and you.</strong>
+
+We may use artificial intelligence to support candidate sourcing, screening, i</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0049-56" data-section="corrections"><div class="card-head"><span class="index">#7</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.85</span></div></div><p class="framing">You flagged this; it is now labeled not candidate-facing/benefit — do you agree with the correction?</p><div class="jd-context">sit ZS Canada office locations | Where we work | ZS.
+
+ 
+
+Hybrid working model:
+
+<strong class="sentence">We are committed to giving our employees a flexible and connected way of working.</strong>  A flexible and connected ZS allows us to combine work from home and on-site pr</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0050-34" data-section="corrections"><div class="card-head"><span class="index">#8</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.90</span></div></div><p class="framing">You flagged this; it is now labeled not candidate-facing/benefit — do you agree with the correction?</p><div class="jd-context">benefits, competitive compensation, commissions, and stock where applicable
+    <strong class="sentence">The ability to shape a platform used by development teams across the entire bank, not just a single team or line of business</strong>
+    Leaders who support your development through coaching and growth opportunit</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0050-43" data-section="corrections"><div class="card-head"><span class="index">#9</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: process</span><span class="badge">relation: none</span><span class="badge">confidence: 0.95</span></div></div><p class="framing">You flagged this; it is now labeled not candidate-facing/process — do you agree with the correction?</p><div class="jd-context">pe:
+Regular
+
+Pay Type:
+Salaried
+
+Posted Date:
+2026-09-21
+
+Application Deadline:
+<strong class="sentence">2026-11-02</strong>
+
+Note: Applications will be accepted until 11:59 PM on the day prior to the app</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0002-33" data-section="corrections"><div class="card-head"><span class="index">#10</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.95</span><span class="badge eval-tag">eval</span></div></div><p class="framing">You flagged this; it is now labeled not candidate-facing/benefit — do you agree with the correction?</p><div class="jd-context"> can be for our clients, colleagues and communities.
+
+Our Total Rewards Package
+<strong class="sentence">Our Total Rewards package reflects the investments we make in our colleagues to help them and their families achieve their financial, physical, and mental well-being goals.</strong> Total Rewards at TD includes a base salary, variable compensation, and several </div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0009-01" data-section="corrections"><div class="card-head"><span class="index">#11</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: company_info</span><span class="badge">relation: none</span><span class="badge">confidence: 0.95</span><span class="badge eval-tag">eval</span></div></div><p class="framing">You flagged this; it is now labeled not candidate-facing/company_info — do you agree with the correction?</p><div class="jd-context"><strong class="sentence">At Genesys, we help organizations create better customer experiences through AI-powered experience orchestration.</strong> Our platform connects people, systems, data and AI to help organizations delive</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0010-04" data-section="corrections"><div class="card-head"><span class="index">#12</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: company_info</span><span class="badge">relation: none</span><span class="badge">confidence: 0.90</span><span class="badge eval-tag">eval</span></div></div><p class="framing">You flagged this; it is now labeled not candidate-facing/company_info — do you agree with the correction?</p><div class="jd-context">trong reputation nationally, being named one of the 50 Best Managed Companies.
+
+<strong class="sentence">Our passion is working with organizations to provide innovative and cost-effective business solutions.</strong> Our consultants offer outstanding technical capabilities, solid business experi</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0007-10" data-section="corrections"><div class="card-head"><span class="index">#13</span><div class="badges"><span class="badge candidate-facing">candidate-facing</span><span class="badge">importance: required</span><span class="badge">family: behavioral</span><span class="badge">relation: none</span><span class="badge">confidence: 0.75</span></div></div><p class="framing">You flagged this; it is now labeled candidate-facing/behavioral — do you agree with the correction?</p><div class="jd-context">tems, distributed infrastructure, or performance-oriented software engineering. <strong class="sentence">Our teams work very closely with hardware, so candidates with experience primarily focused on higher-level application development or AI applica</strong><strong class="sentence"><mark class="concept">tions may be less aligned with the nature of this work.</mark></strong><mark class="concept">
+
+You will ga</mark>in hands-on experience working across multiple layers of a fully in</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0020-15" data-section="corrections"><div class="card-head"><span class="index">#14</span><div class="badges"><span class="badge candidate-facing">candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: eligibility</span><span class="badge">relation: none</span><span class="badge">confidence: 0.60</span></div></div><p class="framing">You flagged this; it is now labeled candidate-facing/eligibility — do you agree with the correction?</p><div class="jd-context">rship in the field of Windows-based industrial monitoring and control software. <strong class="sentence">We are headquartered in Bedford Nova Scotia with international offices in Scotland and the United States.</strong>
+
+Trihedral was founded on the spirit of innovation. What began as an idea for o</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0048-14" data-section="corrections"><div class="card-head"><span class="index">#15</span><div class="badges"><span class="badge candidate-facing">candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: responsibility</span><span class="badge">relation: none</span><span class="badge">confidence: 0.70</span></div></div><p class="framing">You flagged this; it is now labeled candidate-facing/responsibility — do you agree with the correction?</p><div class="jd-context"> (Python) in GitLab&#x27;s Agent Foundations stage, you&#x27;ll go beyond using AI tools. <strong class="sentence">You&#x27;ll help </strong><strong class="sentence"><mark class="concept">build the foundations for GitLab&#x27;s agentic AI experiences</mark></strong><strong class="sentence">: the platform that lets AI agents work across the whole software delivery lifecycle, not just write code.</strong> That covers the reusable building blocks agents and flows are made from as well</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="pair-S-1200" data-section="corrections"><div class="card-head"><span class="index">#16</span><div class="badges"><span class="badge category">category: synth</span><span class="badge status-partial">gold: partial</span></div></div><p class="framing">The verdict was corrected to partial per your review — confirm?</p><p class="hypothesis"><span class="label">Hypothesis:</span> The candidate has demonstrated experience with agile development principles.</p><blockquote class="evidence"><span class="label">Evidence:</span> <mark class="gold-quote">Studied agile development principles in a certification course</mark> but have not worked on a Scrum team.</blockquote><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="pair-S-1592" data-section="corrections"><div class="card-head"><span class="index">#17</span><div class="badges"><span class="badge category">category: synth</span><span class="badge status-not-evidenced">gold: not_evidenced</span></div></div><p class="framing">The verdict was corrected to not_evidenced per your review — confirm?</p><p class="hypothesis"><span class="label">Hypothesis:</span> The candidate has demonstrated experience with DataDog.</p><blockquote class="evidence"><span class="label">Evidence:</span> Skills: DataDog dashboard basics from a two-hour vendor workshop, plus Excel reporting.</blockquote><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article>
+</section>
+<section id="sweep-relabels">
+  <h2>Sweep relabels (sample of 220)</h2>
+  <p class="section-note">Old labels come from the sweep task snapshot; new labels are the current sweep output. Each card shows the annotated sentence and the relabel to confirm.</p>
+  <article class="card" data-item-id="jd-0038-52" data-section="sweep_relabels"><div class="card-head"><span class="index">#1</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.55</span></div></div><p class="framing">Relabeled other/not candidate-facing->benefit/not candidate-facing — agree?</p><div class="jd-context">ng but not limited to experience, location, education, and business needs.
+
+    <strong class="sentence">US candidates only: For US based applicants, the salary range is $97,600 - $139,000 USD + equity + benefits.</strong>
+
+    Canada candidates only: For Toronto and Vancouver based applicants, the sa</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0001-18" data-section="sweep_relabels"><div class="card-head"><span class="index">#2</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.80</span></div></div><p class="framing">Relabeled eligibility/candidate-facing->benefit/not candidate-facing — agree?</p><div class="jd-context">elopment, emerging technologies, and project management best practices.
+
+Note 	
+<strong class="sentence">The successful applicant will be eligible for hybrid work (combination of in-person work on campus and remote work from within Nova Scotia) as agreed by all parties based on operational requirements and university guidelines.</strong>
+Required Qualifications 	
+
+    Undergraduate degree in Computer Science or a re</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0001-35" data-section="sweep_relabels"><div class="card-head"><span class="index">#3</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.97</span></div></div><p class="framing">Relabeled other/not candidate-facing->benefit/not candidate-facing — agree?</p><div class="jd-context">l Information 	
+Dalhousie University supports a healthy and balanced lifestyle. <strong class="sentence">Our total compensation package includes a defined benefit pension plan, health and dental plans, a health spending account, an employee and family assistance program and a tuition assistance program.</strong>
+Application Consideration 	
+Non-probationary bargaining unit employees (NSGEU l</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0003-20" data-section="sweep_relabels"><div class="card-head"><span class="index">#4</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.97</span></div></div><p class="framing">Relabeled other/not candidate-facing->benefit/not candidate-facing — agree?</p><div class="jd-context">n a variety of factors, including location, experience and job-related skills.
+
+<strong class="sentence">Base pay is part of a total compensation package that may include monthly stipends for health, wellness and tech spending, and benefits (including 100% subsidized medical coverage, dental and vision for you and your dependents).</strong> In addition, the employees may be eligible for equity rewards offered by Affirm</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0003-23" data-section="sweep_relabels"><div class="card-head"><span class="index">#5</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.98</span></div></div><p class="framing">Relabeled other/not candidate-facing->benefit/not candidate-facing — agree?</p><div class="jd-context">eligible for equity rewards offered by Affirm Holdings, Inc. (parent company).
+
+<strong class="sentence">CAN base pay range per year: CAD $133,000 - $183,000</strong>
+
+Location - Remote Canada
+This remote role is open only to candidates residing </div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0003-30" data-section="sweep_relabels"><div class="card-head"><span class="index">#6</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.97</span></div></div><p class="framing">Relabeled other/not candidate-facing->benefit/not candidate-facing — agree?</p><div class="jd-context"> of roles <mark class="concept">remain office-based due to the </mark>nature of their job responsibilities.
+
+<strong class="sentence">We’re extremely proud to offer competitive benefits that are anchored to our core value of people come first.</strong> Some key highlights of our benefits package include: 
+
+    Health care coverage</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0003-31" data-section="sweep_relabels"><div class="card-head"><span class="index">#7</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: benefit</span><span class="badge">relation: none</span><span class="badge">confidence: 0.97</span></div></div><p class="framing">Relabeled other/not candidate-facing->benefit/not candidate-facing — agree?</p><div class="jd-context"><mark class="concept"> co</mark>mpe<mark class="concept">titive benefits that are anchored </mark>to our core value of people come first. <strong class="sentence">Some key highlights of our benefits package include:</strong> 
+
+    Health care coverage - Affirm covers all premiums for all levels of cover</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0012-02" data-section="sweep_relabels"><div class="card-head"><span class="index">#8</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: company_info</span><span class="badge">relation: none</span><span class="badge">confidence: 0.97</span></div></div><p class="framing">Relabeled other/not candidate-facing->company_info/not candidate-facing — agree?</p><div class="jd-context">Overview of the role
+<strong class="sentence">We’re on a mission to modernize insurance, making it simpler, more accessible, and customer-first.</strong> The insurance industry is a $1T market that’s remained largely untouched by the</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0012-03" data-section="sweep_relabels"><div class="card-head"><span class="index">#9</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: company_info</span><span class="badge">relation: none</span><span class="badge">confidence: 0.95</span></div></div><p class="framing">Relabeled other/not candidate-facing->company_info/not candidate-facing — agree?</p><div class="jd-context">to modernize insurance, making it simpler, more accessible, and customer-first. <strong class="sentence">The insurance industry is a $1T market that’s remained largely untouched by the digital revolution, and PolicyMe is here to change that.</strong> As a remote-first, Toronto-based startup with big ambitions, we’re building the</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0050-44" data-section="sweep_relabels"><div class="card-head"><span class="index">#10</span><div class="badges"><span class="badge candidate-not-facing">not candidate-facing</span><span class="badge">importance: unknown</span><span class="badge">family: process</span><span class="badge">relation: none</span><span class="badge">confidence: 0.97</span></div></div><p class="framing">Relabeled other/not candidate-facing->process/not candidate-facing — agree?</p><div class="jd-context">
+Pay Type:
+Salaried
+
+Posted Date:
+2026-09-21
+
+Application Deadline:
+2026-11-02
+
+<strong class="sentence">Note: Applications will be accepted until 11:59 PM on the day prior to the application deadline date above</strong>
+
+Our Employment Opportunities
+
+At RBC, we are guided by living shared values of</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0007-25" data-section="sweep_relabels"><div class="card-head"><span class="index">#11</span><div class="badges"><span class="badge candidate-facing">candidate-facing</span><span class="badge">importance: required</span><span class="badge">family: eligibility</span><span class="badge">relation: none</span><span class="badge">confidence: 0.55</span></div></div><p class="framing">Relabeled eligibility/candidate-facing->eligibility/candidate-facing — agree?</p><div class="jd-context">ut of comfort zone.
+
+    Excellent communication and collaboration skills.
+
+    <strong class="sentence">Hybrid role based in Toronto, ON, or Sunnyvale CA</strong>
+
+Assets
+
+    Experience with Linux systems programming or debugging tools.
+
+   </div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article><article class="card" data-item-id="jd-0015-56" data-section="sweep_relabels"><div class="card-head"><span class="index">#12</span><div class="badges"><span class="badge candidate-facing">candidate-facing</span><span class="badge">importance: required</span><span class="badge">family: eligibility</span><span class="badge">relation: none</span><span class="badge">confidence: 0.60</span></div></div><p class="framing">Relabeled other/not candidate-facing->eligibility/candidate-facing — agree?</p><div class="jd-context">d autonomy required to balance personal needs with a focus on high performance. <strong class="sentence">We support a hybrid model – with 3 days in the office per week – that gives room for both collaboration and personal commitments.</strong>
+
+    Benefits built for your life: We take a holistic approach to well-being, p</div><div class="decisions" role="group" aria-label="Review decision"><button type="button" class="decision" data-decision="agree" aria-pressed="false">Agree</button><button type="button" class="decision" data-decision="disagree" aria-pressed="false">Disagree</button><button type="button" class="decision" data-decision="unsure" aria-pressed="false">Unsure</button></div><label class="note-wrap" hidden>Disagree note<input type="text" class="note" placeholder="Optional note explaining the disagreement"></label></article>
+</section>
+<section id="review-controls">
+  <h2>Recording decisions</h2>
+  <p class="section-note">For each item choose Agree, Disagree, or Unsure. Disagree accepts an optional note. Unanswered items export as &ldquo;skipped&rdquo;. Export saves <code>scanner2_corrections_review.json</code>. Nothing leaves this page.</p>
+  <div class="bottom-export"><button type="button" class="export-btn" id="export-section">Export decisions</button></div>
+</section>
+<div class="bottom-export">
+  <button type="button" class="export-btn" id="export-bottom">Export decisions</button>
+</div>
+</main>
+<script>
+window.REVIEW_SEED = 7;
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-item-id]'));
+  cards.forEach(function (card) {
+    var buttons = Array.prototype.slice.call(card.querySelectorAll('.decision'));
+    var noteWrap = card.querySelector('.note-wrap');
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var decision = button.getAttribute('data-decision');
+        card.setAttribute('data-decision', decision);
+        buttons.forEach(function (other) {
+          var selected = other === button;
+          other.classList.toggle('selected', selected);
+          other.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        });
+        if (noteWrap) noteWrap.hidden = decision !== 'disagree';
+      });
+    });
+  });
+  function exportDecisions() {
+    var decisions = cards.map(function (card) {
+      var decision = card.getAttribute('data-decision') || 'skipped';
+      var noteInput = card.querySelector('.note');
+      var note = null;
+      if (decision === 'disagree' && noteInput && noteInput.value.trim()) {
+        note = noteInput.value.trim();
+      }
+      return {
+        item_id: card.getAttribute('data-item-id'),
+        section: card.getAttribute('data-section'),
+        decision: decision,
+        note: note
+      };
+    });
+    var payload = JSON.stringify({ seed: window.REVIEW_SEED, decisions: decisions }, null, 2);
+    var blob = new Blob([payload], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = 'scanner2_corrections_review.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 0);
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.export-btn')).forEach(function (button) {
+    button.addEventListener('click', exportDecisions);
+  });
+})();
+</script>
+</body>
+</html>
