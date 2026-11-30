@@ -33,6 +33,17 @@ class Settings(BaseSettings):
     scanner_local_json_model: str = ""
     scanner_local_json_digest: str = ""
     scanner_semantic_timeout_seconds: float = Field(default=10, ge=0.1, le=30)
+    # --- Scanner v2 (small-model evidence pipeline) ------------------------
+    scanner2_mode: Literal["off", "shadow", "on"] = "off"
+    scanner2_classifier_model: str = ""   # empty until trained weights exist
+    scanner2_classifier_revision: str = ""
+    scanner2_embedding_model: str = "BAAI/bge-small-en-v1.5"
+    scanner2_embedding_revision: str = ""   # pinned when weights are fetched (W4)
+    scanner2_top_k_claims: int = Field(default=3, ge=1, le=10)
+    scanner2_bm25_weight: float = Field(default=0.5, gt=0.0, le=1.0)
+    scanner2_embedding_weight: float = Field(default=0.5, gt=0.0, le=1.0)
+    scanner2_skill_vocab_path: str = "data/esco_skills.json"
+    scanner2_adjudication_confidence_floor: float = Field(default=0.9, gt=0.5, le=1.0)
     allow_bearer_tokens: bool = False
     expose_tokens_in_response: bool = False
     csrf_protection_enabled: bool = True

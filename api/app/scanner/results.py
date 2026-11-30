@@ -41,6 +41,7 @@ class EvidenceMethod(StrEnum):
     SEMANTIC_RULE = "semantic_rule"
     HUMAN_ANNOTATION = "human_annotation"
     AGENT_ANNOTATION = "agent_annotation"
+    MODEL_INFERENCE = "model_inference"
 
 
 class EvidenceStrength(StrEnum):

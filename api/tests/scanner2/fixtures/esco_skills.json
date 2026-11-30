@@ -1,0 +1,57 @@
+[
+  {
+    "id": "esco:S1425023_1",
+    "label": "Kubernetes",
+    "alt_labels": ["container orchestration platform", "k8s"]
+  },
+  {
+    "id": "esco:S1576432_1",
+    "label": "PostgreSQL",
+    "alt_labels": ["postgres", "relational database"]
+  },
+  {
+    "id": "esco:S1524332_1",
+    "label": "Python (programming language)",
+    "alt_labels": ["python"]
+  },
+  {
+    "id": "esco:S1653731_1",
+    "label": "Docker",
+    "alt_labels": ["containerization", "software containerization"]
+  },
+  {
+    "id": "esco:S1711980_1",
+    "label": "continuous integration and deployment",
+    "alt_labels": ["ci/cd", "cicd", "continuous integration"]
+  },
+  {
+    "id": "esco:S1469256_1",
+    "label": "technical documentation",
+    "alt_labels": ["technical writing", "developer documentation"]
+  },
+  {
+    "id": "esco:S1542087_1",
+    "label": "stakeholder management",
+    "alt_labels": ["stakeholder engagement"]
+  },
+  {
+    "id": "esco:S1296238_1",
+    "label": "React",
+    "alt_labels": ["react.js", "reactjs"]
+  },
+  {
+    "id": "esco:S1711824_1",
+    "label": "TypeScript",
+    "alt_labels": ["ts"]
+  },
+  {
+    "id": "esco:S1337590_1",
+    "label": "GraphQL",
+    "alt_labels": ["graph api query language"]
+  },
+  {
+    "id": "esco:S1398367_1",
+    "label": "unit testing",
+    "alt_labels": ["unit tests", "unit test"]
+  }
+]

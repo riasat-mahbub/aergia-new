@@ -1,0 +1,102 @@
+"""Scanner2 end-to-end pipeline: extraction → evidence indexes → matching → scoring. Production wiring happens at cutover (post-training)."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+
+from app.scanner.requirements import RequirementExtraction
+from app.scanner.results import AnalysisStatus, SemanticAnalysis
+from app.scanner.scoring import score_semantic_analysis
+from app.scanner2.contracts import (
+    Adjudicator,
+    CandidateEvidenceIndex,
+    EvidenceRetriever,
+    ObligationClassifier,
+)
+from app.scanner2.evidence_index import build_evidence_index
+from app.scanner2.extractor import Scanner2Extractor
+from app.scanner2.matcher import ConstraintEvaluator, Scanner2Matcher, document_index
+
+PIPELINE_VERSION = "scanner2-pipeline-v1"
+
+
+@dataclass(frozen=True, slots=True)
+class PipelineResult:
+    extraction: RequirementExtraction
+    semantic: SemanticAnalysis
+    document_index: CandidateEvidenceIndex
+    library_index: CandidateEvidenceIndex | None
+    warnings: list[str]
+
+
+class Scanner2Pipeline:
+    def __init__(
+        self,
+        classifier: ObligationClassifier,
+        retriever: EvidenceRetriever,
+        adjudicator: Adjudicator,
+        *,
+        constraint_evaluator: ConstraintEvaluator | None = None,
+        top_k: int = 3,
+    ) -> None:
+        self._classifier = classifier
+        self._retriever = retriever
+        self._adjudicator = adjudicator
+        self._constraint_evaluator = constraint_evaluator
+        self._top_k = top_k
+
+    def scan(
+        self,
+        job_description: str,
+        cv: object,
+        *,
+        library_entries: Sequence[Mapping[str, object]] | None = None,
+    ) -> PipelineResult:
+        extractor = Scanner2Extractor(self._classifier)
+        extraction = extractor.extract(job_description)
+
+        if extraction.status == "failed":
+            return PipelineResult(
+                extraction=extraction,
+                semantic=SemanticAnalysis(
+                    status=AnalysisStatus.FAILED,
+                    requirements=[],
+                    evidence=[],
+                ),
+                document_index=document_index(cv),
+                library_index=None,
+                warnings=list(extraction.warnings),
+            )
+
+        library_index: CandidateEvidenceIndex | None = None
+        library_warnings: list[str] = []
+        if library_entries:
+            built = build_evidence_index(library_entries)
+            library_index = built.index
+            library_warnings = list(built.warnings)
+
+        matcher = Scanner2Matcher(
+            self._retriever,
+            self._adjudicator,
+            top_k=self._top_k,
+            constraint_evaluator=self._constraint_evaluator,
+        )
+        semantic = matcher.evaluate(
+            extraction.requirements,
+            cv,
+            library_index=library_index,
+        )
+        summary = score_semantic_analysis(semantic, extraction.requirements)
+        semantic = semantic.model_copy(update={"summary": summary})
+
+        return PipelineResult(
+            extraction=extraction,
+            semantic=semantic,
+            document_index=document_index(cv),
+            library_index=library_index,
+            warnings=[*extraction.warnings, *library_warnings],
+        )
+
+
+__all__ = ["PIPELINE_VERSION", "PipelineResult", "Scanner2Pipeline"]
