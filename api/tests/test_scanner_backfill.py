@@ -143,6 +143,7 @@ def test_freshness_compares_scanner2_runtime_content(monkeypatch, tmp_path):
     (nli_dir / "metadata.json").write_text("{}", encoding="utf-8")
     (nli_dir / "heads.pt").write_bytes(b"current-nli-heads")
     settings = Settings(
+        scanner2_mode="on",
         scanner2_classifier_dir=str(classifier_dir),
         scanner2_nli_dir=str(nli_dir),
         scanner2_embedding_revision="abcdef1234567890",
@@ -153,8 +154,12 @@ def test_freshness_compares_scanner2_runtime_content(monkeypatch, tmp_path):
     cv = {"sections": [{"type": "experience", "description": "Built APIs."}]}
     fingerprints = fingerprint_scan_inputs(job_description, cv).model_dump(mode="json")
     fingerprints.pop("render_input_sha256", None)
+    current_extractor = f"scanner2-extractor-v1@{artifact_digest(classifier_dir)}"
+    assert configured_extractor_version() == current_extractor
 
-    def stored(matcher_version: str, extractor_version: str = "scanner2-extractor-v1"):
+    def stored(
+        matcher_version: str, extractor_version: str = current_extractor
+    ):
         return {
             "schema_version": "scanner-v1",
             "input_fingerprints": fingerprints,
@@ -174,8 +179,19 @@ def test_freshness_compares_scanner2_runtime_content(monkeypatch, tmp_path):
 
     current_runtime = scanner2_runtime_version(settings)
     assert scanner_result_freshness(
-        stored(current_runtime), job_description, cv
+        stored(current_runtime),
+        job_description,
+        cv,
+        extractor_version=current_extractor,
     ) == {"current": True, "reasons": []}
+
+    wrong_extractor = "scanner2-extractor-v1@0000000000000000"
+    assert scanner_result_freshness(
+        stored(current_runtime, extractor_version=wrong_extractor),
+        job_description,
+        cv,
+        extractor_version=current_extractor,
+    )["reasons"] == ["extractor_version_changed"]
 
     older_classifier = tmp_path / "older-classifier"
     older_classifier.mkdir()
@@ -186,7 +202,10 @@ def test_freshness_compares_scanner2_runtime_content(monkeypatch, tmp_path):
     )
     assert older_runtime != current_runtime
     assert scanner_result_freshness(
-        stored(older_runtime), job_description, cv
+        stored(older_runtime),
+        job_description,
+        cv,
+        extractor_version=current_extractor,
     )["reasons"] == ["matcher_version_changed"]
 
     # Mode switches in either direction force a rescan.

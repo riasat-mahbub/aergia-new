@@ -39,12 +39,14 @@ class Scanner2Pipeline:
         *,
         constraint_evaluator: ConstraintEvaluator | None = None,
         top_k: int = 3,
+        extractor_version: str | None = None,
     ) -> None:
         self._classifier = classifier
         self._retriever = retriever
         self._adjudicator = adjudicator
         self._constraint_evaluator = constraint_evaluator
         self._top_k = top_k
+        self._extractor_version = extractor_version
 
     @property
     def classifier(self) -> ObligationClassifier:
@@ -66,6 +68,10 @@ class Scanner2Pipeline:
     def top_k(self) -> int:
         return self._top_k
 
+    @property
+    def extractor_version(self) -> str | None:
+        return self._extractor_version
+
     def scan(
         self,
         job_description: str,
@@ -73,7 +79,9 @@ class Scanner2Pipeline:
         *,
         library_entries: Sequence[Mapping[str, object]] | None = None,
     ) -> PipelineResult:
-        extractor = Scanner2Extractor(self._classifier)
+        extractor = Scanner2Extractor(
+            self._classifier, extractor_version=self._extractor_version
+        )
         extraction = extractor.extract(job_description)
 
         if extraction.status == "failed":

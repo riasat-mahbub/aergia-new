@@ -11,6 +11,7 @@ from typing import Any
 from app.config import Settings
 from app.scanner2.adjudication import GuardedAdjudicator
 from app.scanner2.classifier import TrainedObligationClassifier
+from app.scanner2.constraint_evaluator import DeterministicConstraintEvaluator
 from app.scanner2.embeddings import configured_embedding_fn
 from app.scanner2.pipeline import Scanner2Pipeline
 from app.scanner2.retrieval import HybridRetriever
@@ -145,12 +146,18 @@ def build_scanner2_pipeline(
     adjudicator = GuardedAdjudicator(
         judge, confidence_floor=settings.scanner2_adjudication_confidence_floor
     )
+    extractor_version = (
+        f"scanner2-extractor-v1@"
+        f"{artifact_digest(classifier_settings.scanner2_classifier_dir) or 'unknown00'}"
+    )
 
     return Scanner2Pipeline(
         classifier,
         retriever,
         adjudicator,
+        constraint_evaluator=DeterministicConstraintEvaluator(),
         top_k=settings.scanner2_top_k_claims,
+        extractor_version=extractor_version,
     )
 
 

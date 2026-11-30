@@ -177,11 +177,13 @@ class Scanner2Extractor:
         self,
         classifier: ObligationClassifier,
         *,
-        extractor_version: str = "scanner2-extractor-v1",
+        extractor_version: str | None = None,
         max_requirements: int = 100,
     ) -> None:
         self._classifier = classifier
-        self._extractor_version = extractor_version
+        self._extractor_version = (
+            "scanner2-extractor-v1" if extractor_version is None else extractor_version
+        )
         self._max_requirements = max(0, min(max_requirements, _MAX_REQUIREMENTS))
 
     def extract(self, job_description: str) -> RequirementExtraction:

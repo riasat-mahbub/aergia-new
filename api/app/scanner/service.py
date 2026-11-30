@@ -205,21 +205,27 @@ class ScannerService:
             raise RuntimeError("scanner2 pipeline is not available")
         from app.scanner2.extractor import Scanner2Extractor
 
-        # Reuse the pipeline's assembled classifier.
-        extractor = Scanner2Extractor(pipeline.classifier)
+        extractor_version = pipeline.extractor_version
+        if extractor_version is None:
+            from app.scanner2.runtime import artifact_digest
+
+            settings = self._scanner2_settings()
+            extractor_version = (
+                f"{SCANNER2_EXTRACTOR_PREFIX}-v1@"
+                f"{artifact_digest(settings.scanner2_classifier_dir) or 'unknown00'}"
+            )
+
+        # Reuse the pipeline's assembled classifier and resolved version.
+        extractor = Scanner2Extractor(
+            pipeline.classifier, extractor_version=extractor_version
+        )
         try:
             return extractor.extract(job_description)
         except (RequirementExtractionError, ValidationError):
             return RequirementExtraction(
                 status="failed",
                 source_hash=_sha256(job_description.encode("utf-8")),
-                extractor_version=str(
-                    getattr(
-                        extractor,
-                        "_extractor_version",
-                        f"{SCANNER2_EXTRACTOR_PREFIX}-v1",
-                    )
-                ),
+                extractor_version=extractor_version,
                 warnings=["requirement_extraction_failed"],
             )
 
