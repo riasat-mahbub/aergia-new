@@ -38,12 +38,14 @@ class Settings(BaseSettings):
     scanner2_classifier_model: str = ""   # empty until trained weights exist
     scanner2_classifier_revision: str = ""
     scanner2_embedding_model: str = "BAAI/bge-small-en-v1.5"
-    scanner2_embedding_revision: str = ""   # pinned when weights are fetched (W4)
+    scanner2_embedding_revision: str = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"   # pinned when weights are fetched (W4)
     scanner2_top_k_claims: int = Field(default=3, ge=1, le=10)
     scanner2_bm25_weight: float = Field(default=0.5, gt=0.0, le=1.0)
     scanner2_embedding_weight: float = Field(default=0.5, gt=0.0, le=1.0)
     scanner2_skill_vocab_path: str = "data/esco_skills.json"
     scanner2_adjudication_confidence_floor: float = Field(default=0.9, gt=0.5, le=1.0)
+    scanner2_classifier_dir: str = "models/scanner2/classifier"
+    scanner2_nli_dir: str = "models/scanner2/nli"
     allow_bearer_tokens: bool = False
     expose_tokens_in_response: bool = False
     csrf_protection_enabled: bool = True

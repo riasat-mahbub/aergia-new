@@ -6,7 +6,7 @@ import json
 import math
 import os
 import unicodedata
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from app.scanner2.contracts import EmbeddingFunction, SkillPivot, SkillResolution
@@ -110,9 +110,13 @@ class EscoPivot(SkillPivot):
         *,
         embedding_fn: EmbeddingFunction | None = None,
         embedding_threshold: float = 0.75,
+        alias_vectors: Mapping[str, Sequence[float]] | None = None,
     ) -> None:
         self._embedding_fn = embedding_fn
         self._embedding_threshold = embedding_threshold
+        self._alias_vectors = (
+            dict(alias_vectors) if alias_vectors is not None else None
+        )
         self._exact: dict[str, tuple[SkillEntry, str, float]] = {}
         self._subset: list[tuple[frozenset[str], SkillEntry, str]] = []
         self._alias_texts: list[str] = []
@@ -196,6 +200,9 @@ class EscoPivot(SkillPivot):
         if embedding_fn is None:
             return None
 
+        if self._alias_vectors is not None:
+            return self._resolve_alias_vectors(phrase, embedding_fn)
+
         missing = [
             text
             for text in (phrase, *self._alias_texts)
@@ -223,6 +230,53 @@ class EscoPivot(SkillPivot):
                 best_similarity = similarity
                 best_alias = alias
                 best_entry = self._alias_entries.get(alias)
+
+        if best_entry is None or best_alias is None:
+            return None
+        if best_similarity < self._embedding_threshold:
+            return None
+
+        confidence = round(min(max(best_similarity, 0.0), 1.0), 4)
+        return self._resolution(phrase, best_entry, best_alias, confidence)
+
+    def _resolve_alias_vectors(
+        self,
+        phrase: str,
+        embedding_fn: EmbeddingFunction,
+    ) -> SkillResolution | None:
+        """Embed only the phrase and compare it with precomputed alias vectors."""
+
+        try:
+            vectors = embedding_fn.embed([phrase])
+        except Exception:
+            return None
+        if not vectors:
+            return None
+
+        phrase_vector = vectors[0]
+        if not phrase_vector:
+            return None
+
+        best_similarity = 0.0
+        best_entry: SkillEntry | None = None
+        best_alias: str | None = None
+
+        for normalized_alias, alias_vector in self._alias_vectors.items():
+            if len(alias_vector) != len(phrase_vector):
+                continue
+            if not any(alias_vector):
+                continue
+
+            match = self._exact.get(normalized_alias)
+            if match is None:
+                continue
+
+            entry, alias, _confidence = match
+            similarity = _cosine_similarity(phrase_vector, alias_vector)
+            if best_entry is None or similarity > best_similarity:
+                best_similarity = similarity
+                best_entry = entry
+                best_alias = alias
 
         if best_entry is None or best_alias is None:
             return None
