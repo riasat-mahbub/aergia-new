@@ -17,7 +17,12 @@ from app.scanner.scoring import (
     PDF_SCORE_VERSION,
     SEMANTIC_SCORE_VERSION,
 )
-from app.scanner.service import LEXICAL_VERSION, MATCHER_VERSION, fingerprint_scan_inputs
+from app.scanner.service import (
+    LEXICAL_VERSION,
+    MATCHER_VERSION,
+    SCANNER2_EXTRACTOR_PREFIX,
+    fingerprint_scan_inputs,
+)
 from app.scanner.results import SemanticScoreSummary
 from app.scanner.semantic_evidence import configured_shadow_judge, shadow_version
 
@@ -56,6 +61,44 @@ _VERSION_REASON_NAMES = (
     ("ats_guidance_version", "ats_guidance_version_changed"),
     ("semantic_shadow_version", "semantic_shadow_version_changed"),
 )
+
+
+_SCANNER2_MATCHER_PREFIX = "scanner2-runtime"
+
+
+def _configured_scanner2_matcher_version() -> str:
+    """Return the current scanner2 runtime identity from file digests only.
+
+    The runtime module and its model adapters are imported lazily so this
+    diagnostic path never loads inference code or weights.
+    """
+
+    from app.config import get_settings
+    from app.scanner2.runtime import scanner2_runtime_version
+
+    return scanner2_runtime_version(get_settings())
+
+
+def _matcher_version_is_stale(stored: object, versions: Mapping[str, object]) -> bool:
+    """Compare a stored matcher version within its extraction mode.
+
+    Scanner2 scans stamp the runtime artifact identity in ``matcher_version``;
+    legacy scans stamp the static matcher constant. The two identities are not
+    interchangeable, so a mode switch on either side forces a rescan.
+    """
+
+    extractor = versions.get("extractor_version")
+    scanner2_extraction = isinstance(extractor, str) and extractor.startswith(
+        SCANNER2_EXTRACTOR_PREFIX
+    )
+    scanner2_matcher = isinstance(stored, str) and stored.startswith(
+        _SCANNER2_MATCHER_PREFIX
+    )
+    if scanner2_extraction != scanner2_matcher:
+        return True
+    if scanner2_matcher:
+        return stored != _configured_scanner2_matcher_version()
+    return stored != MATCHER_VERSION
 
 
 def scanner_result_freshness(
@@ -117,7 +160,6 @@ def scanner_result_freshness(
                 reasons.append("pdf_changed")
 
     expected_versions = {
-        "matcher_version": MATCHER_VERSION,
         "lexical_version": LEXICAL_VERSION,
         "quality_version": QUALITY_VERSION,
         "pdf_analysis_version": PDF_ANALYSIS_VERSION,
@@ -132,6 +174,10 @@ def scanner_result_freshness(
         expected_versions["extractor_version"] = extractor_version
 
     for name, reason in _VERSION_REASON_NAMES:
+        if name == "matcher_version":
+            if _matcher_version_is_stale(versions.get(name), versions):
+                reasons.append(reason)
+            continue
         expected = expected_versions.get(name)
         if expected is not None and versions.get(name) != expected:
             if name == "semantic_shadow_version" and expected == "off" and versions.get(name) is None:

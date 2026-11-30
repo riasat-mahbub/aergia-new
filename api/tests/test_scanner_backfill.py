@@ -7,6 +7,8 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
+import app.config as config_module
+from app.config import Settings
 from app.db.session import async_session
 from app.db.seed import SEED_TEMPLATES
 from app.scanner.ats_guidance import ATS_GUIDANCE_VERSION
@@ -27,6 +29,7 @@ from app.scanner.scoring import (
 from app.services import application as application_service_module
 from app.services import pdf as pdf_service_module
 from app.services.pdf import PDFUnavailableError
+from app.scanner2.runtime import scanner2_runtime_version
 from app.commands import scanner_backfill
 
 
@@ -125,6 +128,71 @@ def test_freshness_diagnostics_identify_changed_inputs_and_subsystems():
         assert scanner_result_freshness(old_version, job_description, cv)["reasons"] == [reason]
 
     assert scanner_result_freshness({}, job_description, cv)["reasons"] == ["malformed_result"]
+
+
+def test_freshness_compares_scanner2_runtime_content(monkeypatch, tmp_path):
+    classifier_dir = tmp_path / "classifier"
+    classifier_dir.mkdir()
+    (classifier_dir / "metadata.json").write_text("{}", encoding="utf-8")
+    (classifier_dir / "heads.pt").write_bytes(b"current-heads")
+    nli_dir = tmp_path / "nli"
+    nli_dir.mkdir()
+    (nli_dir / "metadata.json").write_text("{}", encoding="utf-8")
+    (nli_dir / "heads.pt").write_bytes(b"current-nli-heads")
+    settings = Settings(
+        scanner2_classifier_dir=str(classifier_dir),
+        scanner2_nli_dir=str(nli_dir),
+        scanner2_embedding_revision="abcdef1234567890",
+    )
+    monkeypatch.setattr(config_module, "get_settings", lambda: settings)
+
+    job_description = "Python developer"
+    cv = {"sections": [{"type": "experience", "description": "Built APIs."}]}
+    fingerprints = fingerprint_scan_inputs(job_description, cv).model_dump(mode="json")
+    fingerprints.pop("render_input_sha256", None)
+
+    def stored(matcher_version: str, extractor_version: str = "scanner2-extractor-v1"):
+        return {
+            "schema_version": "scanner-v1",
+            "input_fingerprints": fingerprints,
+            "versions": {
+                "extractor_version": extractor_version,
+                "matcher_version": matcher_version,
+                "lexical_version": LEXICAL_VERSION,
+                "quality_version": QUALITY_VERSION,
+                "pdf_analysis_version": PDF_ANALYSIS_VERSION,
+                "semantic_score_version": SEMANTIC_SCORE_VERSION,
+                "lexical_score_version": LEXICAL_SCORE_VERSION,
+                "pdf_score_version": PDF_SCORE_VERSION,
+                "classification_warning_version": CLASSIFICATION_WARNING_VERSION,
+                "ats_guidance_version": ATS_GUIDANCE_VERSION,
+            },
+        }
+
+    current_runtime = scanner2_runtime_version(settings)
+    assert scanner_result_freshness(
+        stored(current_runtime), job_description, cv
+    ) == {"current": True, "reasons": []}
+
+    older_classifier = tmp_path / "older-classifier"
+    older_classifier.mkdir()
+    (older_classifier / "metadata.json").write_text("{}", encoding="utf-8")
+    (older_classifier / "heads.pt").write_bytes(b"older-heads")
+    older_runtime = scanner2_runtime_version(
+        settings.model_copy(update={"scanner2_classifier_dir": str(older_classifier)})
+    )
+    assert older_runtime != current_runtime
+    assert scanner_result_freshness(
+        stored(older_runtime), job_description, cv
+    )["reasons"] == ["matcher_version_changed"]
+
+    # Mode switches in either direction force a rescan.
+    assert scanner_result_freshness(
+        stored(MATCHER_VERSION), job_description, cv
+    )["reasons"] == ["matcher_version_changed"]
+    assert scanner_result_freshness(
+        stored(current_runtime, extractor_version="model@revision"), job_description, cv
+    )["reasons"] == ["matcher_version_changed"]
 
 
 def test_freshness_can_check_pdf_and_render_input_fingerprints():

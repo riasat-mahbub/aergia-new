@@ -205,9 +205,8 @@ class ScannerService:
             raise RuntimeError("scanner2 pipeline is not available")
         from app.scanner2.extractor import Scanner2Extractor
 
-        # Reuse the pipeline's assembled classifier; Scanner2Pipeline exposes no
-        # public stage accessors and the extractor is the pipeline's own.
-        extractor = Scanner2Extractor(pipeline._classifier)
+        # Reuse the pipeline's assembled classifier.
+        extractor = Scanner2Extractor(pipeline.classifier)
         try:
             return extractor.extract(job_description)
         except (RequirementExtractionError, ValidationError):
@@ -235,10 +234,10 @@ class ScannerService:
         # Compose the same matcher pipeline.scan builds, so a frozen scanner2
         # extraction follows the identical retrieval/adjudication path.
         matcher = Scanner2Matcher(
-            pipeline._retriever,
-            pipeline._adjudicator,
-            top_k=pipeline._top_k,
-            constraint_evaluator=pipeline._constraint_evaluator,
+            pipeline.retriever,
+            pipeline.adjudicator,
+            top_k=pipeline.top_k,
+            constraint_evaluator=pipeline.constraint_evaluator,
         )
         return matcher.evaluate(extraction.requirements, cv)
 

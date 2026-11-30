@@ -46,6 +46,26 @@ class Scanner2Pipeline:
         self._constraint_evaluator = constraint_evaluator
         self._top_k = top_k
 
+    @property
+    def classifier(self) -> ObligationClassifier:
+        return self._classifier
+
+    @property
+    def retriever(self) -> EvidenceRetriever:
+        return self._retriever
+
+    @property
+    def adjudicator(self) -> Adjudicator:
+        return self._adjudicator
+
+    @property
+    def constraint_evaluator(self) -> ConstraintEvaluator | None:
+        return self._constraint_evaluator
+
+    @property
+    def top_k(self) -> int:
+        return self._top_k
+
     def scan(
         self,
         job_description: str,
