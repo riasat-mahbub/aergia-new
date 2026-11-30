@@ -341,6 +341,15 @@ class SemanticShadow(ScannerModel):
     processing_limited: bool = False
 
 
+class Scanner2ShadowSummary(ScannerModel):
+    versions: str = Field(min_length=1, max_length=500)
+    requirement_count: int = Field(ge=0)
+    status_counts: dict[str, int] = Field(default_factory=dict, max_length=10)
+    job_fit: float | None = Field(default=None, ge=0.0, le=1.0)
+    scorable_fraction: float = Field(ge=0.0, le=1.0)
+    elapsed_ms: int = Field(ge=0)
+
+
 class ScanResult(ScannerModel):
     schema_version: Literal["scanner-v1"] = "scanner-v1"
     created_at: datetime
@@ -355,6 +364,7 @@ class ScanResult(ScannerModel):
     # scanner-v1 snapshots can still be read until their next forced scan.
     ats_guidance: AtsGuidance | None = None
     semantic_shadow: SemanticShadow | None = None
+    scanner2_shadow: Scanner2ShadowSummary | None = None
 
 
 ExpressionEvaluation.model_rebuild()
@@ -391,6 +401,7 @@ __all__ = [
     "RequirementEvaluation",
     "ScanInputFingerprints",
     "ScanResult",
+    "Scanner2ShadowSummary",
     "ScoreBucketSummary",
     "ScoreStatus",
     "SemanticScoreSummary",
