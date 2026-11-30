@@ -1,0 +1,25 @@
+{
+  "version": "scanner2-corrections-v1",
+  "source": "user-review-2026-11-30",
+  "sentence_labels": [
+    {"id": "jd-0013-04", "family": "benefit"},
+    {"id": "jd-0014-23", "family": "benefit"},
+    {"id": "jd-0015-57", "family": "benefit"},
+    {"id": "jd-0018-35", "family": "benefit"},
+    {"id": "jd-0026-49", "family": "benefit"},
+    {"id": "jd-0034-60", "family": "benefit"},
+    {"id": "jd-0049-56", "family": "benefit"},
+    {"id": "jd-0050-34", "family": "benefit"},
+    {"id": "jd-0050-43", "family": "process"},
+    {"id": "jd-0002-33", "split": "eval", "family": "benefit"},
+    {"id": "jd-0009-01", "split": "eval", "family": "company_info"},
+    {"id": "jd-0010-04", "split": "eval", "family": "company_info"},
+    {"id": "jd-0007-10", "family": "behavioral"},
+    {"id": "jd-0020-15", "candidate_facing": true, "family": "eligibility", "confidence": 0.6},
+    {"id": "jd-0048-14", "remove_concept_spans_matching": ["software delivery lifecycle"]}
+  ],
+  "adjudication_pairs": [
+    {"id": "pair-S-1200", "gold_status": "partial"},
+    {"id": "pair-S-1592", "gold_status": "not_evidenced"}
+  ]
+}
