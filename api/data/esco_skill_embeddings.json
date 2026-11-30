@@ -1,0 +1,6 @@
+{
+  "model": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "alias_count": 13826,
+  "sha256": "dfc2803dddbd78f0ead8ba9b6612790fae27f34d1011eb9aaff384501ee24ff3"
+}

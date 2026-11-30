@@ -1,0 +1,3508 @@
+{
+  "version": "scanner2-corpus-v1",
+  "kind": "adjudication_pairs_labeled",
+  "source": "verdicts_real_01.json",
+  "count": 500,
+  "items": [
+    {
+      "id": "pair-R-0001",
+      "hypothesis": "The candidate has demonstrated experience with support operational and administrative aspects of simulated and experiential learning.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0002",
+      "hypothesis": "The candidate has demonstrated experience with support operational and administrative aspects of simulated and experiential learning.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0003",
+      "hypothesis": "The candidate has demonstrated experience with Develops Python-based software tools and data integrations.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0004",
+      "hypothesis": "The candidate has demonstrated experience with Develops Python-based software tools and data integrations.",
+      "evidence": "Associate Software Engineer",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0005",
+      "hypothesis": "The candidate has demonstrated experience with creates documentation and training materials for users.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0006",
+      "hypothesis": "The candidate has demonstrated experience with creates documentation and training materials for users.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0007",
+      "hypothesis": "The candidate has demonstrated experience with Design, develop, test, and deploy custom software solutions.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0008",
+      "hypothesis": "The candidate has demonstrated experience with Design, develop, test, and deploy custom software solutions.",
+      "evidence": "Associate Software Engineer",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0009",
+      "hypothesis": "The candidate has demonstrated experience with Analyze business requirements.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0010",
+      "hypothesis": "The candidate has demonstrated experience with Analyze business requirements.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0011",
+      "hypothesis": "The candidate has demonstrated experience with troubleshoot technical issues.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0012",
+      "hypothesis": "The candidate has demonstrated experience with troubleshoot technical issues.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0013",
+      "hypothesis": "The candidate has demonstrated experience with implement innovative solutions.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0014",
+      "hypothesis": "The candidate has demonstrated experience with implement innovative solutions.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0015",
+      "hypothesis": "The candidate has demonstrated experience with Develop and maintain secure applications and data processes.",
+      "evidence": "Provisioned Linux environments and deployed Dockerized applications through Git-based CI/CD.",
+      "gold_status": "partial",
+      "gold_quote": "Provisioned Linux environments and deployed Dockerized applications through Git-based CI/CD."
+    },
+    {
+      "id": "pair-R-0016",
+      "hypothesis": "The candidate has demonstrated experience with Develop and maintain secure applications and data processes.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0017",
+      "hypothesis": "The candidate has demonstrated experience with Create and execute unit tests.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "supported",
+      "gold_quote": "Wrote unit and integration tests for legacy and new code to improve application reliability."
+    },
+    {
+      "id": "pair-R-0018",
+      "hypothesis": "The candidate has demonstrated experience with Create and execute unit tests.",
+      "evidence": "unit and integration tests",
+      "gold_status": "partial",
+      "gold_quote": "unit and integration tests"
+    },
+    {
+      "id": "pair-R-0019",
+      "hypothesis": "The candidate has demonstrated experience with Develop, maintain, and update technical documentation.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0020",
+      "hypothesis": "The candidate has demonstrated experience with Develop, maintain, and update technical documentation.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0021",
+      "hypothesis": "The candidate has demonstrated experience with Manage Amazon Web Services Simple Storage Service (AWS S3) storage access and policies.",
+      "evidence": "Designed and built a React editor, a FastAPI REST API, and SQLAlchemy-backed SQLite storage.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0022",
+      "hypothesis": "The candidate has demonstrated experience with Manage Amazon Web Services Simple Storage Service (AWS S3) storage access and policies.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0023",
+      "hypothesis": "The candidate has demonstrated experience with conduct access audits.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0024",
+      "hypothesis": "The candidate has demonstrated experience with conduct access audits.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0025",
+      "hypothesis": "The candidate has demonstrated experience with Undergraduate degree in Computer Science or a related field.",
+      "evidence": "Bachelor of Computer Science and Engineering",
+      "gold_status": "supported",
+      "gold_quote": "Bachelor of Computer Science and Engineering"
+    },
+    {
+      "id": "pair-R-0026",
+      "hypothesis": "The candidate has demonstrated experience with Undergraduate degree in Computer Science or a related field.",
+      "evidence": "Master of Computer Science",
+      "gold_status": "supported",
+      "gold_quote": "Master of Computer Science"
+    },
+    {
+      "id": "pair-R-0027",
+      "hypothesis": "The candidate has demonstrated experience with Experience designing, developing, testing, and deploying software applications.",
+      "evidence": "Associate Software Engineer",
+      "gold_status": "partial",
+      "gold_quote": "Associate Software Engineer"
+    },
+    {
+      "id": "pair-R-0028",
+      "hypothesis": "The candidate has demonstrated experience with Experience designing, developing, testing, and deploying software applications.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0029",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies.",
+      "gold_status": "supported",
+      "gold_quote": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies."
+    },
+    {
+      "id": "pair-R-0030",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0031",
+      "hypothesis": "The candidate has demonstrated experience with Experience integrating applications with application programming interfaces (APIs).",
+      "evidence": "Builds responsive interfaces and REST APIs.",
+      "gold_status": "supported",
+      "gold_quote": "Builds responsive interfaces and REST APIs."
+    },
+    {
+      "id": "pair-R-0032",
+      "hypothesis": "The candidate has demonstrated experience with Experience integrating applications with application programming interfaces (APIs).",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0033",
+      "hypothesis": "The candidate has demonstrated experience with data security, privacy, access management, and data governance principles.",
+      "evidence": "Backend & Data",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0034",
+      "hypothesis": "The candidate has demonstrated experience with data security, privacy, access management, and data governance principles.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0035",
+      "hypothesis": "The candidate has demonstrated experience with communication and documentation skills.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0036",
+      "hypothesis": "The candidate has demonstrated experience with communication and documentation skills.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0037",
+      "hypothesis": "The candidate has demonstrated experience with gather business requirements.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0038",
+      "hypothesis": "The candidate has demonstrated experience with gather business requirements.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0039",
+      "hypothesis": "The candidate has demonstrated experience with Amazon Web Services Simple Storage Service (AWS S3) Certified Cloud Practitioner certification.",
+      "evidence": "Designed and built a React editor, a FastAPI REST API, and SQLAlchemy-backed SQLite storage.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0040",
+      "hypothesis": "The candidate has demonstrated experience with Amazon Web Services Simple Storage Service (AWS S3) Certified Cloud Practitioner certification.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0041",
+      "hypothesis": "The candidate has demonstrated experience with experience working with AWS services.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0042",
+      "hypothesis": "The candidate has demonstrated experience with experience working with AWS services.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0043",
+      "hypothesis": "The candidate has demonstrated experience with Experience developing graphical user interfaces (GUIs), desktop applications.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0044",
+      "hypothesis": "The candidate has demonstrated experience with Experience developing graphical user interfaces (GUIs), desktop applications.",
+      "evidence": "Local-first desktop editor for fiction",
+      "gold_status": "supported",
+      "gold_quote": "Local-first desktop editor for fiction"
+    },
+    {
+      "id": "pair-R-0045",
+      "hypothesis": "The candidate has demonstrated experience with Docker.",
+      "evidence": "Docker",
+      "gold_status": "partial",
+      "gold_quote": "Docker"
+    },
+    {
+      "id": "pair-R-0046",
+      "hypothesis": "The candidate has demonstrated experience with Docker.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0047",
+      "hypothesis": "The candidate has demonstrated experience with FFmpeg.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0048",
+      "hypothesis": "The candidate has demonstrated experience with FFmpeg.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0049",
+      "hypothesis": "The candidate has demonstrated experience with Experience working in healthcare, higher education, simulation-based learning environments.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0050",
+      "hypothesis": "The candidate has demonstrated experience with Experience working in healthcare, higher education, simulation-based learning environments.",
+      "evidence": "Delivered client features in Angular, wrote unit and integration tests, and deployed Dockerized apps through Git-based CI/CD.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0051",
+      "hypothesis": "The candidate has demonstrated experience with demonstrate proficiency in Dalhousie’s core competencies.",
+      "evidence": "Dalhousie University",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0052",
+      "hypothesis": "The candidate has demonstrated experience with demonstrate proficiency in Dalhousie’s core competencies.",
+      "evidence": "Dalhousie University",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0053",
+      "hypothesis": "The candidate has demonstrated experience with Self-Awareness & Professionalism.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0054",
+      "hypothesis": "The candidate has demonstrated experience with Self-Awareness & Professionalism.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0055",
+      "hypothesis": "The candidate has demonstrated experience with Integrity.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0056",
+      "hypothesis": "The candidate has demonstrated experience with Integrity.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0057",
+      "hypothesis": "The candidate has demonstrated experience with Respect & Inclusion.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0058",
+      "hypothesis": "The candidate has demonstrated experience with Respect & Inclusion.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0059",
+      "hypothesis": "The candidate has demonstrated experience with Adaptability.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0060",
+      "hypothesis": "The candidate has demonstrated experience with Adaptability.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0061",
+      "hypothesis": "The candidate has demonstrated experience with Knowledge & Thinking Skills.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0062",
+      "hypothesis": "The candidate has demonstrated experience with Knowledge & Thinking Skills.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0063",
+      "hypothesis": "The candidate has demonstrated experience with translate technical systems specifications into working, tested applications.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0064",
+      "hypothesis": "The candidate has demonstrated experience with translate technical systems specifications into working, tested applications.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0065",
+      "hypothesis": "The candidate has demonstrated experience with developing detailed programming specifications.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0066",
+      "hypothesis": "The candidate has demonstrated experience with developing detailed programming specifications.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0067",
+      "hypothesis": "The candidate has demonstrated experience with compiling data-driven programs.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0068",
+      "hypothesis": "The candidate has demonstrated experience with compiling data-driven programs.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0069",
+      "hypothesis": "The candidate has demonstrated experience with troubleshooting and remediation of performance issue in web-based applications.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0070",
+      "hypothesis": "The candidate has demonstrated experience with troubleshooting and remediation of performance issue in web-based applications.",
+      "evidence": "Provisioned Linux environments and deployed Dockerized applications through Git-based CI/CD.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0071",
+      "hypothesis": "The candidate has demonstrated experience with Windows services.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0072",
+      "hypothesis": "The candidate has demonstrated experience with Windows services.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0073",
+      "hypothesis": "The candidate has demonstrated experience with contributing to reusable software components.",
+      "evidence": "Associate Software Engineer",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0074",
+      "hypothesis": "The candidate has demonstrated experience with contributing to reusable software components.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0075",
+      "hypothesis": "The candidate has demonstrated experience with Experience developing web applications on multiple web browsers.",
+      "evidence": "Full Stack Web Developer",
+      "gold_status": "partial",
+      "gold_quote": "Full Stack Web Developer"
+    },
+    {
+      "id": "pair-R-0076",
+      "hypothesis": "The candidate has demonstrated experience with Experience developing web applications on multiple web browsers.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "partial",
+      "gold_quote": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups."
+    },
+    {
+      "id": "pair-R-0077",
+      "hypothesis": "The candidate has demonstrated experience with relational database.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0078",
+      "hypothesis": "The candidate has demonstrated experience with relational database.",
+      "evidence": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0079",
+      "hypothesis": "The candidate has demonstrated experience with Experience writing applications which will be built and packaged automatically.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0080",
+      "hypothesis": "The candidate has demonstrated experience with Experience writing applications which will be built and packaged automatically.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "partial",
+      "gold_quote": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour."
+    },
+    {
+      "id": "pair-R-0081",
+      "hypothesis": "The candidate has demonstrated experience with Accessibility for Ontarians with Disability Act (AODA).",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0082",
+      "hypothesis": "The candidate has demonstrated experience with Accessibility for Ontarians with Disability Act (AODA).",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0083",
+      "hypothesis": "The candidate has demonstrated experience with WCAG AA compliance.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0084",
+      "hypothesis": "The candidate has demonstrated experience with WCAG AA compliance.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0085",
+      "hypothesis": "The candidate has demonstrated experience with MS Visual Studio 2017 and 2022.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0086",
+      "hypothesis": "The candidate has demonstrated experience with MS Visual Studio 2017 and 2022.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0087",
+      "hypothesis": "The candidate has demonstrated experience with C# .NET Framework 4.8 or later.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "supported",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0088",
+      "hypothesis": "The candidate has demonstrated experience with C# .NET Framework 4.8 or later.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0089",
+      "hypothesis": "The candidate has demonstrated experience with Oracle 19c.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0090",
+      "hypothesis": "The candidate has demonstrated experience with Oracle 19c.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0091",
+      "hypothesis": "The candidate has demonstrated experience with PL/SQL.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0092",
+      "hypothesis": "The candidate has demonstrated experience with PL/SQL.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0093",
+      "hypothesis": "The candidate has demonstrated experience with XML schemas (XSD).",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0094",
+      "hypothesis": "The candidate has demonstrated experience with XML schemas (XSD).",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0095",
+      "hypothesis": "The candidate has demonstrated experience with DTDs.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0096",
+      "hypothesis": "The candidate has demonstrated experience with DTDs.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0097",
+      "hypothesis": "The candidate has demonstrated experience with XSLT.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0098",
+      "hypothesis": "The candidate has demonstrated experience with XSLT.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0099",
+      "hypothesis": "The candidate has demonstrated experience with MS Azure DevOps.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0100",
+      "hypothesis": "The candidate has demonstrated experience with MS Azure DevOps.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0101",
+      "hypothesis": "The candidate has demonstrated experience with GIT.",
+      "evidence": "Git",
+      "gold_status": "partial",
+      "gold_quote": "Git"
+    },
+    {
+      "id": "pair-R-0102",
+      "hypothesis": "The candidate has demonstrated experience with GIT.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "partial",
+      "gold_quote": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour."
+    },
+    {
+      "id": "pair-R-0103",
+      "hypothesis": "The candidate has demonstrated experience with YAML pipelines.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0104",
+      "hypothesis": "The candidate has demonstrated experience with YAML pipelines.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0105",
+      "hypothesis": "The candidate has demonstrated experience with Bootstrap.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0106",
+      "hypothesis": "The candidate has demonstrated experience with Bootstrap.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0107",
+      "hypothesis": "The candidate has demonstrated experience with AngularJS.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0108",
+      "hypothesis": "The candidate has demonstrated experience with AngularJS.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0109",
+      "hypothesis": "The candidate has demonstrated experience with JavaScript.",
+      "evidence": "JavaScript",
+      "gold_status": "partial",
+      "gold_quote": "JavaScript"
+    },
+    {
+      "id": "pair-R-0110",
+      "hypothesis": "The candidate has demonstrated experience with JavaScript.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "partial",
+      "gold_quote": "TypeScript"
+    },
+    {
+      "id": "pair-R-0111",
+      "hypothesis": "The candidate has demonstrated experience with HTML5/CSS3.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "partial",
+      "gold_quote": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages."
+    },
+    {
+      "id": "pair-R-0112",
+      "hypothesis": "The candidate has demonstrated experience with HTML5/CSS3.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0113",
+      "hypothesis": "The candidate has demonstrated experience with configuration and administration of operating systems.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0114",
+      "hypothesis": "The candidate has demonstrated experience with configuration and administration of operating systems.",
+      "evidence": "Master of Computer Science",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0115",
+      "hypothesis": "The candidate has demonstrated experience with Microsoft Windows.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "partial",
+      "gold_quote": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour."
+    },
+    {
+      "id": "pair-R-0116",
+      "hypothesis": "The candidate has demonstrated experience with Microsoft Windows.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0117",
+      "hypothesis": "The candidate has demonstrated experience with Linux.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "partial",
+      "gold_quote": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour."
+    },
+    {
+      "id": "pair-R-0118",
+      "hypothesis": "The candidate has demonstrated experience with Linux.",
+      "evidence": "Provisioned Linux environments and deployed Dockerized applications through Git-based CI/CD.",
+      "gold_status": "supported",
+      "gold_quote": "Provisioned Linux environments and deployed Dockerized applications through Git-based CI/CD."
+    },
+    {
+      "id": "pair-R-0119",
+      "hypothesis": "The candidate has demonstrated experience with verbal and written communication skills.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0120",
+      "hypothesis": "The candidate has demonstrated experience with verbal and written communication skills.",
+      "evidence": "Built 2 ChatGPT drafting tools with React and TypeScript that stream drafts for review on Windows.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0121",
+      "hypothesis": "The candidate has demonstrated experience with communicate effectively with team members.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "partial",
+      "gold_quote": "contributing to sprint planning and standups"
+    },
+    {
+      "id": "pair-R-0122",
+      "hypothesis": "The candidate has demonstrated experience with communicate effectively with team members.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0123",
+      "hypothesis": "The candidate has demonstrated experience with Eagerness to learn new technologies.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0124",
+      "hypothesis": "The candidate has demonstrated experience with Eagerness to learn new technologies.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0125",
+      "hypothesis": "The candidate has demonstrated experience with Problem-solving skills.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0126",
+      "hypothesis": "The candidate has demonstrated experience with Problem-solving skills.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0127",
+      "hypothesis": "The candidate has demonstrated experience with debug and troubleshoot issues.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0128",
+      "hypothesis": "The candidate has demonstrated experience with debug and troubleshoot issues.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0129",
+      "hypothesis": "The candidate has demonstrated experience with Agile methodologies.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0130",
+      "hypothesis": "The candidate has demonstrated experience with Agile methodologies.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0131",
+      "hypothesis": "The candidate has demonstrated experience with Scrum.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "supported",
+      "gold_quote": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups."
+    },
+    {
+      "id": "pair-R-0132",
+      "hypothesis": "The candidate has demonstrated experience with Scrum.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0133",
+      "hypothesis": "The candidate has demonstrated experience with attention to detail.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0134",
+      "hypothesis": "The candidate has demonstrated experience with attention to detail.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0135",
+      "hypothesis": "The candidate has demonstrated experience with code quality.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "partial",
+      "gold_quote": "Wrote unit and integration tests for legacy and new code to improve application reliability."
+    },
+    {
+      "id": "pair-R-0136",
+      "hypothesis": "The candidate has demonstrated experience with code quality.",
+      "evidence": "Co-authored code quality research based on static analysis of 482 open-source repositories.",
+      "gold_status": "supported",
+      "gold_quote": "Co-authored code quality research based on static analysis of 482 open-source repositories."
+    },
+    {
+      "id": "pair-R-0137",
+      "hypothesis": "The candidate has demonstrated experience with dealing with multiple teams.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "with civil engineers and planners"
+    },
+    {
+      "id": "pair-R-0138",
+      "hypothesis": "The candidate has demonstrated experience with dealing with multiple teams.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0139",
+      "hypothesis": "The candidate has demonstrated experience with public sector experience.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0140",
+      "hypothesis": "The candidate has demonstrated experience with public sector experience.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0141",
+      "hypothesis": "The candidate has demonstrated experience with break down larger projects into individual tasks.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0142",
+      "hypothesis": "The candidate has demonstrated experience with break down larger projects into individual tasks.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0143",
+      "hypothesis": "The candidate has demonstrated experience with deliver them in multiple phases.",
+      "evidence": "Delivered client features in Angular, wrote unit and integration tests, and deployed Dockerized apps through Git-based CI/CD.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0144",
+      "hypothesis": "The candidate has demonstrated experience with deliver them in multiple phases.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0145",
+      "hypothesis": "The candidate has demonstrated experience with support your peers and stakeholders in the product development lifecycle.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0146",
+      "hypothesis": "The candidate has demonstrated experience with support your peers and stakeholders in the product development lifecycle.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "partial",
+      "gold_quote": "contributing to sprint planning and standups"
+    },
+    {
+      "id": "pair-R-0147",
+      "hypothesis": "The candidate has demonstrated experience with collaborating with product management.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0148",
+      "hypothesis": "The candidate has demonstrated experience with collaborating with product management.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0149",
+      "hypothesis": "The candidate has demonstrated experience with support the operations and availability of your team’s artifacts.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0150",
+      "hypothesis": "The candidate has demonstrated experience with support the operations and availability of your team’s artifacts.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0151",
+      "hypothesis": "The candidate has demonstrated experience with creating and monitoring metrics.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0152",
+      "hypothesis": "The candidate has demonstrated experience with creating and monitoring metrics.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0153",
+      "hypothesis": "The candidate has demonstrated experience with engaging in growth and development activities.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0154",
+      "hypothesis": "The candidate has demonstrated experience with engaging in growth and development activities.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0155",
+      "hypothesis": "The candidate has demonstrated experience with experience as a software engineer.",
+      "evidence": "Associate Software Engineer",
+      "gold_status": "supported",
+      "gold_quote": "Associate Software Engineer"
+    },
+    {
+      "id": "pair-R-0156",
+      "hypothesis": "The candidate has demonstrated experience with experience as a software engineer.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "supported",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0157",
+      "hypothesis": "The candidate has demonstrated experience with shipping web apps.",
+      "evidence": "Delivered client features in Angular, wrote unit and integration tests, and deployed Dockerized apps through Git-based CI/CD.",
+      "gold_status": "supported",
+      "gold_quote": "Delivered client features in Angular, wrote unit and integration tests, and deployed Dockerized apps through Git-based CI/CD."
+    },
+    {
+      "id": "pair-R-0158",
+      "hypothesis": "The candidate has demonstrated experience with shipping web apps.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "supported",
+      "gold_quote": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups."
+    },
+    {
+      "id": "pair-R-0159",
+      "hypothesis": "The candidate has demonstrated experience with React.",
+      "evidence": "React",
+      "gold_status": "partial",
+      "gold_quote": "React"
+    },
+    {
+      "id": "pair-R-0160",
+      "hypothesis": "The candidate has demonstrated experience with React.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "supported",
+      "gold_quote": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages."
+    },
+    {
+      "id": "pair-R-0161",
+      "hypothesis": "The candidate has demonstrated experience with Vue.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0162",
+      "hypothesis": "The candidate has demonstrated experience with Vue.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0163",
+      "hypothesis": "The candidate has demonstrated experience with shipping mobile apps.",
+      "evidence": "Delivered client features in Angular, wrote unit and integration tests, and deployed Dockerized apps through Git-based CI/CD.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0164",
+      "hypothesis": "The candidate has demonstrated experience with shipping mobile apps.",
+      "evidence": "Built Moodle and WordPress plugins and parsed Moodle HTML for an Ionic mobile interface.",
+      "gold_status": "supported",
+      "gold_quote": "parsed Moodle HTML for an Ionic mobile interface"
+    },
+    {
+      "id": "pair-R-0165",
+      "hypothesis": "The candidate has demonstrated experience with React Native.",
+      "evidence": "React",
+      "gold_status": "partial",
+      "gold_quote": "React"
+    },
+    {
+      "id": "pair-R-0166",
+      "hypothesis": "The candidate has demonstrated experience with React Native.",
+      "evidence": "Designed and built a React editor, a FastAPI REST API, and SQLAlchemy-backed SQLite storage.",
+      "gold_status": "partial",
+      "gold_quote": "Designed and built a React editor"
+    },
+    {
+      "id": "pair-R-0167",
+      "hypothesis": "The candidate has demonstrated experience with designing, developing and launching APIs at scale.",
+      "evidence": "Builds responsive interfaces and REST APIs.",
+      "gold_status": "partial",
+      "gold_quote": "Builds responsive interfaces and REST APIs."
+    },
+    {
+      "id": "pair-R-0168",
+      "hypothesis": "The candidate has demonstrated experience with designing, developing and launching APIs at scale.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0169",
+      "hypothesis": "The candidate has demonstrated experience with Kotlin.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0170",
+      "hypothesis": "The candidate has demonstrated experience with Kotlin.",
+      "evidence": "Built 2 ChatGPT drafting tools with React and TypeScript that stream drafts for review on Windows.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0171",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies.",
+      "gold_status": "supported",
+      "gold_quote": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies."
+    },
+    {
+      "id": "pair-R-0172",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0173",
+      "hypothesis": "The candidate has demonstrated experience with writing clear, easily understood, well tested and extensible code.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "partial",
+      "gold_quote": "Wrote unit and integration tests for legacy and new code to improve application reliability."
+    },
+    {
+      "id": "pair-R-0174",
+      "hypothesis": "The candidate has demonstrated experience with writing clear, easily understood, well tested and extensible code.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0175",
+      "hypothesis": "The candidate has demonstrated experience with navigating a large code base.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0176",
+      "hypothesis": "The candidate has demonstrated experience with navigating a large code base.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0177",
+      "hypothesis": "The candidate has demonstrated experience with debugging others' code.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0178",
+      "hypothesis": "The candidate has demonstrated experience with debugging others' code.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0179",
+      "hypothesis": "The candidate has demonstrated experience with code reviews.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0180",
+      "hypothesis": "The candidate has demonstrated experience with code reviews.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0181",
+      "hypothesis": "The candidate has demonstrated experience with take ownership of your growth.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0182",
+      "hypothesis": "The candidate has demonstrated experience with take ownership of your growth.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0183",
+      "hypothesis": "The candidate has demonstrated experience with proactively seeking feedback.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0184",
+      "hypothesis": "The candidate has demonstrated experience with proactively seeking feedback.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0185",
+      "hypothesis": "The candidate has demonstrated experience with verbal and written communication skills.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0186",
+      "hypothesis": "The candidate has demonstrated experience with verbal and written communication skills.",
+      "evidence": "Built 2 ChatGPT drafting tools with React and TypeScript that stream drafts for review on Windows.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0187",
+      "hypothesis": "The candidate has demonstrated experience with Bachelor’s degree in a related field.",
+      "evidence": "Bachelor of Computer Science and Engineering",
+      "gold_status": "supported",
+      "gold_quote": "Bachelor of Computer Science and Engineering"
+    },
+    {
+      "id": "pair-R-0188",
+      "hypothesis": "The candidate has demonstrated experience with Bachelor’s degree in a related field.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0189",
+      "hypothesis": "The candidate has demonstrated experience with work closely with project management, design, and development teams.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0190",
+      "hypothesis": "The candidate has demonstrated experience with work closely with project management, design, and development teams.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0191",
+      "hypothesis": "The candidate has demonstrated experience with make a fashionable, usable and interactive interface for multiple devices.",
+      "evidence": "Built Moodle and WordPress plugins and parsed Moodle HTML for an Ionic mobile interface.",
+      "gold_status": "partial",
+      "gold_quote": "Built Moodle and WordPress plugins and parsed Moodle HTML for an Ionic mobile interface."
+    },
+    {
+      "id": "pair-R-0192",
+      "hypothesis": "The candidate has demonstrated experience with make a fashionable, usable and interactive interface for multiple devices.",
+      "evidence": "Designed and built a React editor, a FastAPI REST API, and SQLAlchemy-backed SQLite storage.",
+      "gold_status": "partial",
+      "gold_quote": "Designed and built a React editor, a FastAPI REST API, and SQLAlchemy-backed SQLite storage."
+    },
+    {
+      "id": "pair-R-0193",
+      "hypothesis": "The candidate has demonstrated experience with Lead the planning and implementation of the new User Experience (UX).",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0194",
+      "hypothesis": "The candidate has demonstrated experience with Lead the planning and implementation of the new User Experience (UX).",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0195",
+      "hypothesis": "The candidate has demonstrated experience with intuitive design and customer usability.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0196",
+      "hypothesis": "The candidate has demonstrated experience with intuitive design and customer usability.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0197",
+      "hypothesis": "The candidate has demonstrated experience with establish, maintain, and document standards for the design, development, and consistent use of User Interface (UI) elements.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0198",
+      "hypothesis": "The candidate has demonstrated experience with establish, maintain, and document standards for the design, development, and consistent use of User Interface (UI) elements.",
+      "evidence": "Self-hosted application tracking and document automation",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0199",
+      "hypothesis": "The candidate has demonstrated experience with migrating and modernizing existing user interfaces.",
+      "evidence": "Builds responsive interfaces and REST APIs.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0200",
+      "hypothesis": "The candidate has demonstrated experience with migrating and modernizing existing user interfaces.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0201",
+      "hypothesis": "The candidate has demonstrated experience with Collaborate with API and backend development teams.",
+      "evidence": "Designed and built a React editor, a FastAPI REST API, and SQLAlchemy-backed SQLite storage.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0202",
+      "hypothesis": "The candidate has demonstrated experience with Collaborate with API and backend development teams.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0203",
+      "hypothesis": "The candidate has demonstrated experience with Optimize front-end applications for speed, scalability, responsiveness, and overall performance.",
+      "evidence": "Provisioned Linux environments and deployed Dockerized applications through Git-based CI/CD.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0204",
+      "hypothesis": "The candidate has demonstrated experience with Optimize front-end applications for speed, scalability, responsiveness, and overall performance.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "partial",
+      "gold_quote": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages."
+    },
+    {
+      "id": "pair-R-0205",
+      "hypothesis": "The candidate has demonstrated experience with Analyze performance and usability issues.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0206",
+      "hypothesis": "The candidate has demonstrated experience with Analyze performance and usability issues.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0207",
+      "hypothesis": "The candidate has demonstrated experience with identify bottlenecks.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0208",
+      "hypothesis": "The candidate has demonstrated experience with identify bottlenecks.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0209",
+      "hypothesis": "The candidate has demonstrated experience with Develop modular, reusable, and maintainable front-end components.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0210",
+      "hypothesis": "The candidate has demonstrated experience with Develop modular, reusable, and maintainable front-end components.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0211",
+      "hypothesis": "The candidate has demonstrated experience with Maintain, enhance, and expand the shared UI component library.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0212",
+      "hypothesis": "The candidate has demonstrated experience with Maintain, enhance, and expand the shared UI component library.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0213",
+      "hypothesis": "The candidate has demonstrated experience with .NET (C#).",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "supported",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0214",
+      "hypothesis": "The candidate has demonstrated experience with .NET (C#).",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0215",
+      "hypothesis": "The candidate has demonstrated experience with Front-end development experience.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0216",
+      "hypothesis": "The candidate has demonstrated experience with Front-end development experience.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "supported",
+      "gold_quote": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages."
+    },
+    {
+      "id": "pair-R-0217",
+      "hypothesis": "The candidate has demonstrated experience with MVC-type frameworks.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0218",
+      "hypothesis": "The candidate has demonstrated experience with MVC-type frameworks.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0219",
+      "hypothesis": "The candidate has demonstrated experience with Angular.",
+      "evidence": "Angular",
+      "gold_status": "partial",
+      "gold_quote": "Angular"
+    },
+    {
+      "id": "pair-R-0220",
+      "hypothesis": "The candidate has demonstrated experience with Angular.",
+      "evidence": "Delivered client features in Angular, wrote unit and integration tests, and deployed Dockerized apps through Git-based CI/CD.",
+      "gold_status": "supported",
+      "gold_quote": "Delivered client features in Angular, wrote unit and integration tests, and deployed Dockerized apps through Git-based CI/CD."
+    },
+    {
+      "id": "pair-R-0221",
+      "hypothesis": "The candidate has demonstrated experience with Vue.js.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0222",
+      "hypothesis": "The candidate has demonstrated experience with Vue.js.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0223",
+      "hypothesis": "The candidate has demonstrated experience with React.js.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "supported",
+      "gold_quote": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages."
+    },
+    {
+      "id": "pair-R-0224",
+      "hypothesis": "The candidate has demonstrated experience with React.js.",
+      "evidence": "Built 2 ChatGPT drafting tools with React and TypeScript that stream drafts for review on Windows.",
+      "gold_status": "supported",
+      "gold_quote": "Built 2 ChatGPT drafting tools with React and TypeScript that stream drafts for review on Windows."
+    },
+    {
+      "id": "pair-R-0225",
+      "hypothesis": "The candidate has demonstrated experience with Flutter.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0226",
+      "hypothesis": "The candidate has demonstrated experience with Flutter.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0227",
+      "hypothesis": "The candidate has demonstrated experience with Blazor.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0228",
+      "hypothesis": "The candidate has demonstrated experience with Blazor.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0229",
+      "hypothesis": "The candidate has demonstrated experience with markup languages.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0230",
+      "hypothesis": "The candidate has demonstrated experience with markup languages.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "partial",
+      "gold_quote": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages."
+    },
+    {
+      "id": "pair-R-0231",
+      "hypothesis": "The candidate has demonstrated experience with browser testing and debugging.",
+      "evidence": "Automated Testing & Delivery",
+      "gold_status": "partial",
+      "gold_quote": "Automated Testing & Delivery"
+    },
+    {
+      "id": "pair-R-0232",
+      "hypothesis": "The candidate has demonstrated experience with browser testing and debugging.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0233",
+      "hypothesis": "The candidate has demonstrated experience with entire web development process.",
+      "evidence": "Full Stack Web Developer",
+      "gold_status": "partial",
+      "gold_quote": "Full Stack Web Developer"
+    },
+    {
+      "id": "pair-R-0234",
+      "hypothesis": "The candidate has demonstrated experience with entire web development process.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "partial",
+      "gold_quote": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups."
+    },
+    {
+      "id": "pair-R-0235",
+      "hypothesis": "The candidate has demonstrated experience with RESTful APIs.",
+      "evidence": "REST APIs",
+      "gold_status": "partial",
+      "gold_quote": "REST APIs"
+    },
+    {
+      "id": "pair-R-0236",
+      "hypothesis": "The candidate has demonstrated experience with RESTful APIs.",
+      "evidence": "Builds responsive interfaces and REST APIs.",
+      "gold_status": "supported",
+      "gold_quote": "Builds responsive interfaces and REST APIs."
+    },
+    {
+      "id": "pair-R-0237",
+      "hypothesis": "The candidate has demonstrated experience with asynchronous workflows.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0238",
+      "hypothesis": "The candidate has demonstrated experience with asynchronous workflows.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0239",
+      "hypothesis": "The candidate has demonstrated experience with data serialization.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0240",
+      "hypothesis": "The candidate has demonstrated experience with data serialization.",
+      "evidence": "Backend & Data",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0241",
+      "hypothesis": "The candidate has demonstrated experience with authentication flows (JWT, OAuth).",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0242",
+      "hypothesis": "The candidate has demonstrated experience with authentication flows (JWT, OAuth).",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0243",
+      "hypothesis": "The candidate has demonstrated experience with session management.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0244",
+      "hypothesis": "The candidate has demonstrated experience with session management.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0245",
+      "hypothesis": "The candidate has demonstrated experience with layout aesthetics.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "partial",
+      "gold_quote": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages."
+    },
+    {
+      "id": "pair-R-0246",
+      "hypothesis": "The candidate has demonstrated experience with layout aesthetics.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0247",
+      "hypothesis": "The candidate has demonstrated experience with analytical, problem solving, and multitasking skills.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0248",
+      "hypothesis": "The candidate has demonstrated experience with analytical, problem solving, and multitasking skills.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0249",
+      "hypothesis": "The candidate has demonstrated experience with Problem solving skills.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0250",
+      "hypothesis": "The candidate has demonstrated experience with Problem solving skills.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0251",
+      "hypothesis": "The candidate has demonstrated experience with desire to learn.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0252",
+      "hypothesis": "The candidate has demonstrated experience with desire to learn.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0253",
+      "hypothesis": "The candidate has demonstrated experience with Git.",
+      "evidence": "Git",
+      "gold_status": "partial",
+      "gold_quote": "Git"
+    },
+    {
+      "id": "pair-R-0254",
+      "hypothesis": "The candidate has demonstrated experience with Git.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "partial",
+      "gold_quote": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour."
+    },
+    {
+      "id": "pair-R-0255",
+      "hypothesis": "The candidate has demonstrated experience with version control strategies.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0256",
+      "hypothesis": "The candidate has demonstrated experience with version control strategies.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0257",
+      "hypothesis": "The candidate has demonstrated experience with information security practices.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0258",
+      "hypothesis": "The candidate has demonstrated experience with information security practices.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0259",
+      "hypothesis": "The candidate has demonstrated experience with Technical writing skills.",
+      "evidence": "Responsive portfolio and technical publishing site",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0260",
+      "hypothesis": "The candidate has demonstrated experience with Technical writing skills.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0261",
+      "hypothesis": "The candidate has demonstrated experience with Component documentation.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0262",
+      "hypothesis": "The candidate has demonstrated experience with Component documentation.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0263",
+      "hypothesis": "The candidate has demonstrated experience with Requirements documents.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0264",
+      "hypothesis": "The candidate has demonstrated experience with Requirements documents.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0265",
+      "hypothesis": "The candidate has demonstrated experience with navigate the codebase, development tools, and SaaS product.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0266",
+      "hypothesis": "The candidate has demonstrated experience with navigate the codebase, development tools, and SaaS product.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0267",
+      "hypothesis": "The candidate has demonstrated experience with deliver production-ready front-end features and enhancements.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0268",
+      "hypothesis": "The candidate has demonstrated experience with deliver production-ready front-end features and enhancements.",
+      "evidence": "Delivered client features in Angular, wrote unit and integration tests, and deployed Dockerized apps through Git-based CI/CD.",
+      "gold_status": "supported",
+      "gold_quote": "Delivered client features in Angular, wrote unit and integration tests, and deployed Dockerized apps through Git-based CI/CD."
+    },
+    {
+      "id": "pair-R-0269",
+      "hypothesis": "The candidate has demonstrated experience with Write clean, maintainable, and well-tested code.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0270",
+      "hypothesis": "The candidate has demonstrated experience with Write clean, maintainable, and well-tested code.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "partial",
+      "gold_quote": "Wrote unit and integration tests for legacy and new code to improve application reliability."
+    },
+    {
+      "id": "pair-R-0271",
+      "hypothesis": "The candidate has demonstrated experience with Collaborate effectively with Product, Design, QA, and Engineering.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0272",
+      "hypothesis": "The candidate has demonstrated experience with Collaborate effectively with Product, Design, QA, and Engineering.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0273",
+      "hypothesis": "The candidate has demonstrated experience with understanding of customer needs and key product workflows.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0274",
+      "hypothesis": "The candidate has demonstrated experience with understanding of customer needs and key product workflows.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0275",
+      "hypothesis": "The candidate has demonstrated experience with identify opportunities to improve usability, accessibility, performance, and overall user experience.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0276",
+      "hypothesis": "The candidate has demonstrated experience with identify opportunities to improve usability, accessibility, performance, and overall user experience.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0277",
+      "hypothesis": "The candidate has demonstrated experience with Take ownership of assigned projects.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0278",
+      "hypothesis": "The candidate has demonstrated experience with Take ownership of assigned projects.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0279",
+      "hypothesis": "The candidate has demonstrated experience with Contribute constructively to code reviews.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0280",
+      "hypothesis": "The candidate has demonstrated experience with Contribute constructively to code reviews.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0281",
+      "hypothesis": "The candidate has demonstrated experience with reliable team member.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "partial",
+      "gold_quote": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups."
+    },
+    {
+      "id": "pair-R-0282",
+      "hypothesis": "The candidate has demonstrated experience with reliable team member.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0283",
+      "hypothesis": "The candidate has demonstrated experience with communicates clearly.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0284",
+      "hypothesis": "The candidate has demonstrated experience with communicates clearly.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0285",
+      "hypothesis": "The candidate has demonstrated experience with design and build an operational management console.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0286",
+      "hypothesis": "The candidate has demonstrated experience with design and build an operational management console.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0287",
+      "hypothesis": "The candidate has demonstrated experience with creating robust RESTful APIs.",
+      "evidence": "Builds responsive interfaces and REST APIs.",
+      "gold_status": "supported",
+      "gold_quote": "Builds responsive interfaces and REST APIs."
+    },
+    {
+      "id": "pair-R-0288",
+      "hypothesis": "The candidate has demonstrated experience with creating robust RESTful APIs.",
+      "evidence": "REST APIs",
+      "gold_status": "partial",
+      "gold_quote": "REST APIs"
+    },
+    {
+      "id": "pair-R-0289",
+      "hypothesis": "The candidate has demonstrated experience with implementing state machine workflows.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0290",
+      "hypothesis": "The candidate has demonstrated experience with implementing state machine workflows.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0291",
+      "hypothesis": "The candidate has demonstrated experience with delivering resilient user interfaces.",
+      "evidence": "Builds responsive interfaces and REST APIs.",
+      "gold_status": "partial",
+      "gold_quote": "Builds responsive interfaces and REST APIs."
+    },
+    {
+      "id": "pair-R-0292",
+      "hypothesis": "The candidate has demonstrated experience with delivering resilient user interfaces.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "partial",
+      "gold_quote": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages."
+    },
+    {
+      "id": "pair-R-0293",
+      "hypothesis": "The candidate has demonstrated experience with Design and implement structured, high-performance RESTful APIs.",
+      "evidence": "REST APIs",
+      "gold_status": "partial",
+      "gold_quote": "REST APIs"
+    },
+    {
+      "id": "pair-R-0294",
+      "hypothesis": "The candidate has demonstrated experience with Design and implement structured, high-performance RESTful APIs.",
+      "evidence": "Builds responsive interfaces and REST APIs.",
+      "gold_status": "partial",
+      "gold_quote": "Builds responsive interfaces and REST APIs."
+    },
+    {
+      "id": "pair-R-0295",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies.",
+      "gold_status": "supported",
+      "gold_quote": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies."
+    },
+    {
+      "id": "pair-R-0296",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0297",
+      "hypothesis": "The candidate has demonstrated experience with Model and enforce validated state transitions.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0298",
+      "hypothesis": "The candidate has demonstrated experience with Model and enforce validated state transitions.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0299",
+      "hypothesis": "The candidate has demonstrated experience with maintain modular heuristic scoring services.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0300",
+      "hypothesis": "The candidate has demonstrated experience with maintain modular heuristic scoring services.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0301",
+      "hypothesis": "The candidate has demonstrated experience with Build efficient, server-side pagination, sorting, and filtering mechanisms over datasets.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0302",
+      "hypothesis": "The candidate has demonstrated experience with Build efficient, server-side pagination, sorting, and filtering mechanisms over datasets.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0303",
+      "hypothesis": "The candidate has demonstrated experience with Develop responsive, single-page client applications.",
+      "evidence": "Builds responsive interfaces and REST APIs.",
+      "gold_status": "partial",
+      "gold_quote": "Builds responsive interfaces and REST APIs."
+    },
+    {
+      "id": "pair-R-0304",
+      "hypothesis": "The candidate has demonstrated experience with Develop responsive, single-page client applications.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "partial",
+      "gold_quote": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages."
+    },
+    {
+      "id": "pair-R-0305",
+      "hypothesis": "The candidate has demonstrated experience with React.",
+      "evidence": "React",
+      "gold_status": "partial",
+      "gold_quote": "React"
+    },
+    {
+      "id": "pair-R-0306",
+      "hypothesis": "The candidate has demonstrated experience with React.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "supported",
+      "gold_quote": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages."
+    },
+    {
+      "id": "pair-R-0307",
+      "hypothesis": "The candidate has demonstrated experience with Vue.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0308",
+      "hypothesis": "The candidate has demonstrated experience with Vue.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0309",
+      "hypothesis": "The candidate has demonstrated experience with TypeScript.",
+      "evidence": "TypeScript",
+      "gold_status": "partial",
+      "gold_quote": "TypeScript"
+    },
+    {
+      "id": "pair-R-0310",
+      "hypothesis": "The candidate has demonstrated experience with TypeScript.",
+      "evidence": "Built 2 ChatGPT drafting tools with React and TypeScript that stream drafts for review on Windows.",
+      "gold_status": "supported",
+      "gold_quote": "Built 2 ChatGPT drafting tools with React and TypeScript that stream drafts for review on Windows."
+    },
+    {
+      "id": "pair-R-0311",
+      "hypothesis": "The candidate has demonstrated experience with Implement clear data visualizations.",
+      "evidence": "Backend & Data",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0312",
+      "hypothesis": "The candidate has demonstrated experience with Implement clear data visualizations.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0313",
+      "hypothesis": "The candidate has demonstrated experience with responsive loading states.",
+      "evidence": "Builds responsive interfaces and REST APIs.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0314",
+      "hypothesis": "The candidate has demonstrated experience with responsive loading states.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0315",
+      "hypothesis": "The candidate has demonstrated experience with graceful error handling.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0316",
+      "hypothesis": "The candidate has demonstrated experience with graceful error handling.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0317",
+      "hypothesis": "The candidate has demonstrated experience with Write automated unit tests for business logic and API endpoints.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "supported",
+      "gold_quote": "Wrote unit and integration tests for legacy and new code to improve application reliability."
+    },
+    {
+      "id": "pair-R-0318",
+      "hypothesis": "The candidate has demonstrated experience with Write automated unit tests for business logic and API endpoints.",
+      "evidence": "unit and integration tests",
+      "gold_status": "partial",
+      "gold_quote": "unit and integration tests"
+    },
+    {
+      "id": "pair-R-0319",
+      "hypothesis": "The candidate has demonstrated experience with configure structured logging.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0320",
+      "hypothesis": "The candidate has demonstrated experience with configure structured logging.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0321",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies.",
+      "gold_status": "supported",
+      "gold_quote": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies."
+    },
+    {
+      "id": "pair-R-0322",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0323",
+      "hypothesis": "The candidate has demonstrated experience with building APIs using modern web frameworks.",
+      "evidence": "Builds responsive interfaces and REST APIs.",
+      "gold_status": "supported",
+      "gold_quote": "Builds responsive interfaces and REST APIs."
+    },
+    {
+      "id": "pair-R-0324",
+      "hypothesis": "The candidate has demonstrated experience with building APIs using modern web frameworks.",
+      "evidence": "Full Stack Web Developer",
+      "gold_status": "partial",
+      "gold_quote": "Full Stack Web Developer"
+    },
+    {
+      "id": "pair-R-0325",
+      "hypothesis": "The candidate has demonstrated experience with asynchronous programming.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0326",
+      "hypothesis": "The candidate has demonstrated experience with asynchronous programming.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0327",
+      "hypothesis": "The candidate has demonstrated experience with multi-threading.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0328",
+      "hypothesis": "The candidate has demonstrated experience with multi-threading.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0329",
+      "hypothesis": "The candidate has demonstrated experience with non-blocking I/O handling.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0330",
+      "hypothesis": "The candidate has demonstrated experience with non-blocking I/O handling.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0331",
+      "hypothesis": "The candidate has demonstrated experience with JavaScript/TypeScript.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0332",
+      "hypothesis": "The candidate has demonstrated experience with JavaScript/TypeScript.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "supported",
+      "gold_quote": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages."
+    },
+    {
+      "id": "pair-R-0333",
+      "hypothesis": "The candidate has demonstrated experience with frontend component frameworks.",
+      "evidence": "Frontend",
+      "gold_status": "partial",
+      "gold_quote": "Frontend"
+    },
+    {
+      "id": "pair-R-0334",
+      "hypothesis": "The candidate has demonstrated experience with frontend component frameworks.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "supported",
+      "gold_quote": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages."
+    },
+    {
+      "id": "pair-R-0335",
+      "hypothesis": "The candidate has demonstrated experience with managing client-side data fetching, caching, loading states, and error handling.",
+      "evidence": "Backend & Data",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0336",
+      "hypothesis": "The candidate has demonstrated experience with managing client-side data fetching, caching, loading states, and error handling.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0337",
+      "hypothesis": "The candidate has demonstrated experience with separation of concerns across route handlers, business services, and data layers.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0338",
+      "hypothesis": "The candidate has demonstrated experience with separation of concerns across route handlers, business services, and data layers.",
+      "evidence": "Kept 3 templates and up to 18 controls consistent across live previews and Playwright PDF exports.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0339",
+      "hypothesis": "The candidate has demonstrated experience with unit testing frameworks.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "partial",
+      "gold_quote": "Wrote unit and integration tests for legacy and new code to improve application reliability."
+    },
+    {
+      "id": "pair-R-0340",
+      "hypothesis": "The candidate has demonstrated experience with unit testing frameworks.",
+      "evidence": "Automated Testing & Delivery",
+      "gold_status": "partial",
+      "gold_quote": "Automated Testing & Delivery"
+    },
+    {
+      "id": "pair-R-0341",
+      "hypothesis": "The candidate has demonstrated experience with document technical decisions.",
+      "evidence": "Self-hosted application tracking and document automation",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0342",
+      "hypothesis": "The candidate has demonstrated experience with document technical decisions.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0343",
+      "hypothesis": "The candidate has demonstrated experience with explain architectural trade-offs.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0344",
+      "hypothesis": "The candidate has demonstrated experience with explain architectural trade-offs.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0345",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies.",
+      "gold_status": "supported",
+      "gold_quote": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies."
+    },
+    {
+      "id": "pair-R-0346",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0347",
+      "hypothesis": "The candidate has demonstrated experience with React.",
+      "evidence": "React",
+      "gold_status": "partial",
+      "gold_quote": "React"
+    },
+    {
+      "id": "pair-R-0348",
+      "hypothesis": "The candidate has demonstrated experience with React.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "supported",
+      "gold_quote": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages."
+    },
+    {
+      "id": "pair-R-0349",
+      "hypothesis": "The candidate has demonstrated experience with technical lead.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0350",
+      "hypothesis": "The candidate has demonstrated experience with technical lead.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0351",
+      "hypothesis": "The candidate has demonstrated experience with primary AI capability builder.",
+      "evidence": "Searchable project history for AI coding agents",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0352",
+      "hypothesis": "The candidate has demonstrated experience with primary AI capability builder.",
+      "evidence": "Aergia CV Builder",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0353",
+      "hypothesis": "The candidate has demonstrated experience with delivering priority use cases.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0354",
+      "hypothesis": "The candidate has demonstrated experience with delivering priority use cases.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0355",
+      "hypothesis": "The candidate has demonstrated experience with establishing robust engineering standards.",
+      "evidence": "Bachelor of Computer Science and Engineering",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0356",
+      "hypothesis": "The candidate has demonstrated experience with establishing robust engineering standards.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0357",
+      "hypothesis": "The candidate has demonstrated experience with provide technical guidance and direction.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0358",
+      "hypothesis": "The candidate has demonstrated experience with provide technical guidance and direction.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0359",
+      "hypothesis": "The candidate has demonstrated experience with building and deploying scalable agentic workflows.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0360",
+      "hypothesis": "The candidate has demonstrated experience with building and deploying scalable agentic workflows.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0361",
+      "hypothesis": "The candidate has demonstrated experience with machine learning models.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0362",
+      "hypothesis": "The candidate has demonstrated experience with machine learning models.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0363",
+      "hypothesis": "The candidate has demonstrated experience with Design, build and deploy end-to-end production artificial intelligence solutions.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0364",
+      "hypothesis": "The candidate has demonstrated experience with Design, build and deploy end-to-end production artificial intelligence solutions.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0365",
+      "hypothesis": "The candidate has demonstrated experience with agentic workflows and multi-agent orchestration.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0366",
+      "hypothesis": "The candidate has demonstrated experience with agentic workflows and multi-agent orchestration.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0367",
+      "hypothesis": "The candidate has demonstrated experience with Gemini Enterprise.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0368",
+      "hypothesis": "The candidate has demonstrated experience with Gemini Enterprise.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0369",
+      "hypothesis": "The candidate has demonstrated experience with AWS Bedrock.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0370",
+      "hypothesis": "The candidate has demonstrated experience with AWS Bedrock.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0371",
+      "hypothesis": "The candidate has demonstrated experience with Azure AI Foundry.",
+      "evidence": "Searchable project history for AI coding agents",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0372",
+      "hypothesis": "The candidate has demonstrated experience with Azure AI Foundry.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0373",
+      "hypothesis": "The candidate has demonstrated experience with retrieval-augmented generation pipelines.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0374",
+      "hypothesis": "The candidate has demonstrated experience with retrieval-augmented generation pipelines.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0375",
+      "hypothesis": "The candidate has demonstrated experience with chunking, embedding, vector store design and grounding.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0376",
+      "hypothesis": "The candidate has demonstrated experience with chunking, embedding, vector store design and grounding.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0377",
+      "hypothesis": "The candidate has demonstrated experience with machine learning model development.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0378",
+      "hypothesis": "The candidate has demonstrated experience with machine learning model development.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0379",
+      "hypothesis": "The candidate has demonstrated experience with feature engineering.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0380",
+      "hypothesis": "The candidate has demonstrated experience with feature engineering.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0381",
+      "hypothesis": "The candidate has demonstrated experience with engineering standards.",
+      "evidence": "Bachelor of Computer Science and Engineering",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0382",
+      "hypothesis": "The candidate has demonstrated experience with engineering standards.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0383",
+      "hypothesis": "The candidate has demonstrated experience with Git workflows.",
+      "evidence": "Git",
+      "gold_status": "partial",
+      "gold_quote": "Git"
+    },
+    {
+      "id": "pair-R-0384",
+      "hypothesis": "The candidate has demonstrated experience with Git workflows.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "partial",
+      "gold_quote": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour."
+    },
+    {
+      "id": "pair-R-0385",
+      "hypothesis": "The candidate has demonstrated experience with data and integration pipelines.",
+      "evidence": "unit and integration tests",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0386",
+      "hypothesis": "The candidate has demonstrated experience with data and integration pipelines.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0387",
+      "hypothesis": "The candidate has demonstrated experience with Teradata.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0388",
+      "hypothesis": "The candidate has demonstrated experience with Teradata.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0389",
+      "hypothesis": "The candidate has demonstrated experience with BigQuery.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0390",
+      "hypothesis": "The candidate has demonstrated experience with BigQuery.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0391",
+      "hypothesis": "The candidate has demonstrated experience with Salesforce.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0392",
+      "hypothesis": "The candidate has demonstrated experience with Salesforce.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0393",
+      "hypothesis": "The candidate has demonstrated experience with Provide technical leadership and hands-on guidance.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0394",
+      "hypothesis": "The candidate has demonstrated experience with Provide technical leadership and hands-on guidance.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0395",
+      "hypothesis": "The candidate has demonstrated experience with Partner with business intelligence stakeholders.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0396",
+      "hypothesis": "The candidate has demonstrated experience with Partner with business intelligence stakeholders.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0397",
+      "hypothesis": "The candidate has demonstrated experience with responsible evaluation practices.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0398",
+      "hypothesis": "The candidate has demonstrated experience with responsible evaluation practices.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0399",
+      "hypothesis": "The candidate has demonstrated experience with hallucination guardrails.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0400",
+      "hypothesis": "The candidate has demonstrated experience with hallucination guardrails.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0401",
+      "hypothesis": "The candidate has demonstrated experience with Maintain a continuous awareness of the rapidly evolving technological landscape.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0402",
+      "hypothesis": "The candidate has demonstrated experience with Maintain a continuous awareness of the rapidly evolving technological landscape.",
+      "evidence": "Designed and built a React editor, a FastAPI REST API, and SQLAlchemy-backed SQLite storage.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0403",
+      "hypothesis": "The candidate has demonstrated experience with Bachelor’s or Master’s degree in computer science, data science, engineering, statistics.",
+      "evidence": "Bachelor of Computer Science and Engineering",
+      "gold_status": "supported",
+      "gold_quote": "Bachelor of Computer Science and Engineering"
+    },
+    {
+      "id": "pair-R-0404",
+      "hypothesis": "The candidate has demonstrated experience with Bachelor’s or Master’s degree in computer science, data science, engineering, statistics.",
+      "evidence": "Master of Computer Science",
+      "gold_status": "supported",
+      "gold_quote": "Master of Computer Science"
+    },
+    {
+      "id": "pair-R-0405",
+      "hypothesis": "The candidate has demonstrated experience with data science, machine learning or AI engineering experience.",
+      "evidence": "Bachelor of Computer Science and Engineering",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0406",
+      "hypothesis": "The candidate has demonstrated experience with data science, machine learning or AI engineering experience.",
+      "evidence": "Master of Computer Science",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0407",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies.",
+      "gold_status": "supported",
+      "gold_quote": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies."
+    },
+    {
+      "id": "pair-R-0408",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0409",
+      "hypothesis": "The candidate has demonstrated experience with SQL.",
+      "evidence": "SQL",
+      "gold_status": "partial",
+      "gold_quote": "SQL"
+    },
+    {
+      "id": "pair-R-0410",
+      "hypothesis": "The candidate has demonstrated experience with SQL.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0411",
+      "hypothesis": "The candidate has demonstrated experience with enterprise data warehouse experience.",
+      "evidence": "Backend & Data",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0412",
+      "hypothesis": "The candidate has demonstrated experience with enterprise data warehouse experience.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0413",
+      "hypothesis": "The candidate has demonstrated experience with generative AI delivery.",
+      "evidence": "Automated Testing & Delivery",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0414",
+      "hypothesis": "The candidate has demonstrated experience with generative AI delivery.",
+      "evidence": "Searchable project history for AI coding agents",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0415",
+      "hypothesis": "The candidate has demonstrated experience with agentic workflows.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0416",
+      "hypothesis": "The candidate has demonstrated experience with agentic workflows.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0417",
+      "hypothesis": "The candidate has demonstrated experience with retrieval-augmented generation.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0418",
+      "hypothesis": "The candidate has demonstrated experience with retrieval-augmented generation.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0419",
+      "hypothesis": "The candidate has demonstrated experience with building solutions on at least one major cloud artificial intelligence platform.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0420",
+      "hypothesis": "The candidate has demonstrated experience with building solutions on at least one major cloud artificial intelligence platform.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0421",
+      "hypothesis": "The candidate has demonstrated experience with machine learning foundations.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0422",
+      "hypothesis": "The candidate has demonstrated experience with machine learning foundations.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0423",
+      "hypothesis": "The candidate has demonstrated experience with scikit-learn.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0424",
+      "hypothesis": "The candidate has demonstrated experience with scikit-learn.",
+      "evidence": "Built a Python CLI with a knowledge graph linking bugs, technical decisions, files, and dependencies.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0425",
+      "hypothesis": "The candidate has demonstrated experience with XGBoost.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0426",
+      "hypothesis": "The candidate has demonstrated experience with XGBoost.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0427",
+      "hypothesis": "The candidate has demonstrated experience with PyTorch.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0428",
+      "hypothesis": "The candidate has demonstrated experience with PyTorch.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0429",
+      "hypothesis": "The candidate has demonstrated experience with Git-based development workflows.",
+      "evidence": "Provisioned Linux environments and deployed Dockerized applications through Git-based CI/CD.",
+      "gold_status": "supported",
+      "gold_quote": "Provisioned Linux environments and deployed Dockerized applications through Git-based CI/CD."
+    },
+    {
+      "id": "pair-R-0430",
+      "hypothesis": "The candidate has demonstrated experience with Git-based development workflows.",
+      "evidence": "Delivered client features in Angular, wrote unit and integration tests, and deployed Dockerized apps through Git-based CI/CD.",
+      "gold_status": "supported",
+      "gold_quote": "Delivered client features in Angular, wrote unit and integration tests, and deployed Dockerized apps through Git-based CI/CD."
+    },
+    {
+      "id": "pair-R-0431",
+      "hypothesis": "The candidate has demonstrated experience with software engineering best practices.",
+      "evidence": "Associate Software Engineer",
+      "gold_status": "partial",
+      "gold_quote": "Associate Software Engineer"
+    },
+    {
+      "id": "pair-R-0432",
+      "hypothesis": "The candidate has demonstrated experience with software engineering best practices.",
+      "evidence": "Bachelor of Computer Science and Engineering",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0433",
+      "hypothesis": "The candidate has demonstrated experience with forward-looking mindset.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0434",
+      "hypothesis": "The candidate has demonstrated experience with forward-looking mindset.",
+      "evidence": "Built responsive Astro pages with React, TypeScript, and Tailwind CSS for GitHub Pages.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0435",
+      "hypothesis": "The candidate has demonstrated experience with communicate effectively with all levels of the organization.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0436",
+      "hypothesis": "The candidate has demonstrated experience with communicate effectively with all levels of the organization.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0437",
+      "hypothesis": "The candidate has demonstrated experience with data analytical and problem solving skills.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0438",
+      "hypothesis": "The candidate has demonstrated experience with data analytical and problem solving skills.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0439",
+      "hypothesis": "The candidate has demonstrated experience with cloud-based technologies and services.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0440",
+      "hypothesis": "The candidate has demonstrated experience with cloud-based technologies and services.",
+      "evidence": "Shipped web and mobile features in Angular, Laravel, and Ionic on a 20-person Scrum team, contributing to sprint planning and standups.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0441",
+      "hypothesis": "The candidate has demonstrated experience with AWS.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0442",
+      "hypothesis": "The candidate has demonstrated experience with AWS.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0443",
+      "hypothesis": "The candidate has demonstrated experience with Relevant certifications.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0444",
+      "hypothesis": "The candidate has demonstrated experience with Relevant certifications.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0445",
+      "hypothesis": "The candidate has demonstrated experience with MLOps.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0446",
+      "hypothesis": "The candidate has demonstrated experience with MLOps.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0447",
+      "hypothesis": "The candidate has demonstrated experience with LLMOps.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0448",
+      "hypothesis": "The candidate has demonstrated experience with LLMOps.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0449",
+      "hypothesis": "The candidate has demonstrated experience with modelling and optimization techniques.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0450",
+      "hypothesis": "The candidate has demonstrated experience with modelling and optimization techniques.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0451",
+      "hypothesis": "The candidate has demonstrated experience with constraint programming.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0452",
+      "hypothesis": "The candidate has demonstrated experience with constraint programming.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0453",
+      "hypothesis": "The candidate has demonstrated experience with operations research.",
+      "evidence": "Research Assistant",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0454",
+      "hypothesis": "The candidate has demonstrated experience with operations research.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0455",
+      "hypothesis": "The candidate has demonstrated experience with Salesforce.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0456",
+      "hypothesis": "The candidate has demonstrated experience with Salesforce.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0457",
+      "hypothesis": "The candidate has demonstrated experience with Tableau.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0458",
+      "hypothesis": "The candidate has demonstrated experience with Tableau.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0459",
+      "hypothesis": "The candidate has demonstrated experience with Telco experience.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0460",
+      "hypothesis": "The candidate has demonstrated experience with Telco experience.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0461",
+      "hypothesis": "The candidate has demonstrated experience with collaborate with world-class engineers to solve real-world challenges across the software stack.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0462",
+      "hypothesis": "The candidate has demonstrated experience with collaborate with world-class engineers to solve real-world challenges across the software stack.",
+      "evidence": "Associate Software Engineer",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0463",
+      "hypothesis": "The candidate has demonstrated experience with contribute to software systems.",
+      "evidence": "Associate Software Engineer",
+      "gold_status": "partial",
+      "gold_quote": "Associate Software Engineer"
+    },
+    {
+      "id": "pair-R-0464",
+      "hypothesis": "The candidate has demonstrated experience with contribute to software systems.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "partial",
+      "gold_quote": "Wrote unit and integration tests for legacy and new code to improve application reliability."
+    },
+    {
+      "id": "pair-R-0465",
+      "hypothesis": "The candidate has demonstrated experience with systems programming.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0466",
+      "hypothesis": "The candidate has demonstrated experience with systems programming.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0467",
+      "hypothesis": "The candidate has demonstrated experience with networking.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0468",
+      "hypothesis": "The candidate has demonstrated experience with networking.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0469",
+      "hypothesis": "The candidate has demonstrated experience with embedded systems.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0470",
+      "hypothesis": "The candidate has demonstrated experience with embedded systems.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0471",
+      "hypothesis": "The candidate has demonstrated experience with distributed infrastructure.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0472",
+      "hypothesis": "The candidate has demonstrated experience with distributed infrastructure.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0473",
+      "hypothesis": "The candidate has demonstrated experience with higher-level application development or AI applications.",
+      "evidence": "Searchable project history for AI coding agents",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0474",
+      "hypothesis": "The candidate has demonstrated experience with higher-level application development or AI applications.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0475",
+      "hypothesis": "The candidate has demonstrated experience with working across multiple layers of a fully integrated AI-accelerated system.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0476",
+      "hypothesis": "The candidate has demonstrated experience with working across multiple layers of a fully integrated AI-accelerated system.",
+      "evidence": "Master of Computer Science",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0477",
+      "hypothesis": "The candidate has demonstrated experience with Collaborate with experienced engineers.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "with civil engineers and planners"
+    },
+    {
+      "id": "pair-R-0478",
+      "hypothesis": "The candidate has demonstrated experience with Collaborate with experienced engineers.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0479",
+      "hypothesis": "The candidate has demonstrated experience with Design, implement, test, and debug software solutions.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0480",
+      "hypothesis": "The candidate has demonstrated experience with Design, implement, test, and debug software solutions.",
+      "evidence": "Associate Software Engineer",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0481",
+      "hypothesis": "The candidate has demonstrated experience with low-level software components.",
+      "evidence": "Associate Software Engineer",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0482",
+      "hypothesis": "The candidate has demonstrated experience with low-level software components.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0483",
+      "hypothesis": "The candidate has demonstrated experience with Learn and contribute across multiple layers of a fully integrated AI-accelerated platform.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0484",
+      "hypothesis": "The candidate has demonstrated experience with Learn and contribute across multiple layers of a fully integrated AI-accelerated platform.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0485",
+      "hypothesis": "The candidate has demonstrated experience with debugging.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0486",
+      "hypothesis": "The candidate has demonstrated experience with debugging.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners."
+    },
+    {
+      "id": "pair-R-0487",
+      "hypothesis": "The candidate has demonstrated experience with performance optimization.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0488",
+      "hypothesis": "The candidate has demonstrated experience with performance optimization.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0489",
+      "hypothesis": "The candidate has demonstrated experience with system bring-up activities.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0490",
+      "hypothesis": "The candidate has demonstrated experience with system bring-up activities.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0491",
+      "hypothesis": "The candidate has demonstrated experience with Develop tools and infrastructure to improve observability, reliability, and scalability.",
+      "evidence": "Wrote unit and integration tests for legacy and new code to improve application reliability.",
+      "gold_status": "partial",
+      "gold_quote": "Wrote unit and integration tests for legacy and new code to improve application reliability."
+    },
+    {
+      "id": "pair-R-0492",
+      "hypothesis": "The candidate has demonstrated experience with Develop tools and infrastructure to improve observability, reliability, and scalability.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0493",
+      "hypothesis": "The candidate has demonstrated experience with Work cross-functionally with hardware, firmware, compiler, and infrastructure teams.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "partial",
+      "gold_quote": "with civil engineers and planners"
+    },
+    {
+      "id": "pair-R-0494",
+      "hypothesis": "The candidate has demonstrated experience with Work cross-functionally with hardware, firmware, compiler, and infrastructure teams.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0495",
+      "hypothesis": "The candidate has demonstrated experience with C/C++ programming languages.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0496",
+      "hypothesis": "The candidate has demonstrated experience with C/C++ programming languages.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0497",
+      "hypothesis": "The candidate has demonstrated experience with systems/socket programming.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0498",
+      "hypothesis": "The candidate has demonstrated experience with systems/socket programming.",
+      "evidence": "Integrated Claude Code, Codex, OpenCode, and Pi with CLI tools for project search and validation.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0499",
+      "hypothesis": "The candidate has demonstrated experience with networking.",
+      "evidence": "Improved legacy C# and .NET simulation code and built features with civil engineers and planners.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-R-0500",
+      "hypothesis": "The candidate has demonstrated experience with networking.",
+      "evidence": "Automated Windows and Linux releases with GitHub Actions and scripted a Playwright feature tour.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    }
+  ]
+}

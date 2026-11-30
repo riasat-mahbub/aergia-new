@@ -1,0 +1,3513 @@
+{
+  "items": [
+    {
+      "id": "pair-S-0001",
+      "hypothesis": "The candidate has demonstrated experience with support operational and administrative aspects of simulated and experiential learning.",
+      "evidence": "Coordinated scheduling, equipment, and learner records for 120 simulation sessions per year in a nursing program.",
+      "gold_status": "supported",
+      "gold_quote": "120 simulation sessions per year"
+    },
+    {
+      "id": "pair-S-0002",
+      "hypothesis": "The candidate has demonstrated experience with Develops Python-based software tools and data integrations.",
+      "evidence": "Skills: Python scripting, Docker, PostgreSQL, and introductory ETL pipeline work from a six-week course.",
+      "gold_status": "partial",
+      "gold_quote": "Skills: Python scripting, Docker, PostgreSQL"
+    },
+    {
+      "id": "pair-S-0003",
+      "hypothesis": "The candidate has demonstrated experience with creates documentation and training materials for users.",
+      "evidence": "Negotiated supplier contracts for a 40-store retail chain, cutting procurement costs by 12% annually.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0004",
+      "hypothesis": "The candidate has demonstrated experience with Design, develop, test, and deploy custom software solutions.",
+      "evidence": "No professional experience designing or deploying custom software; only completed a two-day coding bootcamp.",
+      "gold_status": "conflicting",
+      "gold_quote": "No professional experience designing or deploying custom software"
+    },
+    {
+      "id": "pair-S-0005",
+      "hypothesis": "The candidate has demonstrated experience with Analyze business requirements.",
+      "evidence": "Served on the committee that selected a requirements-management tool for the department, without hands-on analysis duties.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0006",
+      "hypothesis": "The candidate has demonstrated experience with troubleshoot technical issues.",
+      "evidence": "Resolved 30+ Tier-2 technical issues weekly, cutting average ticket resolution time from 9 hours to 3.",
+      "gold_status": "supported",
+      "gold_quote": "Resolved 30+ Tier-2 technical issues weekly"
+    },
+    {
+      "id": "pair-S-0007",
+      "hypothesis": "The candidate has demonstrated experience with implement innovative solutions.",
+      "evidence": "Completed a design-thinking workshop where teams pitched new product ideas to a panel of judges.",
+      "gold_status": "partial",
+      "gold_quote": "design-thinking workshop"
+    },
+    {
+      "id": "pair-S-0008",
+      "hypothesis": "The candidate has demonstrated experience with Develop and maintain secure applications and data processes.",
+      "evidence": "Coordinated a 12-city concert tour, managing vendor contracts and venue logistics for 30,000 attendees.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0009",
+      "hypothesis": "The candidate has demonstrated experience with Create and execute unit tests.",
+      "evidence": "Have not written unit tests in a professional role; my testing exposure is limited to a single classroom exercise.",
+      "gold_status": "conflicting",
+      "gold_quote": "Have not written unit tests in a professional role"
+    },
+    {
+      "id": "pair-S-0010",
+      "hypothesis": "The candidate has demonstrated experience with Develop, maintain, and update technical documentation.",
+      "evidence": "Currently enrolled in a technical writing certificate; have not yet produced documentation in a work setting.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0011",
+      "hypothesis": "The candidate has demonstrated experience with Manage Amazon Web Services Simple Storage Service (AWS S3) storage access and policies.",
+      "evidence": "Managed S3 bucket policies and IAM access for 40+ buckets, enforcing least-privilege across three environments.",
+      "gold_status": "supported",
+      "gold_quote": "Managed S3 bucket policies and IAM access"
+    },
+    {
+      "id": "pair-S-0012",
+      "hypothesis": "The candidate has demonstrated experience with conduct access audits.",
+      "evidence": "Familiar with access-review checklists; completed a short internal audit training module last spring.",
+      "gold_status": "partial",
+      "gold_quote": "access-review checklists"
+    },
+    {
+      "id": "pair-S-0013",
+      "hypothesis": "The candidate has demonstrated experience with Undergraduate degree in Computer Science or a related field.",
+      "evidence": "Managed $2.4M in annual media spend across paid search and social channels, improving return on ad spend by 28%.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0014",
+      "hypothesis": "The candidate has demonstrated experience with Experience designing, developing, testing, and deploying software applications.",
+      "evidence": "No end-to-end software delivery experience; worked only as a part-time QA observer for one semester.",
+      "gold_status": "conflicting",
+      "gold_quote": "No end-to-end software delivery experience"
+    },
+    {
+      "id": "pair-S-0015",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Currently learning Python through an online course, with no completed projects to show yet.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0016",
+      "hypothesis": "The candidate has demonstrated experience with Experience integrating applications with application programming interfaces (APIs).",
+      "evidence": "Integrated six internal applications with REST APIs, automating 15,000 daily record transfers.",
+      "gold_status": "supported",
+      "gold_quote": "Integrated six internal applications with REST APIs"
+    },
+    {
+      "id": "pair-S-0017",
+      "hypothesis": "The candidate has demonstrated experience with data security, privacy, access management, and data governance principles.",
+      "evidence": "Skills: data privacy basics, GDPR awareness, and role-based access concepts from coursework.",
+      "gold_status": "partial",
+      "gold_quote": "data privacy basics"
+    },
+    {
+      "id": "pair-S-0018",
+      "hypothesis": "The candidate has demonstrated experience with communication and documentation skills.",
+      "evidence": "Forecasted quarterly inventory for 18 warehouses using demand curves, reducing stockouts by 22%.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0019",
+      "hypothesis": "The candidate has demonstrated experience with gather business requirements.",
+      "evidence": "I have never gathered business requirements; my background is in graphic design and print production.",
+      "gold_status": "conflicting",
+      "gold_quote": "never gathered business requirements"
+    },
+    {
+      "id": "pair-S-0020",
+      "hypothesis": "The candidate has demonstrated experience with Amazon Web Services Simple Storage Service (AWS S3) Certified Cloud Practitioner certification.",
+      "evidence": "Registered for the AWS Cloud Practitioner exam next spring; certification not yet earned.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0021",
+      "hypothesis": "The candidate has demonstrated experience with experience working with AWS services.",
+      "evidence": "Deployed and operated workloads across EC2, Lambda, and RDS for a SaaS product serving 12,000 users.",
+      "gold_status": "supported",
+      "gold_quote": "EC2, Lambda, and RDS"
+    },
+    {
+      "id": "pair-S-0022",
+      "hypothesis": "The candidate has demonstrated experience with Experience developing graphical user interfaces (GUIs), desktop applications.",
+      "evidence": "Built a small Tkinter calculator as a class project; otherwise focused on command-line tools.",
+      "gold_status": "partial",
+      "gold_quote": "Tkinter calculator"
+    },
+    {
+      "id": "pair-S-0023",
+      "hypothesis": "The candidate has demonstrated experience with Docker.",
+      "evidence": "Reorganized the accounts payable workflow, clearing a 60-day backlog and recovering $180K in duplicate payments.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0024",
+      "hypothesis": "The candidate has demonstrated experience with FFmpeg.",
+      "evidence": "No hands-on FFmpeg experience; edited video only through consumer apps like iMovie.",
+      "gold_status": "conflicting",
+      "gold_quote": "No hands-on FFmpeg experience"
+    },
+    {
+      "id": "pair-S-0025",
+      "hypothesis": "The candidate has demonstrated experience with Experience working in healthcare, higher education, simulation-based learning environments.",
+      "evidence": "Interviewed staff in two hospital simulation labs for a research study, but never worked in that sector.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0026",
+      "hypothesis": "The candidate has demonstrated experience with demonstrate proficiency in Dalhousie’s core competencies.",
+      "evidence": "Completed Dalhousie’s core competency program with rated proficiency in communication, teamwork, and critical thinking.",
+      "gold_status": "supported",
+      "gold_quote": "Dalhousie’s core competency program"
+    },
+    {
+      "id": "pair-S-0027",
+      "hypothesis": "The candidate has demonstrated experience with Self-Awareness & Professionalism.",
+      "evidence": "Completed a professional skills seminar covering self-awareness and workplace conduct during a co-op term.",
+      "gold_status": "partial",
+      "gold_quote": "professional skills seminar"
+    },
+    {
+      "id": "pair-S-0028",
+      "hypothesis": "The candidate has demonstrated experience with Integrity.",
+      "evidence": "Trained 40 warehouse associates on forklift safety and reduced loading-dock incidents by a third.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0029",
+      "hypothesis": "The candidate has demonstrated experience with Respect & Inclusion.",
+      "evidence": "I do not claim formal training in respect and inclusion; my exposure is limited to a one-hour HR orientation.",
+      "gold_status": "conflicting",
+      "gold_quote": "do not claim formal training in respect and inclusion"
+    },
+    {
+      "id": "pair-S-0030",
+      "hypothesis": "The candidate has demonstrated experience with Adaptability.",
+      "evidence": "Volunteered for a rotation planning group that discussed adaptability training, though I was never assessed on it.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0031",
+      "hypothesis": "The candidate has demonstrated experience with Knowledge & Thinking Skills.",
+      "evidence": "Applied structured critical-thinking methods to evaluate 25 vendor proposals, documenting assumptions and trade-offs.",
+      "gold_status": "supported",
+      "gold_quote": "structured critical-thinking methods"
+    },
+    {
+      "id": "pair-S-0032",
+      "hypothesis": "The candidate has demonstrated experience with translate technical systems specifications into working, tested applications.",
+      "evidence": "Translated a course project's requirements into a small Flask prototype, with limited test coverage.",
+      "gold_status": "partial",
+      "gold_quote": "small Flask prototype"
+    },
+    {
+      "id": "pair-S-0033",
+      "hypothesis": "The candidate has demonstrated experience with developing detailed programming specifications.",
+      "evidence": "Hosted 200+ hours of live cooking demonstrations, growing the channel to 85,000 subscribers.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0034",
+      "hypothesis": "The candidate has demonstrated experience with compiling data-driven programs.",
+      "evidence": "Never compiled or maintained data-driven programs; my work has been limited to spreadsheet reporting.",
+      "gold_status": "conflicting",
+      "gold_quote": "Never compiled or maintained data-driven programs"
+    },
+    {
+      "id": "pair-S-0035",
+      "hypothesis": "The candidate has demonstrated experience with troubleshooting and remediation of performance issue in web-based applications.",
+      "evidence": "Joined a post-incident review as a note-taker; did not diagnose or fix the web performance problem.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0036",
+      "hypothesis": "The candidate has demonstrated experience with Windows services.",
+      "evidence": "Built and deployed three Windows services in C# that process nightly invoice batches for 200 retail locations.",
+      "gold_status": "supported",
+      "gold_quote": "three Windows services"
+    },
+    {
+      "id": "pair-S-0037",
+      "hypothesis": "The candidate has demonstrated experience with contributing to reusable software components.",
+      "evidence": "Helped maintain a shared button component in a student project; no library ownership.",
+      "gold_status": "partial",
+      "gold_quote": "shared button component"
+    },
+    {
+      "id": "pair-S-0038",
+      "hypothesis": "The candidate has demonstrated experience with Experience developing web applications on multiple web browsers.",
+      "evidence": "Managed payroll for 320 employees across three states, reconciling benefits and quarterly tax filings.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0039",
+      "hypothesis": "The candidate has demonstrated experience with relational database.",
+      "evidence": "No relational database experience; I have only queried exported CSV files in Excel.",
+      "gold_status": "conflicting",
+      "gold_quote": "No relational database experience"
+    },
+    {
+      "id": "pair-S-0040",
+      "hypothesis": "The candidate has demonstrated experience with Experience writing applications which will be built and packaged automatically.",
+      "evidence": "Shadowed the release engineer during one packaging run; never authored a build pipeline myself.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0041",
+      "hypothesis": "The candidate has demonstrated experience with Accessibility for Ontarians with Disability Act (AODA).",
+      "evidence": "Audited 14 public-facing pages against AODA requirements and remediated keyboard and screen-reader barriers.",
+      "gold_status": "supported",
+      "gold_quote": "Audited 14 public-facing pages against AODA requirements"
+    },
+    {
+      "id": "pair-S-0042",
+      "hypothesis": "The candidate has demonstrated experience with WCAG AA compliance.",
+      "evidence": "Read the WCAG 2.1 checklist and applied basic alt-text practices in a volunteer site.",
+      "gold_status": "partial",
+      "gold_quote": "WCAG 2.1 checklist"
+    },
+    {
+      "id": "pair-S-0043",
+      "hypothesis": "The candidate has demonstrated experience with MS Visual Studio 2017 and 2022.",
+      "evidence": "Led a five-person landscaping crew maintaining 60 commercial properties, scheduling routes and equipment.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0044",
+      "hypothesis": "The candidate has demonstrated experience with C# .NET Framework 4.8 or later.",
+      "evidence": "No C# .NET experience; completed a single weekend tutorial but never shipped any .NET code.",
+      "gold_status": "conflicting",
+      "gold_quote": "No C# .NET experience"
+    },
+    {
+      "id": "pair-S-0045",
+      "hypothesis": "The candidate has demonstrated experience with Oracle 19c.",
+      "evidence": "The team migrated to Oracle 19c last year; my own work stayed on PostgreSQL.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0046",
+      "hypothesis": "The candidate has demonstrated experience with PL/SQL.",
+      "evidence": "Wrote PL/SQL packages and triggers for a billing system handling 4M transactions monthly.",
+      "gold_status": "supported",
+      "gold_quote": "Wrote PL/SQL packages and triggers"
+    },
+    {
+      "id": "pair-S-0047",
+      "hypothesis": "The candidate has demonstrated experience with XML schemas (XSD).",
+      "evidence": "Coursework included reading XSD files and validating sample XML against them in a data-format lab.",
+      "gold_status": "partial",
+      "gold_quote": "reading XSD files"
+    },
+    {
+      "id": "pair-S-0048",
+      "hypothesis": "The candidate has demonstrated experience with DTDs.",
+      "evidence": "Audited utility invoices for a 200-building portfolio, recovering $95K in billing errors.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0049",
+      "hypothesis": "The candidate has demonstrated experience with XSLT.",
+      "evidence": "No XSLT work; I have only edited static XML snippets by hand.",
+      "gold_status": "conflicting",
+      "gold_quote": "No XSLT work"
+    },
+    {
+      "id": "pair-S-0050",
+      "hypothesis": "The candidate has demonstrated experience with MS Azure DevOps.",
+      "evidence": "Our department is evaluating Azure DevOps; I sit on the tool-selection working group but have not used it.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    }
+,
+    {
+      "id": "pair-S-0051",
+      "hypothesis": "The candidate has demonstrated experience with GIT.",
+      "evidence": "Managed Git repositories for a 25-developer monorepo, introducing branch protection and signed release tags.",
+      "gold_status": "supported",
+      "gold_quote": "Managed Git repositories"
+    },
+    {
+      "id": "pair-S-0052",
+      "hypothesis": "The candidate has demonstrated experience with YAML pipelines.",
+      "evidence": "Skills: YAML basics, GitHub Actions tutorials, and a single class exercise building a CI config.",
+      "gold_status": "partial",
+      "gold_quote": "YAML basics"
+    },
+    {
+      "id": "pair-S-0053",
+      "hypothesis": "The candidate has demonstrated experience with Bootstrap.",
+      "evidence": "Processed 1,200 insurance claims monthly, verifying policy coverage and flagging suspected fraud.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0054",
+      "hypothesis": "The candidate has demonstrated experience with AngularJS.",
+      "evidence": "No AngularJS experience; my front-end work has been limited to static HTML and jQuery.",
+      "gold_status": "conflicting",
+      "gold_quote": "No AngularJS experience"
+    },
+    {
+      "id": "pair-S-0055",
+      "hypothesis": "The candidate has demonstrated experience with JavaScript.",
+      "evidence": "Currently taking a JavaScript course online; have not yet built anything with it outside lessons.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0056",
+      "hypothesis": "The candidate has demonstrated experience with HTML5/CSS3.",
+      "evidence": "Built responsive HTML5 and CSS3 layouts for 30 marketing pages, supporting Chrome, Safari, and Firefox.",
+      "gold_status": "supported",
+      "gold_quote": "responsive HTML5 and CSS3 layouts"
+    },
+    {
+      "id": "pair-S-0057",
+      "hypothesis": "The candidate has demonstrated experience with configuration and administration of operating systems.",
+      "evidence": "Skills: basic Linux command line, user account setup, and file permission exercises from a lab.",
+      "gold_status": "partial",
+      "gold_quote": "basic Linux command line"
+    },
+    {
+      "id": "pair-S-0058",
+      "hypothesis": "The candidate has demonstrated experience with Microsoft Windows.",
+      "evidence": "Coordinated food-safety inspections for 22 restaurant locations, closing 40 critical violations within one quarter.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0059",
+      "hypothesis": "The candidate has demonstrated experience with Linux.",
+      "evidence": "No Linux administration experience; I have used Windows exclusively for daily work.",
+      "gold_status": "conflicting",
+      "gold_quote": "No Linux administration experience"
+    },
+    {
+      "id": "pair-S-0060",
+      "hypothesis": "The candidate has demonstrated experience with verbal and written communication skills.",
+      "evidence": "Our team discussed communication-skills training, but I have not been formally evaluated on it.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0061",
+      "hypothesis": "The candidate has demonstrated experience with communicate effectively with team members.",
+      "evidence": "Ran weekly cross-team standups and wrote concise status updates that kept 40 contributors aligned.",
+      "gold_status": "supported",
+      "gold_quote": "Ran weekly cross-team standups"
+    },
+    {
+      "id": "pair-S-0062",
+      "hypothesis": "The candidate has demonstrated experience with Eagerness to learn new technologies.",
+      "evidence": "Completed two optional online courses last year on cloud fundamentals and data visualization.",
+      "gold_status": "partial",
+      "gold_quote": "Completed two optional online courses"
+    },
+    {
+      "id": "pair-S-0063",
+      "hypothesis": "The candidate has demonstrated experience with Problem-solving skills.",
+      "evidence": "Curated a 300-item vintage clothing inventory and increased weekend sales by 18%.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0064",
+      "hypothesis": "The candidate has demonstrated experience with debug and troubleshoot issues.",
+      "evidence": "No debugging or troubleshooting duties in any role; my positions have been strictly administrative.",
+      "gold_status": "conflicting",
+      "gold_quote": "No debugging or troubleshooting duties"
+    },
+    {
+      "id": "pair-S-0065",
+      "hypothesis": "The candidate has demonstrated experience with Agile methodologies.",
+      "evidence": "Joined an Agile transition committee that compared frameworks, but never worked inside an Agile team.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0066",
+      "hypothesis": "The candidate has demonstrated experience with Scrum.",
+      "evidence": "Served as Scrum Master for two squads, facilitating 60 sprints and removing 150+ blockers.",
+      "gold_status": "supported",
+      "gold_quote": "Scrum Master for two squads"
+    },
+    {
+      "id": "pair-S-0067",
+      "hypothesis": "The candidate has demonstrated experience with attention to detail.",
+      "evidence": "Known for careful proofreading; completed an editing certificate with a module on detail checking.",
+      "gold_status": "partial",
+      "gold_quote": "careful proofreading"
+    },
+    {
+      "id": "pair-S-0068",
+      "hypothesis": "The candidate has demonstrated experience with code quality.",
+      "evidence": "Managed a $600K annual catering budget across 14 venues and renegotiated seven supplier agreements.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0069",
+      "hypothesis": "The candidate has demonstrated experience with dealing with multiple teams.",
+      "evidence": "I have not worked across multiple teams; my roles have been solitary, single-desk assignments.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not worked across multiple teams"
+    },
+    {
+      "id": "pair-S-0070",
+      "hypothesis": "The candidate has demonstrated experience with public sector experience.",
+      "evidence": "Applied to a municipal internship program but was not selected; no public-sector role to date.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0071",
+      "hypothesis": "The candidate has demonstrated experience with break down larger projects into individual tasks.",
+      "evidence": "Decomposed a nine-month platform migration into 85 tracked tasks with owners, dependencies, and delivery dates.",
+      "gold_status": "supported",
+      "gold_quote": "Decomposed a nine-month platform migration into 85 tracked tasks"
+    },
+    {
+      "id": "pair-S-0072",
+      "hypothesis": "The candidate has demonstrated experience with deliver them in multiple phases.",
+      "evidence": "Delivered a course project in three phases, though the scope was limited to a single prototype.",
+      "gold_status": "partial",
+      "gold_quote": "in three phases"
+    },
+    {
+      "id": "pair-S-0073",
+      "hypothesis": "The candidate has demonstrated experience with support your peers and stakeholders in the product development lifecycle.",
+      "evidence": "Sold advertising space for a regional magazine, exceeding quarterly targets by 19%.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0074",
+      "hypothesis": "The candidate has demonstrated experience with collaborating with product management.",
+      "evidence": "No collaboration with product managers; my experience has been in solo freelance design work.",
+      "gold_status": "conflicting",
+      "gold_quote": "No collaboration with product managers"
+    },
+    {
+      "id": "pair-S-0075",
+      "hypothesis": "The candidate has demonstrated experience with support the operations and availability of your team’s artifacts.",
+      "evidence": "The team rotated on-call duties; I attended the handover meetings but never held the pager.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0076",
+      "hypothesis": "The candidate has demonstrated experience with creating and monitoring metrics.",
+      "evidence": "Defined 12 product metrics and built weekly dashboards that tracked activation, retention, and churn.",
+      "gold_status": "supported",
+      "gold_quote": "Defined 12 product metrics"
+    },
+    {
+      "id": "pair-S-0077",
+      "hypothesis": "The candidate has demonstrated experience with engaging in growth and development activities.",
+      "evidence": "Participated in a monthly book club and two internal lunch-and-learns last quarter.",
+      "gold_status": "partial",
+      "gold_quote": "two internal lunch-and-learns"
+    },
+    {
+      "id": "pair-S-0078",
+      "hypothesis": "The candidate has demonstrated experience with experience as a software engineer.",
+      "evidence": "Managed a six-person dental front office, handling scheduling, billing, and insurance verification.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0079",
+      "hypothesis": "The candidate has demonstrated experience with shipping web apps.",
+      "evidence": "Never shipped a web app; my only coding was a static portfolio page built from a template.",
+      "gold_status": "conflicting",
+      "gold_quote": "Never shipped a web app"
+    },
+    {
+      "id": "pair-S-0080",
+      "hypothesis": "The candidate has demonstrated experience with React.",
+      "evidence": "Currently learning React through a video series; no application has been built yet.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0081",
+      "hypothesis": "The candidate has demonstrated experience with Vue.",
+      "evidence": "Built a Vue 3 dashboard with 20 reusable components used daily by 300 operations staff.",
+      "gold_status": "supported",
+      "gold_quote": "Vue 3 dashboard"
+    },
+    {
+      "id": "pair-S-0082",
+      "hypothesis": "The candidate has demonstrated experience with shipping mobile apps.",
+      "evidence": "Completed a mobile-app tutorial and published one practice app with no real users.",
+      "gold_status": "partial",
+      "gold_quote": "one practice app"
+    },
+    {
+      "id": "pair-S-0083",
+      "hypothesis": "The candidate has demonstrated experience with React Native.",
+      "evidence": "Wrote grant proposals that secured $450K for a community arts nonprofit over two years.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0084",
+      "hypothesis": "The candidate has demonstrated experience with designing, developing and launching APIs at scale.",
+      "evidence": "No experience designing or launching APIs at scale; my integrations were one-off scripts.",
+      "gold_status": "conflicting",
+      "gold_quote": "No experience designing or launching APIs at scale"
+    },
+    {
+      "id": "pair-S-0085",
+      "hypothesis": "The candidate has demonstrated experience with Kotlin.",
+      "evidence": "Enrolled in a Kotlin course for Android development; have not completed the first module.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0086",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Automated financial reconciliations in Python, saving 25 analyst hours per week across four teams.",
+      "gold_status": "supported",
+      "gold_quote": "Automated financial reconciliations in Python"
+    },
+    {
+      "id": "pair-S-0087",
+      "hypothesis": "The candidate has demonstrated experience with writing clear, easily understood, well tested and extensible code.",
+      "evidence": "Wrote clean code for coursework, with a few unit tests and no formal review.",
+      "gold_status": "partial",
+      "gold_quote": "clean code for coursework"
+    },
+    {
+      "id": "pair-S-0088",
+      "hypothesis": "The candidate has demonstrated experience with navigating a large code base.",
+      "evidence": "Coordinated logistics for a 200-person conference, managing vendors, venues, and schedules over four days.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0089",
+      "hypothesis": "The candidate has demonstrated experience with debugging others' code.",
+      "evidence": "I have not debugged other developers' code; my exposure is limited to fixing my own exercises.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not debugged other developers' code"
+    },
+    {
+      "id": "pair-S-0090",
+      "hypothesis": "The candidate has demonstrated experience with code reviews.",
+      "evidence": "Invited to observe code review sessions, but I have not submitted or reviewed a change myself.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0091",
+      "hypothesis": "The candidate has demonstrated experience with take ownership of your growth.",
+      "evidence": "Set a personal development plan, completed four certifications, and mentored two juniors in the same year.",
+      "gold_status": "supported",
+      "gold_quote": "Set a personal development plan"
+    },
+    {
+      "id": "pair-S-0092",
+      "hypothesis": "The candidate has demonstrated experience with proactively seeking feedback.",
+      "evidence": "Asked a mentor for informal feedback after a class presentation, without a structured review.",
+      "gold_status": "partial",
+      "gold_quote": "Asked a mentor for informal feedback"
+    },
+    {
+      "id": "pair-S-0093",
+      "hypothesis": "The candidate has demonstrated experience with verbal and written communication skills.",
+      "evidence": "Rebuilt a bicycle repair shop's parts inventory, reducing missing-stock incidents by 35%.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0094",
+      "hypothesis": "The candidate has demonstrated experience with Bachelor’s degree in a related field.",
+      "evidence": "I do not hold a bachelor's degree in a related field; my highest credential is a high school diploma.",
+      "gold_status": "conflicting",
+      "gold_quote": "do not hold a bachelor's degree in a related field"
+    },
+    {
+      "id": "pair-S-0095",
+      "hypothesis": "The candidate has demonstrated experience with work closely with project management, design, and development teams.",
+      "evidence": "Assigned as a liaison to a cross-functional steering group, though I only took minutes and never contributed to delivery.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0096",
+      "hypothesis": "The candidate has demonstrated experience with make a fashionable, usable and interactive interface for multiple devices.",
+      "evidence": "Designed a responsive storefront interface that lifted mobile conversion 23% across phones and tablets.",
+      "gold_status": "supported",
+      "gold_quote": "responsive storefront interface"
+    },
+    {
+      "id": "pair-S-0097",
+      "hypothesis": "The candidate has demonstrated experience with Lead the planning and implementation of the new User Experience (UX).",
+      "evidence": "Contributed one section to a UX redesign proposal; did not lead planning or implementation.",
+      "gold_status": "partial",
+      "gold_quote": "one section to a UX redesign proposal"
+    },
+    {
+      "id": "pair-S-0098",
+      "hypothesis": "The candidate has demonstrated experience with intuitive design and customer usability.",
+      "evidence": "Reconciled 18 bank accounts monthly and prepared audit schedules for a mid-sized manufacturer.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0099",
+      "hypothesis": "The candidate has demonstrated experience with establish, maintain, and document standards for the design, development, and consistent use of User Interface (UI) elements.",
+      "evidence": "No experience setting UI standards; my design work was limited to personal poster projects.",
+      "gold_status": "conflicting",
+      "gold_quote": "No experience setting UI standards"
+    },
+    {
+      "id": "pair-S-0100",
+      "hypothesis": "The candidate has demonstrated experience with migrating and modernizing existing user interfaces.",
+      "evidence": "Our group is planning a UI modernization next year; I have only attended the kickoff briefing.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    }
+,
+    {
+      "id": "pair-S-0101",
+      "hypothesis": "The candidate has demonstrated experience with Collaborate with API and backend development teams.",
+      "evidence": "Partnered with four backend engineers to align API contracts, cutting integration defects by 40%.",
+      "gold_status": "supported",
+      "gold_quote": "Partnered with four backend engineers"
+    },
+    {
+      "id": "pair-S-0102",
+      "hypothesis": "The candidate has demonstrated experience with Optimize front-end applications for speed, scalability, responsiveness, and overall performance.",
+      "evidence": "Skills: Lighthouse audits, image compression, and basic performance profiling from a tutorial.",
+      "gold_status": "partial",
+      "gold_quote": "Lighthouse audits"
+    },
+    {
+      "id": "pair-S-0103",
+      "hypothesis": "The candidate has demonstrated experience with Analyze performance and usability issues.",
+      "evidence": "Sourced and onboarded 30 freelance translators for a legal services firm across three offices.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0104",
+      "hypothesis": "The candidate has demonstrated experience with identify bottlenecks.",
+      "evidence": "I have not diagnosed bottlenecks; my analysis work has been limited to financial variance reports.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not diagnosed bottlenecks"
+    },
+    {
+      "id": "pair-S-0105",
+      "hypothesis": "The candidate has demonstrated experience with Develop modular, reusable, and maintainable front-end components.",
+      "evidence": "Enrolled in a component-design workshop; the curriculum was reviewed but no components were built.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0106",
+      "hypothesis": "The candidate has demonstrated experience with Maintain, enhance, and expand the shared UI component library.",
+      "evidence": "Maintained a 60-component design system, adding 18 accessible primitives used across nine product teams.",
+      "gold_status": "supported",
+      "gold_quote": "60-component design system"
+    },
+    {
+      "id": "pair-S-0107",
+      "hypothesis": "The candidate has demonstrated experience with .NET (C#).",
+      "evidence": "Skills: C# fundamentals, one .NET console app, and a course on object-oriented design.",
+      "gold_status": "partial",
+      "gold_quote": "C# fundamentals"
+    },
+    {
+      "id": "pair-S-0108",
+      "hypothesis": "The candidate has demonstrated experience with Front-end development experience.",
+      "evidence": "Negotiated lease terms for 12 retail spaces, reducing occupancy costs by $210K annually.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0109",
+      "hypothesis": "The candidate has demonstrated experience with MVC-type frameworks.",
+      "evidence": "No MVC framework experience; my web work has been plain PHP scripts without a framework.",
+      "gold_status": "conflicting",
+      "gold_quote": "No MVC framework experience"
+    },
+    {
+      "id": "pair-S-0110",
+      "hypothesis": "The candidate has demonstrated experience with Angular.",
+      "evidence": "Our team chose Angular for a rebuild; I joined architecture discussions but wrote no Angular code.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0111",
+      "hypothesis": "The candidate has demonstrated experience with Vue.js.",
+      "evidence": "Delivered a Vue.js booking flow used by 8,000 customers monthly, with a 99.9% completion rate.",
+      "gold_status": "supported",
+      "gold_quote": "Vue.js booking flow"
+    },
+    {
+      "id": "pair-S-0112",
+      "hypothesis": "The candidate has demonstrated experience with React.js.",
+      "evidence": "Built a small React.js to-do app from a tutorial; no production deployment.",
+      "gold_status": "partial",
+      "gold_quote": "small React.js to-do app"
+    },
+    {
+      "id": "pair-S-0113",
+      "hypothesis": "The candidate has demonstrated experience with Flutter.",
+      "evidence": "Managed inventory and staffing for a 12,000-square-foot bookstore, improving turnover by 15%.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0114",
+      "hypothesis": "The candidate has demonstrated experience with Blazor.",
+      "evidence": "No Blazor experience; I have not worked with any WebAssembly UI framework.",
+      "gold_status": "conflicting",
+      "gold_quote": "No Blazor experience"
+    },
+    {
+      "id": "pair-S-0115",
+      "hypothesis": "The candidate has demonstrated experience with markup languages.",
+      "evidence": "Read a guide on HTML and XML markup, but have not authored a page in a professional setting.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0116",
+      "hypothesis": "The candidate has demonstrated experience with browser testing and debugging.",
+      "evidence": "Debugged cross-browser rendering defects in Chrome, Firefox, and Safari, closing 75 QA tickets.",
+      "gold_status": "supported",
+      "gold_quote": "Debugged cross-browser rendering defects"
+    },
+    {
+      "id": "pair-S-0117",
+      "hypothesis": "The candidate has demonstrated experience with entire web development process.",
+      "evidence": "Completed a full-stack bootcamp unit covering planning, coding, and deployment of one sample site.",
+      "gold_status": "partial",
+      "gold_quote": "full-stack bootcamp unit"
+    },
+    {
+      "id": "pair-S-0118",
+      "hypothesis": "The candidate has demonstrated experience with RESTful APIs.",
+      "evidence": "Processed mortgage applications, verifying income documents and coordinating appraisals for 60 clients.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0119",
+      "hypothesis": "The candidate has demonstrated experience with asynchronous workflows.",
+      "evidence": "No asynchronous workflow experience; my scripts ran sequentially and never used queues or event loops.",
+      "gold_status": "conflicting",
+      "gold_quote": "No asynchronous workflow experience"
+    },
+    {
+      "id": "pair-S-0120",
+      "hypothesis": "The candidate has demonstrated experience with data serialization.",
+      "evidence": "Attended a talk on JSON and Protobuf formats; I have not implemented serialization in a project.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0121",
+      "hypothesis": "The candidate has demonstrated experience with authentication flows (JWT, OAuth).",
+      "evidence": "Implemented OAuth 2.0 and JWT authentication for a patient portal serving 45,000 users.",
+      "gold_status": "supported",
+      "gold_quote": "Implemented OAuth 2.0 and JWT authentication"
+    },
+    {
+      "id": "pair-S-0122",
+      "hypothesis": "The candidate has demonstrated experience with session management.",
+      "evidence": "Skills: cookie basics, login-form tutorials, and a small session exercise in a web course.",
+      "gold_status": "partial",
+      "gold_quote": "cookie basics"
+    },
+    {
+      "id": "pair-S-0123",
+      "hypothesis": "The candidate has demonstrated experience with layout aesthetics.",
+      "evidence": "Audited payroll records for 500 employees and corrected 38 misclassified overtime errors.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0124",
+      "hypothesis": "The candidate has demonstrated experience with analytical, problem solving, and multitasking skills.",
+      "evidence": "I would not claim strong analytical or multitasking skills; my work has been routine data entry.",
+      "gold_status": "conflicting",
+      "gold_quote": "would not claim strong analytical or multitasking skills"
+    },
+    {
+      "id": "pair-S-0125",
+      "hypothesis": "The candidate has demonstrated experience with Problem solving skills.",
+      "evidence": "The hiring panel used a problem-solving test, which I have been scheduled to take next month.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0126",
+      "hypothesis": "The candidate has demonstrated experience with desire to learn.",
+      "evidence": "Completed 14 professional courses in two years and volunteered for an unfamiliar analytics rotation.",
+      "gold_status": "supported",
+      "gold_quote": "Completed 14 professional courses in two years"
+    },
+    {
+      "id": "pair-S-0127",
+      "hypothesis": "The candidate has demonstrated experience with Git.",
+      "evidence": "Skills: Git basics, commit and push from the command line, and one collaborative class repo.",
+      "gold_status": "partial",
+      "gold_quote": "Git basics"
+    },
+    {
+      "id": "pair-S-0128",
+      "hypothesis": "The candidate has demonstrated experience with version control strategies.",
+      "evidence": "Coordinated studio bookings for a photography agency, managing 90 shoots per quarter.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0129",
+      "hypothesis": "The candidate has demonstrated experience with information security practices.",
+      "evidence": "No formal information security training; I have never handled sensitive systems or audits.",
+      "gold_status": "conflicting",
+      "gold_quote": "No formal information security training"
+    },
+    {
+      "id": "pair-S-0130",
+      "hypothesis": "The candidate has demonstrated experience with Technical writing skills.",
+      "evidence": "Currently taking a technical writing course; I have not yet published any procedures or guides.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0131",
+      "hypothesis": "The candidate has demonstrated experience with Component documentation.",
+      "evidence": "Documented 45 UI components with usage examples, props, and accessibility notes in Storybook.",
+      "gold_status": "supported",
+      "gold_quote": "Documented 45 UI components"
+    },
+    {
+      "id": "pair-S-0132",
+      "hypothesis": "The candidate has demonstrated experience with Requirements documents.",
+      "evidence": "Drafted a two-page requirements outline for a class project, without stakeholder sign-off.",
+      "gold_status": "partial",
+      "gold_quote": "two-page requirements outline"
+    },
+    {
+      "id": "pair-S-0133",
+      "hypothesis": "The candidate has demonstrated experience with navigate the codebase, development tools, and SaaS product.",
+      "evidence": "Taught 90 middle-school students basic algebra and coordinated weekly parent conferences for two semesters.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0134",
+      "hypothesis": "The candidate has demonstrated experience with deliver production-ready front-end features and enhancements.",
+      "evidence": "I have not delivered production front-end features; my projects stayed in local development.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not delivered production front-end features"
+    },
+    {
+      "id": "pair-S-0135",
+      "hypothesis": "The candidate has demonstrated experience with Write clean, maintainable, and well-tested code.",
+      "evidence": "Read a book on clean code practices; no work project has applied the guidance yet.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0136",
+      "hypothesis": "The candidate has demonstrated experience with Collaborate effectively with Product, Design, QA, and Engineering.",
+      "evidence": "Coordinated weekly triage with product, design, QA, and engineering, resolving 200 cross-team issues per quarter.",
+      "gold_status": "supported",
+      "gold_quote": "Coordinated weekly triage with product, design, QA, and engineering"
+    },
+    {
+      "id": "pair-S-0137",
+      "hypothesis": "The candidate has demonstrated experience with understanding of customer needs and key product workflows.",
+      "evidence": "Shadowed two support agents for a day to observe common customer questions.",
+      "gold_status": "partial",
+      "gold_quote": "Shadowed two support agents"
+    },
+    {
+      "id": "pair-S-0138",
+      "hypothesis": "The candidate has demonstrated experience with identify opportunities to improve usability, accessibility, performance, and overall user experience.",
+      "evidence": "Prepared monthly sales tax filings for an e-commerce retailer across 11 states.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0139",
+      "hypothesis": "The candidate has demonstrated experience with Take ownership of assigned projects.",
+      "evidence": "I have not owned projects end to end; my work was scoped and supervised by others.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not owned projects end to end"
+    },
+    {
+      "id": "pair-S-0140",
+      "hypothesis": "The candidate has demonstrated experience with Contribute constructively to code reviews.",
+      "evidence": "Joined a code-review calibration meeting as an observer; I did not comment on any change.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0141",
+      "hypothesis": "The candidate has demonstrated experience with reliable team member.",
+      "evidence": "Maintained 100% on-time delivery across 18 months and covered two teammates' on-call shifts.",
+      "gold_status": "supported",
+      "gold_quote": "100% on-time delivery across 18 months"
+    },
+    {
+      "id": "pair-S-0142",
+      "hypothesis": "The candidate has demonstrated experience with communicates clearly.",
+      "evidence": "Rated well on a public-speaking course, with one evaluated presentation to peers.",
+      "gold_status": "partial",
+      "gold_quote": "public-speaking course"
+    },
+    {
+      "id": "pair-S-0143",
+      "hypothesis": "The candidate has demonstrated experience with design and build an operational management console.",
+      "evidence": "Negotiated mobile phone contracts for a 200-person sales force, saving $60K yearly.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0144",
+      "hypothesis": "The candidate has demonstrated experience with creating robust RESTful APIs.",
+      "evidence": "No experience creating RESTful APIs; I have only consumed third-party endpoints in scripts.",
+      "gold_status": "conflicting",
+      "gold_quote": "No experience creating RESTful APIs"
+    },
+    {
+      "id": "pair-S-0145",
+      "hypothesis": "The candidate has demonstrated experience with implementing state machine workflows.",
+      "evidence": "Studied state-machine diagrams in a systems course; no implementation followed that term.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0146",
+      "hypothesis": "The candidate has demonstrated experience with delivering resilient user interfaces.",
+      "evidence": "Delivered resilient interfaces with offline fallback and error boundaries, sustaining 99.95% session uptime.",
+      "gold_status": "supported",
+      "gold_quote": "resilient interfaces with offline fallback"
+    },
+    {
+      "id": "pair-S-0147",
+      "hypothesis": "The candidate has demonstrated experience with Design and implement structured, high-performance RESTful APIs.",
+      "evidence": "Designed one REST endpoint for a class project, with no load testing or scale requirements.",
+      "gold_status": "partial",
+      "gold_quote": "one REST endpoint"
+    },
+    {
+      "id": "pair-S-0148",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Managed vendor relationships for a hospital supply chain, negotiating 25 annual contracts.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0149",
+      "hypothesis": "The candidate has demonstrated experience with Model and enforce validated state transitions.",
+      "evidence": "No experience modeling validated state transitions; my data work was simple CRUD forms.",
+      "gold_status": "conflicting",
+      "gold_quote": "No experience modeling validated state transitions"
+    },
+    {
+      "id": "pair-S-0150",
+      "hypothesis": "The candidate has demonstrated experience with maintain modular heuristic scoring services.",
+      "evidence": "Interviewed the team that owns the scoring service; I have not modified or maintained it.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    }
+,
+    {
+      "id": "pair-S-0151",
+      "hypothesis": "The candidate has demonstrated experience with Build efficient, server-side pagination, sorting, and filtering mechanisms over datasets.",
+      "evidence": "Built server-side pagination, sorting, and filtering for a 20M-row catalog, cutting query times 70%.",
+      "gold_status": "supported",
+      "gold_quote": "Built server-side pagination, sorting, and filtering"
+    },
+    {
+      "id": "pair-S-0152",
+      "hypothesis": "The candidate has demonstrated experience with Develop responsive, single-page client applications.",
+      "evidence": "Completed a SPA tutorial with a small weather page; no production user base.",
+      "gold_status": "partial",
+      "gold_quote": "SPA tutorial"
+    },
+    {
+      "id": "pair-S-0153",
+      "hypothesis": "The candidate has demonstrated experience with React.",
+      "evidence": "Reconciled 12 corporate credit card accounts monthly, resolving 40 disputed charges each quarter.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0154",
+      "hypothesis": "The candidate has demonstrated experience with Vue.",
+      "evidence": "No Vue experience; I have not built a component in any reactive JavaScript framework.",
+      "gold_status": "conflicting",
+      "gold_quote": "No Vue experience"
+    },
+    {
+      "id": "pair-S-0155",
+      "hypothesis": "The candidate has demonstrated experience with TypeScript.",
+      "evidence": "Watching a TypeScript series at work; I have not written any typed application code.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0156",
+      "hypothesis": "The candidate has demonstrated experience with Implement clear data visualizations.",
+      "evidence": "Built 16 interactive data visualizations in D3 and Power BI, used in weekly executive reviews.",
+      "gold_status": "supported",
+      "gold_quote": "Built 16 interactive data visualizations"
+    },
+    {
+      "id": "pair-S-0157",
+      "hypothesis": "The candidate has demonstrated experience with responsive loading states.",
+      "evidence": "Added a spinner to one class project; no skeleton states or error fallbacks.",
+      "gold_status": "partial",
+      "gold_quote": "Added a spinner to one class project"
+    },
+    {
+      "id": "pair-S-0158",
+      "hypothesis": "The candidate has demonstrated experience with graceful error handling.",
+      "evidence": "Proofread 400 legal contracts and flagged inconsistent indemnity clauses for review by senior counsel.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0159",
+      "hypothesis": "The candidate has demonstrated experience with Write automated unit tests for business logic and API endpoints.",
+      "evidence": "I have not written automated unit tests; my verification was manual clicking through screens.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not written automated unit tests"
+    },
+    {
+      "id": "pair-S-0160",
+      "hypothesis": "The candidate has demonstrated experience with configure structured logging.",
+      "evidence": "Attended a logging best-practices session; I have not configured a logging stack myself.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0161",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Developed Python data pipelines that ingest 2M records nightly for a logistics forecasting team.",
+      "gold_status": "supported",
+      "gold_quote": "Developed Python data pipelines"
+    },
+    {
+      "id": "pair-S-0162",
+      "hypothesis": "The candidate has demonstrated experience with building APIs using modern web frameworks.",
+      "evidence": "Built a small Flask API during a course, with two endpoints and no authentication.",
+      "gold_status": "partial",
+      "gold_quote": "small Flask API"
+    },
+    {
+      "id": "pair-S-0163",
+      "hypothesis": "The candidate has demonstrated experience with asynchronous programming.",
+      "evidence": "Managed a 20-seat dental practice, overseeing daily billing and patient scheduling for three years.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0164",
+      "hypothesis": "The candidate has demonstrated experience with multi-threading.",
+      "evidence": "No multi-threading experience; my programs have all run single-threaded on small datasets.",
+      "gold_status": "conflicting",
+      "gold_quote": "No multi-threading experience"
+    },
+    {
+      "id": "pair-S-0165",
+      "hypothesis": "The candidate has demonstrated experience with non-blocking I/O handling.",
+      "evidence": "Read documentation on non-blocking I/O; no project has required or tested it.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0166",
+      "hypothesis": "The candidate has demonstrated experience with JavaScript/TypeScript.",
+      "evidence": "Shipped TypeScript and JavaScript features for a payments dashboard used by 5,000 merchants.",
+      "gold_status": "supported",
+      "gold_quote": "Shipped TypeScript and JavaScript features"
+    },
+    {
+      "id": "pair-S-0167",
+      "hypothesis": "The candidate has demonstrated experience with frontend component frameworks.",
+      "evidence": "Skills: basic component concepts, one Vue tutorial, and no framework-heavy production work.",
+      "gold_status": "partial",
+      "gold_quote": "one Vue tutorial"
+    },
+    {
+      "id": "pair-S-0168",
+      "hypothesis": "The candidate has demonstrated experience with managing client-side data fetching, caching, loading states, and error handling.",
+      "evidence": "Coordinated 15 wedding events per season, managing vendor timelines and venue setup.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0169",
+      "hypothesis": "The candidate has demonstrated experience with separation of concerns across route handlers, business services, and data layers.",
+      "evidence": "No layered architecture experience; my applications combined routing and queries in single files.",
+      "gold_status": "conflicting",
+      "gold_quote": "No layered architecture experience"
+    },
+    {
+      "id": "pair-S-0170",
+      "hypothesis": "The candidate has demonstrated experience with unit testing frameworks.",
+      "evidence": "Compared Jest and Vitest for a team decision, but have not written tests in either.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0171",
+      "hypothesis": "The candidate has demonstrated experience with document technical decisions.",
+      "evidence": "Wrote 22 architecture decision records covering storage, authentication, and deployment choices across two platforms.",
+      "gold_status": "supported",
+      "gold_quote": "Wrote 22 architecture decision records"
+    },
+    {
+      "id": "pair-S-0172",
+      "hypothesis": "The candidate has demonstrated experience with explain architectural trade-offs.",
+      "evidence": "Presented a short class talk comparing two database options, without production constraints.",
+      "gold_status": "partial",
+      "gold_quote": "short class talk comparing two database options"
+    },
+    {
+      "id": "pair-S-0173",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Managed a team of eight housekeepers across 60 rental units, scheduling turnovers.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0174",
+      "hypothesis": "The candidate has demonstrated experience with React.",
+      "evidence": "No React experience; my UI work has been limited to server-rendered templates.",
+      "gold_status": "conflicting",
+      "gold_quote": "No React experience"
+    },
+    {
+      "id": "pair-S-0175",
+      "hypothesis": "The candidate has demonstrated experience with technical lead.",
+      "evidence": "Acting as informal mentor to two interns, but I have not held a technical lead title or scope.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0176",
+      "hypothesis": "The candidate has demonstrated experience with primary AI capability builder.",
+      "evidence": "Led as primary builder of an AI document-classification capability, training and shipping four models.",
+      "gold_status": "supported",
+      "gold_quote": "primary builder of an AI document-classification capability"
+    },
+    {
+      "id": "pair-S-0177",
+      "hypothesis": "The candidate has demonstrated experience with delivering priority use cases.",
+      "evidence": "Delivered two low-risk proof-of-concept use cases, neither promoted to production that year.",
+      "gold_status": "partial",
+      "gold_quote": "two low-risk proof-of-concept use cases"
+    },
+    {
+      "id": "pair-S-0178",
+      "hypothesis": "The candidate has demonstrated experience with establishing robust engineering standards.",
+      "evidence": "Managed a 30-property rental portfolio, handling leases, repairs, and tenant screening for a family firm.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0179",
+      "hypothesis": "The candidate has demonstrated experience with provide technical guidance and direction.",
+      "evidence": "I have not provided technical guidance or direction; my roles were individual contributor only.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not provided technical guidance or direction"
+    },
+    {
+      "id": "pair-S-0180",
+      "hypothesis": "The candidate has demonstrated experience with building and deploying scalable agentic workflows.",
+      "evidence": "Researched agentic workflow platforms for a strategy memo; no workflow was built or deployed.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0181",
+      "hypothesis": "The candidate has demonstrated experience with machine learning models.",
+      "evidence": "Trained and deployed 11 machine learning models for churn prediction, lifting retention 8%.",
+      "gold_status": "supported",
+      "gold_quote": "Trained and deployed 11 machine learning models"
+    },
+    {
+      "id": "pair-S-0182",
+      "hypothesis": "The candidate has demonstrated experience with Design, build and deploy end-to-end production artificial intelligence solutions.",
+      "evidence": "Completed an online capstone that trained a small sentiment model, never deployed to users.",
+      "gold_status": "partial",
+      "gold_quote": "online capstone"
+    },
+    {
+      "id": "pair-S-0183",
+      "hypothesis": "The candidate has demonstrated experience with agentic workflows and multi-agent orchestration.",
+      "evidence": "Negotiated software license renewals for a 400-employee company, saving $300K annually over two cycles.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0184",
+      "hypothesis": "The candidate has demonstrated experience with Gemini Enterprise.",
+      "evidence": "No Gemini Enterprise experience; I have not used Google's enterprise AI platform.",
+      "gold_status": "conflicting",
+      "gold_quote": "No Gemini Enterprise experience"
+    },
+    {
+      "id": "pair-S-0185",
+      "hypothesis": "The candidate has demonstrated experience with AWS Bedrock.",
+      "evidence": "Our cloud team is piloting AWS Bedrock; I have attended demos but built nothing on it.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0186",
+      "hypothesis": "The candidate has demonstrated experience with Azure AI Foundry.",
+      "evidence": "Built and operated three production solutions in Azure AI Foundry for document and speech workloads.",
+      "gold_status": "supported",
+      "gold_quote": "three production solutions in Azure AI Foundry"
+    },
+    {
+      "id": "pair-S-0187",
+      "hypothesis": "The candidate has demonstrated experience with retrieval-augmented generation pipelines.",
+      "evidence": "Followed a RAG tutorial that indexed 50 PDFs; no evaluation or production rollout.",
+      "gold_status": "partial",
+      "gold_quote": "RAG tutorial"
+    },
+    {
+      "id": "pair-S-0188",
+      "hypothesis": "The candidate has demonstrated experience with chunking, embedding, vector store design and grounding.",
+      "evidence": "Managed payroll tax audits for 700 employees, resolving 22 withholding discrepancies with the IRS.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0189",
+      "hypothesis": "The candidate has demonstrated experience with machine learning model development.",
+      "evidence": "No machine learning model development experience; my analytics work was descriptive reporting.",
+      "gold_status": "conflicting",
+      "gold_quote": "No machine learning model development experience"
+    },
+    {
+      "id": "pair-S-0190",
+      "hypothesis": "The candidate has demonstrated experience with feature engineering.",
+      "evidence": "Reviewed a feature-engineering checklist during onboarding; I have not built features for a model.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0191",
+      "hypothesis": "The candidate has demonstrated experience with engineering standards.",
+      "evidence": "Authored 14 engineering standards covering code review, testing, and incident response, adopted org-wide.",
+      "gold_status": "supported",
+      "gold_quote": "Authored 14 engineering standards"
+    },
+    {
+      "id": "pair-S-0192",
+      "hypothesis": "The candidate has demonstrated experience with Git workflows.",
+      "evidence": "Skills: feature branches, pull requests, and merge-conflict resolution from team coursework and a capstone repo.",
+      "gold_status": "partial",
+      "gold_quote": "feature branches, pull requests"
+    },
+    {
+      "id": "pair-S-0193",
+      "hypothesis": "The candidate has demonstrated experience with data and integration pipelines.",
+      "evidence": "Managed a 12-person catering crew and coordinated 80 corporate lunch orders weekly.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0194",
+      "hypothesis": "The candidate has demonstrated experience with Teradata.",
+      "evidence": "No Teradata experience; my warehouse work has been limited to PostgreSQL and SQLite.",
+      "gold_status": "conflicting",
+      "gold_quote": "No Teradata experience"
+    },
+    {
+      "id": "pair-S-0195",
+      "hypothesis": "The candidate has demonstrated experience with BigQuery.",
+      "evidence": "Our analytics group is migrating to BigQuery; I have only read the migration plan.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0196",
+      "hypothesis": "The candidate has demonstrated experience with Salesforce.",
+      "evidence": "Customized Salesforce flows and dashboards for a 120-person sales org, cutting admin time 30%.",
+      "gold_status": "supported",
+      "gold_quote": "Customized Salesforce flows and dashboards"
+    },
+    {
+      "id": "pair-S-0197",
+      "hypothesis": "The candidate has demonstrated experience with Provide technical leadership and hands-on guidance.",
+      "evidence": "Mentored one junior developer informally, without formal leadership responsibility during a six-month project.",
+      "gold_status": "partial",
+      "gold_quote": "Mentored one junior developer informally"
+    },
+    {
+      "id": "pair-S-0198",
+      "hypothesis": "The candidate has demonstrated experience with Partner with business intelligence stakeholders.",
+      "evidence": "Coordinated vehicle fleet maintenance for 90 trucks, reducing downtime by 18% across four depots.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0199",
+      "hypothesis": "The candidate has demonstrated experience with responsible evaluation practices.",
+      "evidence": "No responsible AI evaluation experience; I have not run bias or safety assessments.",
+      "gold_status": "conflicting",
+      "gold_quote": "No responsible AI evaluation experience"
+    },
+    {
+      "id": "pair-S-0200",
+      "hypothesis": "The candidate has demonstrated experience with hallucination guardrails.",
+      "evidence": "Joined a reading group on hallucination guardrails; no guardrail has been implemented by me.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    }
+,
+    {
+      "id": "pair-S-0201",
+      "hypothesis": "The candidate has demonstrated experience with Maintain a continuous awareness of the rapidly evolving technological landscape.",
+      "evidence": "Tracked emerging tools monthly and piloted four new frameworks, two of which entered production.",
+      "gold_status": "supported",
+      "gold_quote": "Tracked emerging tools monthly"
+    },
+    {
+      "id": "pair-S-0202",
+      "hypothesis": "The candidate has demonstrated experience with Bachelor’s or Master’s degree in computer science, data science, engineering, statistics.",
+      "evidence": "Completed 18 credits toward a computer science master's; degree not conferred as of last year.",
+      "gold_status": "partial",
+      "gold_quote": "18 credits toward a computer science master's"
+    },
+    {
+      "id": "pair-S-0203",
+      "hypothesis": "The candidate has demonstrated experience with data science, machine learning or AI engineering experience.",
+      "evidence": "Managed a five-person customer support desk, cutting response times by 25% in one year.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0204",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "No Python experience; my scripting has been limited to bash and Excel macros.",
+      "gold_status": "conflicting",
+      "gold_quote": "No Python experience"
+    },
+    {
+      "id": "pair-S-0205",
+      "hypothesis": "The candidate has demonstrated experience with SQL.",
+      "evidence": "Enrolled in a SQL course that starts next month; no querying experience yet.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0206",
+      "hypothesis": "The candidate has demonstrated experience with enterprise data warehouse experience.",
+      "evidence": "Modeled and maintained a 40TB enterprise data warehouse supporting 300+ reporting users.",
+      "gold_status": "supported",
+      "gold_quote": "40TB enterprise data warehouse"
+    },
+    {
+      "id": "pair-S-0207",
+      "hypothesis": "The candidate has demonstrated experience with generative AI delivery.",
+      "evidence": "Prototyped a generative AI FAQ bot in a hackathon; no production delivery.",
+      "gold_status": "partial",
+      "gold_quote": "generative AI FAQ bot"
+    },
+    {
+      "id": "pair-S-0208",
+      "hypothesis": "The candidate has demonstrated experience with agentic workflows.",
+      "evidence": "Managed a daily 50-truck delivery schedule, optimizing routes across three states for a grocery chain.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0209",
+      "hypothesis": "The candidate has demonstrated experience with retrieval-augmented generation.",
+      "evidence": "No retrieval-augmented generation experience; I have not built any RAG system in production.",
+      "gold_status": "conflicting",
+      "gold_quote": "No retrieval-augmented generation experience"
+    },
+    {
+      "id": "pair-S-0210",
+      "hypothesis": "The candidate has demonstrated experience with building solutions on at least one major cloud artificial intelligence platform.",
+      "evidence": "Evaluated three cloud AI platforms for a vendor scorecard; no solution was built.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0211",
+      "hypothesis": "The candidate has demonstrated experience with machine learning foundations.",
+      "evidence": "Applied core machine learning foundations, including regression, trees, and cross-validation, in six projects.",
+      "gold_status": "supported",
+      "gold_quote": "core machine learning foundations"
+    },
+    {
+      "id": "pair-S-0212",
+      "hypothesis": "The candidate has demonstrated experience with scikit-learn.",
+      "evidence": "Skills: scikit-learn basics, one clustering exercise, and a pandas tutorial from an online course.",
+      "gold_status": "partial",
+      "gold_quote": "scikit-learn basics"
+    },
+    {
+      "id": "pair-S-0213",
+      "hypothesis": "The candidate has demonstrated experience with XGBoost.",
+      "evidence": "Managed a commercial greenhouse, scheduling irrigation and harvest for 12 acres of tomatoes.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0214",
+      "hypothesis": "The candidate has demonstrated experience with PyTorch.",
+      "evidence": "No PyTorch experience; my deep-learning coursework used only prebuilt notebooks and tutorials.",
+      "gold_status": "conflicting",
+      "gold_quote": "No PyTorch experience"
+    },
+    {
+      "id": "pair-S-0215",
+      "hypothesis": "The candidate has demonstrated experience with Git-based development workflows.",
+      "evidence": "Onboarded to a Git-based team workflow last week; no commits have been merged yet.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0216",
+      "hypothesis": "The candidate has demonstrated experience with software engineering best practices.",
+      "evidence": "Applied software engineering best practices, including code review, testing, and versioned releases, on 20 projects.",
+      "gold_status": "supported",
+      "gold_quote": "software engineering best practices"
+    },
+    {
+      "id": "pair-S-0217",
+      "hypothesis": "The candidate has demonstrated experience with forward-looking mindset.",
+      "evidence": "Attended a trends briefing on future workplace technology and wrote a short reflection.",
+      "gold_status": "partial",
+      "gold_quote": "trends briefing"
+    },
+    {
+      "id": "pair-S-0218",
+      "hypothesis": "The candidate has demonstrated experience with communicate effectively with all levels of the organization.",
+      "evidence": "Repaired 60 commercial HVAC units annually, maintaining a 98% first-visit fix rate.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0219",
+      "hypothesis": "The candidate has demonstrated experience with data analytical and problem solving skills.",
+      "evidence": "I have not done data analysis or structured problem solving in a professional capacity.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not done data analysis or structured problem solving"
+    },
+    {
+      "id": "pair-S-0220",
+      "hypothesis": "The candidate has demonstrated experience with cloud-based technologies and services.",
+      "evidence": "Our company is moving to cloud services; I have only attended the all-hands announcement.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0221",
+      "hypothesis": "The candidate has demonstrated experience with AWS.",
+      "evidence": "Architected AWS workloads with multi-AZ failover for a platform handling 3M daily requests.",
+      "gold_status": "supported",
+      "gold_quote": "Architected AWS workloads"
+    },
+    {
+      "id": "pair-S-0222",
+      "hypothesis": "The candidate has demonstrated experience with Relevant certifications.",
+      "evidence": "Earned an entry-level IT certificate; no cloud or vendor certification yet at this time.",
+      "gold_status": "partial",
+      "gold_quote": "entry-level IT certificate"
+    },
+    {
+      "id": "pair-S-0223",
+      "hypothesis": "The candidate has demonstrated experience with MLOps.",
+      "evidence": "Managed a 15-person event staff, coordinating setup for 40 weddings per year.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0224",
+      "hypothesis": "The candidate has demonstrated experience with LLMOps.",
+      "evidence": "No LLMOps experience; I have not operated or monitored any language model in production.",
+      "gold_status": "conflicting",
+      "gold_quote": "No LLMOps experience"
+    },
+    {
+      "id": "pair-S-0225",
+      "hypothesis": "The candidate has demonstrated experience with modelling and optimization techniques.",
+      "evidence": "Read a textbook chapter on linear optimization; no model was applied to a business problem.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0226",
+      "hypothesis": "The candidate has demonstrated experience with constraint programming.",
+      "evidence": "Used constraint programming to schedule 1,200 shifts monthly, cutting overtime 22% for hospital staff.",
+      "gold_status": "supported",
+      "gold_quote": "constraint programming to schedule 1,200 shifts"
+    },
+    {
+      "id": "pair-S-0227",
+      "hypothesis": "The candidate has demonstrated experience with operations research.",
+      "evidence": "Took one operations research elective covering queueing models, with no workplace application.",
+      "gold_status": "partial",
+      "gold_quote": "one operations research elective"
+    },
+    {
+      "id": "pair-S-0228",
+      "hypothesis": "The candidate has demonstrated experience with Salesforce.",
+      "evidence": "Managed a regional bakery's wholesale accounts, growing recurring orders by 30% annually.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0229",
+      "hypothesis": "The candidate has demonstrated experience with Tableau.",
+      "evidence": "No Tableau experience; my dashboards were built entirely in Google Sheets and Excel.",
+      "gold_status": "conflicting",
+      "gold_quote": "No Tableau experience"
+    },
+    {
+      "id": "pair-S-0230",
+      "hypothesis": "The candidate has demonstrated experience with Telco experience.",
+      "evidence": "Interviewed telecom engineers for a market study; I have never worked for a carrier.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0231",
+      "hypothesis": "The candidate has demonstrated experience with collaborate with world-class engineers to solve real-world challenges across the software stack.",
+      "evidence": "Collaborated with 12 senior engineers across frontend, backend, and data to launch a unified platform.",
+      "gold_status": "supported",
+      "gold_quote": "Collaborated with 12 senior engineers"
+    },
+    {
+      "id": "pair-S-0232",
+      "hypothesis": "The candidate has demonstrated experience with contribute to software systems.",
+      "evidence": "Contributed two small documentation fixes to an open-source project last summer alone.",
+      "gold_status": "partial",
+      "gold_quote": "two small documentation fixes"
+    },
+    {
+      "id": "pair-S-0233",
+      "hypothesis": "The candidate has demonstrated experience with systems programming.",
+      "evidence": "Coordinated patient intake for a 12-physician clinic, reducing wait times by 20%.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0234",
+      "hypothesis": "The candidate has demonstrated experience with networking.",
+      "evidence": "No networking experience; I have not configured routers, switches, or firewalls in any role.",
+      "gold_status": "conflicting",
+      "gold_quote": "No networking experience"
+    },
+    {
+      "id": "pair-S-0235",
+      "hypothesis": "The candidate has demonstrated experience with embedded systems.",
+      "evidence": "Toured an embedded systems lab and read two datasheets; no firmware was written.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0236",
+      "hypothesis": "The candidate has demonstrated experience with distributed infrastructure.",
+      "evidence": "Operated distributed infrastructure across three regions, maintaining 99.99% availability for 500 services.",
+      "gold_status": "supported",
+      "gold_quote": "distributed infrastructure across three regions"
+    },
+    {
+      "id": "pair-S-0237",
+      "hypothesis": "The candidate has demonstrated experience with higher-level application development or AI applications.",
+      "evidence": "Built a small CRUD app in a course; no AI features or production users.",
+      "gold_status": "partial",
+      "gold_quote": "small CRUD app"
+    },
+    {
+      "id": "pair-S-0238",
+      "hypothesis": "The candidate has demonstrated experience with working across multiple layers of a fully integrated AI-accelerated system.",
+      "evidence": "Managed a campus bookstore's annual textbook orders, negotiating 40 major publisher contracts.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0239",
+      "hypothesis": "The candidate has demonstrated experience with Collaborate with experienced engineers.",
+      "evidence": "I have not collaborated with experienced engineers; my projects were solo academic exercises.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not collaborated with experienced engineers"
+    },
+    {
+      "id": "pair-S-0240",
+      "hypothesis": "The candidate has demonstrated experience with Design, implement, test, and debug software solutions.",
+      "evidence": "Observed a design review as a guest; I did not design, implement, or debug the solution.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0241",
+      "hypothesis": "The candidate has demonstrated experience with low-level software components.",
+      "evidence": "Built low-level software components in C, including memory pools and lock-free queues, for a telemetry agent.",
+      "gold_status": "supported",
+      "gold_quote": "low-level software components in C"
+    },
+    {
+      "id": "pair-S-0242",
+      "hypothesis": "The candidate has demonstrated experience with Learn and contribute across multiple layers of a fully integrated AI-accelerated platform.",
+      "evidence": "Completed an orientation to the AI platform's layers, contributing only to a docs update.",
+      "gold_status": "partial",
+      "gold_quote": "orientation to the AI platform's layers"
+    },
+    {
+      "id": "pair-S-0243",
+      "hypothesis": "The candidate has demonstrated experience with debugging.",
+      "evidence": "Managed a 40-unit apartment complex, handling leases, repairs, and tenant disputes for six years.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0244",
+      "hypothesis": "The candidate has demonstrated experience with performance optimization.",
+      "evidence": "No performance optimization work; I have not profiled or tuned any system.",
+      "gold_status": "conflicting",
+      "gold_quote": "No performance optimization work"
+    },
+    {
+      "id": "pair-S-0245",
+      "hypothesis": "The candidate has demonstrated experience with system bring-up activities.",
+      "evidence": "Watched a hardware bring-up from the lab doorway; I did not participate in the process.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0246",
+      "hypothesis": "The candidate has demonstrated experience with Develop tools and infrastructure to improve observability, reliability, and scalability.",
+      "evidence": "Built observability tooling that cut mean time to detection from 25 to 4 minutes across 80 services.",
+      "gold_status": "supported",
+      "gold_quote": "Built observability tooling"
+    },
+    {
+      "id": "pair-S-0247",
+      "hypothesis": "The candidate has demonstrated experience with Work cross-functionally with hardware, firmware, compiler, and infrastructure teams.",
+      "evidence": "Attended a joint sync with hardware and firmware groups; no shared deliverables resulted.",
+      "gold_status": "partial",
+      "gold_quote": "joint sync with hardware and firmware groups"
+    },
+    {
+      "id": "pair-S-0248",
+      "hypothesis": "The candidate has demonstrated experience with C/C++ programming languages.",
+      "evidence": "Managed a 10-person cleaning crew serving 25 office clients after hours each week.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0249",
+      "hypothesis": "The candidate has demonstrated experience with systems/socket programming.",
+      "evidence": "No socket programming experience; I have not written code that opens network connections.",
+      "gold_status": "conflicting",
+      "gold_quote": "No socket programming experience"
+    },
+    {
+      "id": "pair-S-0250",
+      "hypothesis": "The candidate has demonstrated experience with networking.",
+      "evidence": "Joined the networking guild's reading list; no hands-on network configuration yet this year.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    }
+,
+    {
+      "id": "pair-S-0251",
+      "hypothesis": "The candidate has demonstrated experience with embedded systems.",
+      "evidence": "Developed embedded systems firmware for 30,000 sensor units, reducing power draw by 35%.",
+      "gold_status": "supported",
+      "gold_quote": "Developed embedded systems firmware"
+    },
+    {
+      "id": "pair-S-0252",
+      "hypothesis": "The candidate has demonstrated experience with operating systems.",
+      "evidence": "Skills: process scheduling, memory paging, and a course lab on OS internals.",
+      "gold_status": "partial",
+      "gold_quote": "course lab on OS internals"
+    },
+    {
+      "id": "pair-S-0253",
+      "hypothesis": "The candidate has demonstrated experience with work close to hardware/network.",
+      "evidence": "Managed a 25-person housekeeping team across two hotels, scheduling shifts and supplies.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0254",
+      "hypothesis": "The candidate has demonstrated experience with communication and collaboration skills.",
+      "evidence": "I have not developed strong workplace communication or collaboration skills; I worked alone.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not developed strong workplace communication or collaboration skills"
+    },
+    {
+      "id": "pair-S-0255",
+      "hypothesis": "The candidate has demonstrated experience with Toronto, ON.",
+      "evidence": "Relocating to Toronto, ON next spring; I have not yet worked in the city.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0256",
+      "hypothesis": "The candidate has demonstrated experience with Sunnyvale CA.",
+      "evidence": "Worked on-site in Sunnyvale, CA for two years as a hardware validation engineer.",
+      "gold_status": "supported",
+      "gold_quote": "Sunnyvale, CA"
+    },
+    {
+      "id": "pair-S-0257",
+      "hypothesis": "The candidate has demonstrated experience with Linux systems programming.",
+      "evidence": "Wrote two small Linux shell utilities for a class; no kernel or systems-level work.",
+      "gold_status": "partial",
+      "gold_quote": "two small Linux shell utilities"
+    },
+    {
+      "id": "pair-S-0258",
+      "hypothesis": "The candidate has demonstrated experience with debugging tools.",
+      "evidence": "Managed a 30-acre vineyard, coordinating seasonal harvest crews and irrigation schedules for two seasons.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0259",
+      "hypothesis": "The candidate has demonstrated experience with TCP/RDMA protocols.",
+      "evidence": "No TCP or RDMA protocol experience; I have not tuned or analyzed network transport.",
+      "gold_status": "conflicting",
+      "gold_quote": "No TCP or RDMA protocol experience"
+    },
+    {
+      "id": "pair-S-0260",
+      "hypothesis": "The candidate has demonstrated experience with RPCs.",
+      "evidence": "Read an article on RPC frameworks; I have not designed or consumed an RPC service.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0261",
+      "hypothesis": "The candidate has demonstrated experience with packet trace tools such as Wireshark.",
+      "evidence": "Used Wireshark and tcpdump to diagnose packet loss on a 40G link, restoring full throughput.",
+      "gold_status": "supported",
+      "gold_quote": "Used Wireshark and tcpdump"
+    },
+    {
+      "id": "pair-S-0262",
+      "hypothesis": "The candidate has demonstrated experience with networking concepts.",
+      "evidence": "Skills: subnetting, OSI layers, and a practice exam on networking fundamentals from a bootcamp.",
+      "gold_status": "partial",
+      "gold_quote": "networking fundamentals"
+    },
+    {
+      "id": "pair-S-0263",
+      "hypothesis": "The candidate has demonstrated experience with device drivers.",
+      "evidence": "Managed a 12-person landscaping crew, maintaining 45 large commercial properties year-round in the city.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0264",
+      "hypothesis": "The candidate has demonstrated experience with embedded systems.",
+      "evidence": "No embedded systems experience; I have not programmed microcontrollers or real-time devices.",
+      "gold_status": "conflicting",
+      "gold_quote": "No embedded systems experience"
+    },
+    {
+      "id": "pair-S-0265",
+      "hypothesis": "The candidate has demonstrated experience with distributed infrastructure.",
+      "evidence": "Attended the distributed infrastructure roadmap review; I own no part of the platform.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0266",
+      "hypothesis": "The candidate has demonstrated experience with performance optimization.",
+      "evidence": "Drove performance optimization on a checkout service, reducing p99 latency from 800ms to 120ms.",
+      "gold_status": "supported",
+      "gold_quote": "performance optimization on a checkout service"
+    },
+    {
+      "id": "pair-S-0267",
+      "hypothesis": "The candidate has demonstrated experience with concurrent programming.",
+      "evidence": "Completed a concurrency tutorial with two thread exercises; no shared production code.",
+      "gold_status": "partial",
+      "gold_quote": "concurrency tutorial"
+    },
+    {
+      "id": "pair-S-0268",
+      "hypothesis": "The candidate has demonstrated experience with large-scale AI infrastructure.",
+      "evidence": "Managed a regional newspaper's daily distribution routes, covering 600 suburban delivery points.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0269",
+      "hypothesis": "The candidate has demonstrated experience with accelerated computing systems.",
+      "evidence": "No accelerated computing experience; I have not worked with GPUs or specialized accelerators.",
+      "gold_status": "conflicting",
+      "gold_quote": "No accelerated computing experience"
+    },
+    {
+      "id": "pair-S-0270",
+      "hypothesis": "The candidate has demonstrated experience with building Zip’s core products and architecture.",
+      "evidence": "Interviewed Zip engineers about their core architecture; I contributed no product code.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0271",
+      "hypothesis": "The candidate has demonstrated experience with ship features.",
+      "evidence": "Shipped 14 customer-facing features across two quarters, each with rollout plans and metrics.",
+      "gold_status": "supported",
+      "gold_quote": "Shipped 14 customer-facing features"
+    },
+    {
+      "id": "pair-S-0272",
+      "hypothesis": "The candidate has demonstrated experience with work with a tight-knit team that values open communication and cross-functional collaboration.",
+      "evidence": "Joined a five-person study group that met weekly and shared notes openly.",
+      "gold_status": "partial",
+      "gold_quote": "five-person study group"
+    },
+    {
+      "id": "pair-S-0273",
+      "hypothesis": "The candidate has demonstrated experience with scope and solve difficult technical challenges.",
+      "evidence": "Managed a small 20-unit motel, handling bookings, maintenance, and vendor payments for its owner.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0274",
+      "hypothesis": "The candidate has demonstrated experience with Design and build highly reliable and resilient products and features.",
+      "evidence": "No experience designing reliable products; my work never involved uptime or resilience targets.",
+      "gold_status": "conflicting",
+      "gold_quote": "No experience designing reliable products"
+    },
+    {
+      "id": "pair-S-0275",
+      "hypothesis": "The candidate has demonstrated experience with Work closely with cross functional product and customer-facing teams.",
+      "evidence": "Sat in on quarterly business reviews with product and support; I had no delivery role.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0276",
+      "hypothesis": "The candidate has demonstrated experience with ship thoughtful solutions.",
+      "evidence": "Shipped thoughtful solutions to 9 client problems, each validated with users before release.",
+      "gold_status": "supported",
+      "gold_quote": "Shipped thoughtful solutions"
+    },
+    {
+      "id": "pair-S-0277",
+      "hypothesis": "The candidate has demonstrated experience with Write high-quality, extensible, and maintainable code.",
+      "evidence": "Wrote maintainable code for a 300-line class project, with no external users or review.",
+      "gold_status": "partial",
+      "gold_quote": "maintainable code for a 300-line class project"
+    },
+    {
+      "id": "pair-S-0278",
+      "hypothesis": "The candidate has demonstrated experience with Design and build scalable frontend applications and components.",
+      "evidence": "Managed a 15-person warehouse shift, coordinating inbound freight and order picking each night.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0279",
+      "hypothesis": "The candidate has demonstrated experience with Design and build APIs.",
+      "evidence": "No API design experience; I have not defined endpoints or schemas for any service.",
+      "gold_status": "conflicting",
+      "gold_quote": "No API design experience"
+    },
+    {
+      "id": "pair-S-0280",
+      "hypothesis": "The candidate has demonstrated experience with physics or math.",
+      "evidence": "Tutored high-school physics for one semester; no degree or professional work in the field.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0281",
+      "hypothesis": "The candidate has demonstrated experience with work on-site.",
+      "evidence": "Worked on-site five days a week for three years, supporting lab hardware and local teams.",
+      "gold_status": "supported",
+      "gold_quote": "Worked on-site five days a week"
+    },
+    {
+      "id": "pair-S-0282",
+      "hypothesis": "The candidate has demonstrated experience with web applications.",
+      "evidence": "Built a small web application for a class, with no deployment or real users.",
+      "gold_status": "partial",
+      "gold_quote": "small web application for a class"
+    },
+    {
+      "id": "pair-S-0283",
+      "hypothesis": "The candidate has demonstrated experience with API development.",
+      "evidence": "Managed a 40-vehicle service fleet, scheduling maintenance and tracking fuel costs for a utility.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0284",
+      "hypothesis": "The candidate has demonstrated experience with quickly learn new frameworks, architecture patterns, and programming languages.",
+      "evidence": "I do not learn new frameworks quickly; I have needed months of support for each new stack.",
+      "gold_status": "conflicting",
+      "gold_quote": "do not learn new frameworks quickly"
+    },
+    {
+      "id": "pair-S-0285",
+      "hypothesis": "The candidate has demonstrated experience with written and verbal communication skills.",
+      "evidence": "My team completed a communication-skills survey, but the results were never shared with me.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0286",
+      "hypothesis": "The candidate has demonstrated experience with Prior internship experience at a high-growth startup or leading tech company.",
+      "evidence": "Completed a summer internship at a Series B startup, shipping a billing feature used by 2,000 customers.",
+      "gold_status": "supported",
+      "gold_quote": "summer internship at a Series B startup"
+    },
+    {
+      "id": "pair-S-0287",
+      "hypothesis": "The candidate has demonstrated experience with take ownership.",
+      "evidence": "Owned a single class assignment from start to finish, with no team or production stakes.",
+      "gold_status": "partial",
+      "gold_quote": "Owned a single class assignment"
+    },
+    {
+      "id": "pair-S-0288",
+      "hypothesis": "The candidate has demonstrated experience with communicate openly.",
+      "evidence": "Managed a 30-head cattle operation, handling feed, veterinary visits, and sales each season.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0289",
+      "hypothesis": "The candidate has demonstrated experience with have an underdog mindset.",
+      "evidence": "I would not describe myself as having an underdog mindset; I prefer predictable, well-resourced work.",
+      "gold_status": "conflicting",
+      "gold_quote": "would not describe myself as having an underdog mindset"
+    },
+    {
+      "id": "pair-S-0290",
+      "hypothesis": "The candidate has demonstrated experience with Machine Learning.",
+      "evidence": "Subscribed to a machine learning newsletter and attended one webinar; no applied work.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0291",
+      "hypothesis": "The candidate has demonstrated experience with Python development.",
+      "evidence": "Led Python development for a pricing engine that processed 1.2M quotes per month.",
+      "gold_status": "supported",
+      "gold_quote": "Led Python development"
+    },
+    {
+      "id": "pair-S-0292",
+      "hypothesis": "The candidate has demonstrated experience with AWS cloud technologies.",
+      "evidence": "Skills: AWS basics, one EC2 tutorial, and an S3 upload exercise from last year.",
+      "gold_status": "partial",
+      "gold_quote": "AWS basics"
+    },
+    {
+      "id": "pair-S-0293",
+      "hypothesis": "The candidate has demonstrated experience with contribute to the design, development, testing, and deployment of machine learning applications and cloud-based solutions.",
+      "evidence": "Managed a 12-person restaurant floor, handling daily reservations and staff scheduling during dinner service.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0294",
+      "hypothesis": "The candidate has demonstrated experience with translate business requirements into technical solutions.",
+      "evidence": "I have not translated business requirements into technical solutions; my work stayed within defined specs.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not translated business requirements into technical solutions"
+    },
+    {
+      "id": "pair-S-0295",
+      "hypothesis": "The candidate has demonstrated experience with support the end-to-end software development lifecycle.",
+      "evidence": "Shadowed a project manager through one release cycle; I did not own any lifecycle stage.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0296",
+      "hypothesis": "The candidate has demonstrated experience with machine learning algorithms.",
+      "evidence": "Implemented machine learning algorithms for fraud detection, raising recall 15% on 2M monthly transactions.",
+      "gold_status": "supported",
+      "gold_quote": "Implemented machine learning algorithms"
+    },
+    {
+      "id": "pair-S-0297",
+      "hypothesis": "The candidate has demonstrated experience with data structures.",
+      "evidence": "Skills: basic data structures, arrays, linked lists, and sorting exercises from a course.",
+      "gold_status": "partial",
+      "gold_quote": "basic data structures"
+    },
+    {
+      "id": "pair-S-0298",
+      "hypothesis": "The candidate has demonstrated experience with software engineering principles.",
+      "evidence": "Managed a 25-room bed and breakfast, handling bookings, breakfast service, and repairs.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0299",
+      "hypothesis": "The candidate has demonstrated experience with cloud-native development.",
+      "evidence": "No cloud-native development experience; my applications ran on a single local server.",
+      "gold_status": "conflicting",
+      "gold_quote": "No cloud-native development experience"
+    },
+    {
+      "id": "pair-S-0300",
+      "hypothesis": "The candidate has demonstrated experience with user-facing applications.",
+      "evidence": "Interviewed users for a product study, but I have not built or shipped a user-facing application.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    }
+,
+    {
+      "id": "pair-S-0301",
+      "hypothesis": "The candidate has demonstrated experience with serverless functions.",
+      "evidence": "Built 18 serverless functions handling 4M monthly events, cutting compute spend by 45%.",
+      "gold_status": "supported",
+      "gold_quote": "18 serverless functions"
+    },
+    {
+      "id": "pair-S-0302",
+      "hypothesis": "The candidate has demonstrated experience with machine learning models.",
+      "evidence": "Completed a machine learning models course; trained two toy models but deployed none.",
+      "gold_status": "partial",
+      "gold_quote": "machine learning models course"
+    },
+    {
+      "id": "pair-S-0303",
+      "hypothesis": "The candidate has demonstrated experience with Design, develop, test, and implement machine learning solutions.",
+      "evidence": "Managed a 12-person team of dental hygienists, scheduling patient visits and ordering supplies.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0304",
+      "hypothesis": "The candidate has demonstrated experience with Translate user and business requirements into technical specifications and scalable solutions.",
+      "evidence": "I have not translated user or business requirements into technical specifications; I worked from fixed briefs.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not translated user or business requirements into technical specifications"
+    },
+    {
+      "id": "pair-S-0305",
+      "hypothesis": "The candidate has demonstrated experience with Develop and maintain applications using Python.",
+      "evidence": "Enrolled in a Python application bootcamp; I have not yet maintained any application.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0306",
+      "hypothesis": "The candidate has demonstrated experience with Build, deploy, and support machine learning models in cloud environments.",
+      "evidence": "Built, deployed, and supported 12 ML models in AWS, monitoring drift for 18 months.",
+      "gold_status": "supported",
+      "gold_quote": "Built, deployed, and supported 12 ML models"
+    },
+    {
+      "id": "pair-S-0307",
+      "hypothesis": "The candidate has demonstrated experience with AWS.",
+      "evidence": "Skills: AWS fundamentals, one S3 lab, and an EC2 setup walkthrough from a course.",
+      "gold_status": "partial",
+      "gold_quote": "AWS fundamentals"
+    },
+    {
+      "id": "pair-S-0308",
+      "hypothesis": "The candidate has demonstrated experience with Develop and integrate serverless applications using AWS services.",
+      "evidence": "Managed a 20-property commercial insurance portfolio, processing annual client claims and renewals.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0309",
+      "hypothesis": "The candidate has demonstrated experience with Support user interface development and integration with machine learning-powered applications.",
+      "evidence": "No UI development experience; I have not integrated any ML model into an interface.",
+      "gold_status": "conflicting",
+      "gold_quote": "No UI development experience"
+    },
+    {
+      "id": "pair-S-0310",
+      "hypothesis": "The candidate has demonstrated experience with machine learning algorithms.",
+      "evidence": "Compared three machine learning algorithms for a literature review; none were implemented.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0311",
+      "hypothesis": "The candidate has demonstrated experience with model evaluation techniques.",
+      "evidence": "Applied model evaluation techniques across 8 experiments, using ROC-AUC and calibration to select final models.",
+      "gold_status": "supported",
+      "gold_quote": "Applied model evaluation techniques"
+    },
+    {
+      "id": "pair-S-0312",
+      "hypothesis": "The candidate has demonstrated experience with feature engineering.",
+      "evidence": "Completed a feature engineering module in an online course, creating three derived columns.",
+      "gold_status": "partial",
+      "gold_quote": "feature engineering module"
+    },
+    {
+      "id": "pair-S-0313",
+      "hypothesis": "The candidate has demonstrated experience with data processing.",
+      "evidence": "Managed a 30-person choir tour, booking venues and coordinating travel for 12 cities.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0314",
+      "hypothesis": "The candidate has demonstrated experience with model deployment, monitoring, troubleshooting, and performance optimization.",
+      "evidence": "No model deployment or monitoring experience; my models stayed in notebooks and slide decks.",
+      "gold_status": "conflicting",
+      "gold_quote": "No model deployment or monitoring experience"
+    },
+    {
+      "id": "pair-S-0315",
+      "hypothesis": "The candidate has demonstrated experience with Ensure code and configurations adhere to security, logging, performance, and operational standards.",
+      "evidence": "Reviewed the security and logging standards as part of onboarding; no code was audited.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0316",
+      "hypothesis": "The candidate has demonstrated experience with root cause analysis.",
+      "evidence": "Led root cause analysis on 14 production incidents, cutting repeat failures by 60%.",
+      "gold_status": "supported",
+      "gold_quote": "Led root cause analysis on 14 production incidents"
+    },
+    {
+      "id": "pair-S-0317",
+      "hypothesis": "The candidate has demonstrated experience with troubleshooting.",
+      "evidence": "Provided basic troubleshooting for a campus help desk during one semester last fall.",
+      "gold_status": "partial",
+      "gold_quote": "basic troubleshooting"
+    },
+    {
+      "id": "pair-S-0318",
+      "hypothesis": "The candidate has demonstrated experience with ongoing maintenance of applications and services.",
+      "evidence": "Managed a 15-person catering team, planning menus and coordinating 200 events yearly.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0319",
+      "hypothesis": "The candidate has demonstrated experience with release management processes.",
+      "evidence": "No release management experience; I have not planned, gated, or coordinated a software release.",
+      "gold_status": "conflicting",
+      "gold_quote": "No release management experience"
+    },
+    {
+      "id": "pair-S-0320",
+      "hypothesis": "The candidate has demonstrated experience with version control.",
+      "evidence": "Attended a version control workshop but have not used a repository in a real project.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0321",
+      "hypothesis": "The candidate has demonstrated experience with CI/CD practices.",
+      "evidence": "Implemented CI/CD practices with automated tests and blue-green deploys across 30 repositories.",
+      "gold_status": "supported",
+      "gold_quote": "Implemented CI/CD practices"
+    },
+    {
+      "id": "pair-S-0322",
+      "hypothesis": "The candidate has demonstrated experience with Evaluate emerging technologies and recommend solutions.",
+      "evidence": "Wrote one class report comparing two emerging tools, with no adoption decision.",
+      "gold_status": "partial",
+      "gold_quote": "one class report comparing two emerging tools"
+    },
+    {
+      "id": "pair-S-0323",
+      "hypothesis": "The candidate has demonstrated experience with Collaborate with product, engineering, and business teams.",
+      "evidence": "Managed a regional daily 40-route newspaper delivery operation, hiring and scheduling carriers.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0324",
+      "hypothesis": "The candidate has demonstrated experience with Take measured risks.",
+      "evidence": "I do not take measured risks; I prefer fully specified work with no ambiguity.",
+      "gold_status": "conflicting",
+      "gold_quote": "do not take measured risks"
+    },
+    {
+      "id": "pair-S-0325",
+      "hypothesis": "The candidate has demonstrated experience with BMO's Risk Management Framework.",
+      "evidence": "Studied BMO's Risk Management Framework for an interview; I have not applied it on the job.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0326",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Wrote Python services that processed 8M events daily for a fraud analytics platform.",
+      "gold_status": "supported",
+      "gold_quote": "Python services"
+    },
+    {
+      "id": "pair-S-0327",
+      "hypothesis": "The candidate has demonstrated experience with application development.",
+      "evidence": "Built a small application for a course, with no users or deployment.",
+      "gold_status": "partial",
+      "gold_quote": "small application for a course"
+    },
+    {
+      "id": "pair-S-0328",
+      "hypothesis": "The candidate has demonstrated experience with data processing.",
+      "evidence": "Managed a 25-table full-service restaurant, overseeing hiring, inventory, and nightly close-out for two years.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0329",
+      "hypothesis": "The candidate has demonstrated experience with machine learning implementations.",
+      "evidence": "No machine learning implementations; I have not trained or served a model in any role.",
+      "gold_status": "conflicting",
+      "gold_quote": "No machine learning implementations"
+    },
+    {
+      "id": "pair-S-0330",
+      "hypothesis": "The candidate has demonstrated experience with Pandas.",
+      "evidence": "Watched a Pandas tutorial series; I have not used it on a real dataset.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0331",
+      "hypothesis": "The candidate has demonstrated experience with NumPy.",
+      "evidence": "Used NumPy to vectorize simulations, reducing runtime from 40 minutes to 90 seconds.",
+      "gold_status": "supported",
+      "gold_quote": "Used NumPy to vectorize simulations"
+    },
+    {
+      "id": "pair-S-0332",
+      "hypothesis": "The candidate has demonstrated experience with Scikit-learn.",
+      "evidence": "Skills: Scikit-learn exercises, one regression lab, and a classification tutorial from an ML course.",
+      "gold_status": "partial",
+      "gold_quote": "Scikit-learn exercises"
+    },
+    {
+      "id": "pair-S-0333",
+      "hypothesis": "The candidate has demonstrated experience with TensorFlow.",
+      "evidence": "Managed a 30-person event security team, coordinating access and crowd flow at large venues.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0334",
+      "hypothesis": "The candidate has demonstrated experience with AWS.",
+      "evidence": "No AWS experience; I have not provisioned or operated any cloud resource.",
+      "gold_status": "conflicting",
+      "gold_quote": "No AWS experience"
+    },
+    {
+      "id": "pair-S-0335",
+      "hypothesis": "The candidate has demonstrated experience with serverless architectures.",
+      "evidence": "Read two case studies on serverless architectures; I have not built a serverless system.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0336",
+      "hypothesis": "The candidate has demonstrated experience with AWS Lambda, API Gateway, S3, IAM, CloudWatch, and SageMaker.",
+      "evidence": "Built production workflows with Lambda, API Gateway, S3, IAM, CloudWatch, and SageMaker for 200 users.",
+      "gold_status": "supported",
+      "gold_quote": "Lambda, API Gateway, S3, IAM, CloudWatch, and SageMaker"
+    },
+    {
+      "id": "pair-S-0337",
+      "hypothesis": "The candidate has demonstrated experience with supervised and unsupervised learning algorithms.",
+      "evidence": "Completed coursework covering supervised and unsupervised learning algorithms, with two lab assignments.",
+      "gold_status": "partial",
+      "gold_quote": "coursework covering supervised and unsupervised learning algorithms"
+    },
+    {
+      "id": "pair-S-0338",
+      "hypothesis": "The candidate has demonstrated experience with model training.",
+      "evidence": "Managed a 12-person housekeeping crew across 80 rental cabins, scheduling deep cleans.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0339",
+      "hypothesis": "The candidate has demonstrated experience with feature engineering.",
+      "evidence": "No feature engineering experience; my models used raw columns without transformation or encoding.",
+      "gold_status": "conflicting",
+      "gold_quote": "No feature engineering experience"
+    },
+    {
+      "id": "pair-S-0340",
+      "hypothesis": "The candidate has demonstrated experience with deployment best practices.",
+      "evidence": "Attended a deployment best-practices webinar; I have not deployed a service myself.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0341",
+      "hypothesis": "The candidate has demonstrated experience with AI/ML concepts.",
+      "evidence": "Applied AI/ML concepts to build a demand forecast that cut excess inventory by 18%.",
+      "gold_status": "supported",
+      "gold_quote": "Applied AI/ML concepts"
+    },
+    {
+      "id": "pair-S-0342",
+      "hypothesis": "The candidate has demonstrated experience with Professional work experience.",
+      "evidence": "Completed a four-month unpaid research assistantship; no professional employment yet at this point.",
+      "gold_status": "partial",
+      "gold_quote": "four-month unpaid research assistantship"
+    },
+    {
+      "id": "pair-S-0343",
+      "hypothesis": "The candidate has demonstrated experience with co-op placements.",
+      "evidence": "Managed a 20-person outdoor summer camp program, coordinating daily activities and safety.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0344",
+      "hypothesis": "The candidate has demonstrated experience with internships.",
+      "evidence": "I have not held an internship; my only experience is coursework and volunteer work.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not held an internship"
+    },
+    {
+      "id": "pair-S-0345",
+      "hypothesis": "The candidate has demonstrated experience with university projects.",
+      "evidence": "Enrolled in a university capstone starting next term; no project work has begun.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0346",
+      "hypothesis": "The candidate has demonstrated experience with research initiatives.",
+      "evidence": "Led two research initiatives on urban heat mapping, publishing findings with a four-person team.",
+      "gold_status": "supported",
+      "gold_quote": "Led two research initiatives"
+    },
+    {
+      "id": "pair-S-0347",
+      "hypothesis": "The candidate has demonstrated experience with machine learning algorithms.",
+      "evidence": "Completed a machine learning algorithms course module, with no applied project afterward.",
+      "gold_status": "partial",
+      "gold_quote": "machine learning algorithms course module"
+    },
+    {
+      "id": "pair-S-0348",
+      "hypothesis": "The candidate has demonstrated experience with statistical modeling concepts.",
+      "evidence": "Managed a 50-unit self-storage facility, handling monthly rentals and routine maintenance for a landlord.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0349",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "No Python experience; my data work has relied entirely on spreadsheets and dashboards.",
+      "gold_status": "conflicting",
+      "gold_quote": "No Python experience"
+    },
+    {
+      "id": "pair-S-0350",
+      "hypothesis": "The candidate has demonstrated experience with AWS cloud technologies.",
+      "evidence": "Our team is adopting AWS cloud technologies; I have only reviewed the architecture deck.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    }
+,
+    {
+      "id": "pair-S-0351",
+      "hypothesis": "The candidate has demonstrated experience with serverless architectures.",
+      "evidence": "Designed serverless architectures on Lambda and DynamoDB, handling 6M daily requests at 40% lower cost.",
+      "gold_status": "supported",
+      "gold_quote": "Designed serverless architectures"
+    },
+    {
+      "id": "pair-S-0352",
+      "hypothesis": "The candidate has demonstrated experience with software engineering principles.",
+      "evidence": "Studied software engineering principles in a course, covering lifecycle models and design patterns.",
+      "gold_status": "partial",
+      "gold_quote": "Studied software engineering principles in a course"
+    },
+    {
+      "id": "pair-S-0353",
+      "hypothesis": "The candidate has demonstrated experience with testing methodologies.",
+      "evidence": "Managed a 20-person cafeteria, overseeing menu planning, staffing, and health inspections for a school district.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0354",
+      "hypothesis": "The candidate has demonstrated experience with software development lifecycle.",
+      "evidence": "No software development lifecycle experience; I have not worked on a project beyond coursework.",
+      "gold_status": "conflicting",
+      "gold_quote": "No software development lifecycle experience"
+    },
+    {
+      "id": "pair-S-0355",
+      "hypothesis": "The candidate has demonstrated experience with source control tools such as Git.",
+      "evidence": "Our team standardizes on Git; I have attended setup meetings but have no repository of my own.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0356",
+      "hypothesis": "The candidate has demonstrated experience with analytical, problem-solving, and debugging skills.",
+      "evidence": "Diagnosed a memory leak that had eluded three engineers, using heap dumps and targeted experiments.",
+      "gold_status": "supported",
+      "gold_quote": "Diagnosed a memory leak that had eluded three engineers"
+    },
+    {
+      "id": "pair-S-0357",
+      "hypothesis": "The candidate has demonstrated experience with verbal and written communication skills.",
+      "evidence": "Wrote a 10-page class report and delivered one presentation; feedback was positive.",
+      "gold_status": "partial",
+      "gold_quote": "10-page class report"
+    },
+    {
+      "id": "pair-S-0358",
+      "hypothesis": "The candidate has demonstrated experience with AWS SageMaker.",
+      "evidence": "Managed a 30-vehicle limousine fleet, coordinating daily driver schedules and maintenance for a hotel.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0359",
+      "hypothesis": "The candidate has demonstrated experience with machine learning deployment platforms.",
+      "evidence": "No machine learning deployment platform experience; I have not served a model to users.",
+      "gold_status": "conflicting",
+      "gold_quote": "No machine learning deployment platform experience"
+    },
+    {
+      "id": "pair-S-0360",
+      "hypothesis": "The candidate has demonstrated experience with user-facing applications.",
+      "evidence": "Attended usability sessions for a user-facing application, but I did not build or maintain it.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0361",
+      "hypothesis": "The candidate has demonstrated experience with dashboards.",
+      "evidence": "Built 9 operational dashboards in Grafana and Looker, monitored daily by 150 staff.",
+      "gold_status": "supported",
+      "gold_quote": "Built 9 operational dashboards"
+    },
+    {
+      "id": "pair-S-0362",
+      "hypothesis": "The candidate has demonstrated experience with UI components.",
+      "evidence": "Skills: HTML, basic CSS, and one reusable button component from a tutorial.",
+      "gold_status": "partial",
+      "gold_quote": "one reusable button component"
+    },
+    {
+      "id": "pair-S-0363",
+      "hypothesis": "The candidate has demonstrated experience with APIs.",
+      "evidence": "Managed a 15-person move-out cleaning crew, scheduling jobs across 60 buildings each summer.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0364",
+      "hypothesis": "The candidate has demonstrated experience with microservices.",
+      "evidence": "No microservices experience; my work has been confined to a single monolithic application.",
+      "gold_status": "conflicting",
+      "gold_quote": "No microservices experience"
+    },
+    {
+      "id": "pair-S-0365",
+      "hypothesis": "The candidate has demonstrated experience with cloud-native architectures.",
+      "evidence": "Joined a cloud-native architecture study group; I have not designed or operated such a system.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0366",
+      "hypothesis": "The candidate has demonstrated experience with CI/CD pipelines.",
+      "evidence": "Built CI/CD pipelines in GitHub Actions for 22 services, reducing release time from days to minutes.",
+      "gold_status": "supported",
+      "gold_quote": "Built CI/CD pipelines in GitHub Actions"
+    },
+    {
+      "id": "pair-S-0367",
+      "hypothesis": "The candidate has demonstrated experience with MLOps practices.",
+      "evidence": "Read an MLOps practices guide and attended one demo; no pipeline was implemented.",
+      "gold_status": "partial",
+      "gold_quote": "MLOps practices guide"
+    },
+    {
+      "id": "pair-S-0368",
+      "hypothesis": "The candidate has demonstrated experience with Agile delivery environments.",
+      "evidence": "Managed a 40-person seasonal banquet hall staff, coordinating weddings and corporate events.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0369",
+      "hypothesis": "The candidate has demonstrated experience with Master's degree or MBA with AI, Analytics, Data Science, or Technology-focused projects.",
+      "evidence": "I do not hold a master's degree or MBA; my highest qualification is a bachelor's in history.",
+      "gold_status": "conflicting",
+      "gold_quote": "do not hold a master's degree or MBA"
+    },
+    {
+      "id": "pair-S-0370",
+      "hypothesis": "The candidate has demonstrated experience with ship real code into production systems.",
+      "evidence": "Shadowed a production release during onboarding; I have not shipped any code to production.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0371",
+      "hypothesis": "The candidate has demonstrated experience with Build and maintain services and RESTful APIs.",
+      "evidence": "Built and maintained 12 services and RESTful APIs supporting 3M daily calls.",
+      "gold_status": "supported",
+      "gold_quote": "Built and maintained 12 services and RESTful APIs"
+    },
+    {
+      "id": "pair-S-0372",
+      "hypothesis": "The candidate has demonstrated experience with Work across the full stack.",
+      "evidence": "Completed a full-stack tutorial building a small blog; no production deployment or real users.",
+      "gold_status": "partial",
+      "gold_quote": "full-stack tutorial"
+    },
+    {
+      "id": "pair-S-0373",
+      "hypothesis": "The candidate has demonstrated experience with MySQL.",
+      "evidence": "Managed a 25-person tutoring center, scheduling instructors and tracking student progress for two years.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0374",
+      "hypothesis": "The candidate has demonstrated experience with JSON.",
+      "evidence": "No JSON experience; I have not worked with structured data formats in any role.",
+      "gold_status": "conflicting",
+      "gold_quote": "No JSON experience"
+    },
+    {
+      "id": "pair-S-0375",
+      "hypothesis": "The candidate has demonstrated experience with third-party API integrations.",
+      "evidence": "Reviewed a vendor's API integration guide; I have not connected any third-party service.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0376",
+      "hypothesis": "The candidate has demonstrated experience with Investigate and resolve bugs in existing systems.",
+      "evidence": "Investigated and resolved 120 bugs in a legacy billing system, reducing support tickets by 35%.",
+      "gold_status": "supported",
+      "gold_quote": "Investigated and resolved 120 bugs"
+    },
+    {
+      "id": "pair-S-0377",
+      "hypothesis": "The candidate has demonstrated experience with Collaborate with senior engineers and product leads on feature development and technical design discussions.",
+      "evidence": "Contributed a small feature after two design discussions with a senior engineer.",
+      "gold_status": "partial",
+      "gold_quote": "a small feature after two design discussions"
+    },
+    {
+      "id": "pair-S-0378",
+      "hypothesis": "The candidate has demonstrated experience with Explore and experiment with emerging tools and approaches.",
+      "evidence": "Managed a full 30-unit apartment renovation, coordinating city contractors and permits over eight months.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0379",
+      "hypothesis": "The candidate has demonstrated experience with Step in wherever the team needs help.",
+      "evidence": "I do not step in outside my assigned scope; I prefer clearly bounded responsibilities.",
+      "gold_status": "conflicting",
+      "gold_quote": "do not step in outside my assigned scope"
+    },
+    {
+      "id": "pair-S-0380",
+      "hypothesis": "The candidate has demonstrated experience with hands-on development experience.",
+      "evidence": "Completed a development bootcamp orientation; no hands-on project work has started as of today.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0381",
+      "hypothesis": "The candidate has demonstrated experience with SQL.",
+      "evidence": "Wrote SQL queries and stored procedures against a 5TB warehouse, powering 40 weekly reports.",
+      "gold_status": "supported",
+      "gold_quote": "Wrote SQL queries and stored procedures"
+    },
+    {
+      "id": "pair-S-0382",
+      "hypothesis": "The candidate has demonstrated experience with RESTful API design.",
+      "evidence": "Studied RESTful API design in a course, drafting one sample endpoint spec.",
+      "gold_status": "partial",
+      "gold_quote": "Studied RESTful API design"
+    },
+    {
+      "id": "pair-S-0383",
+      "hypothesis": "The candidate has demonstrated experience with problem-solving mindset.",
+      "evidence": "Managed a 20-person floral shop, handling orders, inventory, and wedding contracts during peak season.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0384",
+      "hypothesis": "The candidate has demonstrated experience with genuine curiosity about how things work under the hood.",
+      "evidence": "I would not claim curiosity about low-level mechanics; I prefer using tools without inspecting them.",
+      "gold_status": "conflicting",
+      "gold_quote": "would not claim curiosity about low-level mechanics"
+    },
+    {
+      "id": "pair-S-0385",
+      "hypothesis": "The candidate has demonstrated experience with Willingness to learn the business domain.",
+      "evidence": "Attended two domain overview sessions; I have not yet worked on a business-facing task.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0386",
+      "hypothesis": "The candidate has demonstrated experience with understand how credit cards, payments, and rewards actually work.",
+      "evidence": "Analyzed credit card rewards economics, modeling interchange and breakage for a 2M-card portfolio.",
+      "gold_status": "supported",
+      "gold_quote": "credit card rewards economics"
+    },
+    {
+      "id": "pair-S-0387",
+      "hypothesis": "The candidate has demonstrated experience with written communication skills for async collaboration across time zones.",
+      "evidence": "Wrote weekly status emails for a distributed class team; no cross-time-zone job experience.",
+      "gold_status": "partial",
+      "gold_quote": "weekly status emails"
+    },
+    {
+      "id": "pair-S-0388",
+      "hypothesis": "The candidate has demonstrated experience with work independently in a remote environment.",
+      "evidence": "Managed a 12-person warehouse receiving dock, coordinating deliveries and inventory counts each morning.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0389",
+      "hypothesis": "The candidate has demonstrated experience with remote-first, sync and async daily collaboration.",
+      "evidence": "I have not worked in a remote-first team; all my roles were fully on-site.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not worked in a remote-first team"
+    },
+    {
+      "id": "pair-S-0390",
+      "hypothesis": "The candidate has demonstrated experience with Comfort working across the full stack.",
+      "evidence": "Observed full-stack pairing sessions; I have not contributed to frontend or backend code.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0391",
+      "hypothesis": "The candidate has demonstrated experience with willingness to pick up whatever technology the problem requires.",
+      "evidence": "Learned Rust and Kafka in six weeks to deliver a streaming fix, then handed off documentation.",
+      "gold_status": "supported",
+      "gold_quote": "Learned Rust and Kafka in six weeks"
+    },
+    {
+      "id": "pair-S-0392",
+      "hypothesis": "The candidate has demonstrated experience with Docker.",
+      "evidence": "Skills: Docker basics, one container build, and a compose-file tutorial from an online lab.",
+      "gold_status": "partial",
+      "gold_quote": "Docker basics"
+    },
+    {
+      "id": "pair-S-0393",
+      "hypothesis": "The candidate has demonstrated experience with CI/CD pipelines.",
+      "evidence": "Managed a 40-person hotel housekeeping department, scheduling daily rooms and inspections for two properties.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0394",
+      "hypothesis": "The candidate has demonstrated experience with cloud infrastructure.",
+      "evidence": "No cloud infrastructure experience; I have not provisioned servers, storage, or networks.",
+      "gold_status": "conflicting",
+      "gold_quote": "No cloud infrastructure experience"
+    },
+    {
+      "id": "pair-S-0395",
+      "hypothesis": "The candidate has demonstrated experience with fintech, payments, or credit card infrastructure.",
+      "evidence": "Interviewed payments engineers for a research project; I have not worked in fintech.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0396",
+      "hypothesis": "The candidate has demonstrated experience with AI coding tools.",
+      "evidence": "Used AI coding tools daily to accelerate refactors, cutting boilerplate time by 30% across 15 services.",
+      "gold_status": "supported",
+      "gold_quote": "Used AI coding tools daily"
+    },
+    {
+      "id": "pair-S-0397",
+      "hypothesis": "The candidate has demonstrated experience with LLM APIs.",
+      "evidence": "Called an LLM API in a side project, sending prompts but building no evaluation.",
+      "gold_status": "partial",
+      "gold_quote": "Called an LLM API in a side project"
+    },
+    {
+      "id": "pair-S-0398",
+      "hypothesis": "The candidate has demonstrated experience with high-availability systems.",
+      "evidence": "Managed a 50-seat restaurant, overseeing service, staffing, and supplier orders for three years.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0399",
+      "hypothesis": "The candidate has demonstrated experience with real-time data processing.",
+      "evidence": "No real-time data processing experience; my pipelines ran only as overnight batches.",
+      "gold_status": "conflicting",
+      "gold_quote": "No real-time data processing experience"
+    },
+    {
+      "id": "pair-S-0400",
+      "hypothesis": "The candidate has demonstrated experience with supporting both maintenance of the existing application and adding new features and functionality.",
+      "evidence": "Assigned to a team that splits maintenance and feature work; I have only read the backlog.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    }
+,
+    {
+      "id": "pair-S-0401",
+      "hypothesis": "The candidate has demonstrated experience with adding AI capabilities to an existing enterprise application.",
+      "evidence": "Added AI summarization and search to a legacy claims app, cutting adjuster review time by 25%.",
+      "gold_status": "supported",
+      "gold_quote": "Added AI summarization and search to a legacy claims app"
+    },
+    {
+      "id": "pair-S-0402",
+      "hypothesis": "The candidate has demonstrated experience with support of the existing enterprise application code base.",
+      "evidence": "Provided occasional bug triage for an enterprise app, without ownership of the code base.",
+      "gold_status": "partial",
+      "gold_quote": "occasional bug triage"
+    },
+    {
+      "id": "pair-S-0403",
+      "hypothesis": "The candidate has demonstrated experience with Visual Studio.",
+      "evidence": "Managed a 20-person landscaping team, scheduling mowing and irrigation for 50 sites.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0404",
+      "hypothesis": "The candidate has demonstrated experience with C#.",
+      "evidence": "No C# experience; I have not written or maintained any .NET application code.",
+      "gold_status": "conflicting",
+      "gold_quote": "No C# experience"
+    },
+    {
+      "id": "pair-S-0405",
+      "hypothesis": "The candidate has demonstrated experience with Blazor.",
+      "evidence": "Our team reviewed Blazor for a rewrite; I attended the demo but wrote no Blazor pages.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0406",
+      "hypothesis": "The candidate has demonstrated experience with Microsoft SQL Server.",
+      "evidence": "Administered Microsoft SQL Server databases, tuning indexes and backups for 40TB of data.",
+      "gold_status": "supported",
+      "gold_quote": "Administered Microsoft SQL Server databases"
+    },
+    {
+      "id": "pair-S-0407",
+      "hypothesis": "The candidate has demonstrated experience with Entity Framework.",
+      "evidence": "Skills: Entity Framework tutorials, one code-first migration, and a small CRUD demo.",
+      "gold_status": "partial",
+      "gold_quote": "Entity Framework tutorials"
+    },
+    {
+      "id": "pair-S-0408",
+      "hypothesis": "The candidate has demonstrated experience with SignalR.",
+      "evidence": "Managed a 30-person housekeeping staff at a resort, scheduling daily rooms and linen.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0409",
+      "hypothesis": "The candidate has demonstrated experience with COM+ Office Add-Ins.",
+      "evidence": "No COM+ or Office Add-In experience; I have not built any Office extension.",
+      "gold_status": "conflicting",
+      "gold_quote": "No COM+ or Office Add-In experience"
+    },
+    {
+      "id": "pair-S-0410",
+      "hypothesis": "The candidate has demonstrated experience with Windows Presentation Foundation.",
+      "evidence": "Read a WPF overview during onboarding; I have not built a desktop interface.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0411",
+      "hypothesis": "The candidate has demonstrated experience with Visual Studio.",
+      "evidence": "Used Visual Studio daily for five years to build and debug 30+ enterprise desktop applications.",
+      "gold_status": "supported",
+      "gold_quote": "Used Visual Studio daily for five years"
+    },
+    {
+      "id": "pair-S-0412",
+      "hypothesis": "The candidate has demonstrated experience with Blazor.",
+      "evidence": "Completed a Blazor tutorial building two sample pages, never deployed to users.",
+      "gold_status": "partial",
+      "gold_quote": "Blazor tutorial"
+    },
+    {
+      "id": "pair-S-0413",
+      "hypothesis": "The candidate has demonstrated experience with Microsoft SQL Server.",
+      "evidence": "Managed a 25-person catering operation, planning menus and coordinating weekly large deliveries.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0414",
+      "hypothesis": "The candidate has demonstrated experience with Entity Framework.",
+      "evidence": "No Entity Framework experience; my data access used raw SQL helpers instead.",
+      "gold_status": "conflicting",
+      "gold_quote": "No Entity Framework experience"
+    },
+    {
+      "id": "pair-S-0415",
+      "hypothesis": "The candidate has demonstrated experience with Review currently written Blazor pages.",
+      "evidence": "Asked to review the team's Blazor pages next sprint; I have not reviewed any yet.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0416",
+      "hypothesis": "The candidate has demonstrated experience with consistent across all pages.",
+      "evidence": "Standardized headers, spacing, and navigation across all 48 pages of a client portal.",
+      "gold_status": "supported",
+      "gold_quote": "across all 48 pages"
+    },
+    {
+      "id": "pair-S-0417",
+      "hypothesis": "The candidate has demonstrated experience with Build new pages as required.",
+      "evidence": "Built two new pages for a class website, following an existing template.",
+      "gold_status": "partial",
+      "gold_quote": "two new pages"
+    },
+    {
+      "id": "pair-S-0418",
+      "hypothesis": "The candidate has demonstrated experience with Document each section of code.",
+      "evidence": "Managed a 15-person valet team, coordinating vehicle flow at 40 events yearly.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0419",
+      "hypothesis": "The candidate has demonstrated experience with Work on the visual aspect of each page to enhance the end-user experience.",
+      "evidence": "No visual design work; I have not shaped page layouts or end-user experiences.",
+      "gold_status": "conflicting",
+      "gold_quote": "No visual design work"
+    },
+    {
+      "id": "pair-S-0420",
+      "hypothesis": "The candidate has demonstrated experience with Modify pages as required to meet UI requirements across devices and device platforms.",
+      "evidence": "Attended a responsive-design review; I did not modify any page for device requirements.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0421",
+      "hypothesis": "The candidate has demonstrated experience with enhance performance in all areas of the system.",
+      "evidence": "Tuned database, cache, and frontend layers, improving system-wide performance by 38% in one quarter.",
+      "gold_status": "supported",
+      "gold_quote": "improving system-wide performance by 38%"
+    },
+    {
+      "id": "pair-S-0422",
+      "hypothesis": "The candidate has demonstrated experience with enhance the user experience when interacting with the system.",
+      "evidence": "Suggested two small UX tweaks in a class critique; neither was implemented.",
+      "gold_status": "partial",
+      "gold_quote": "two small UX tweaks"
+    },
+    {
+      "id": "pair-S-0423",
+      "hypothesis": "The candidate has demonstrated experience with C#.",
+      "evidence": "Managed a 12-person local bakery, overseeing daily production schedules and supplier orders.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0424",
+      "hypothesis": "The candidate has demonstrated experience with Windows Presentation Foundation.",
+      "evidence": "No WPF experience; I have not built any Windows desktop interface for users.",
+      "gold_status": "conflicting",
+      "gold_quote": "No WPF experience"
+    },
+    {
+      "id": "pair-S-0425",
+      "hypothesis": "The candidate has demonstrated experience with SQL Server.",
+      "evidence": "Our team is migrating to SQL Server; I have only read the migration checklist.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0426",
+      "hypothesis": "The candidate has demonstrated experience with development experience.",
+      "evidence": "Five years of development experience building and shipping internal tools for 2,000 employees.",
+      "gold_status": "supported",
+      "gold_quote": "Five years of development experience"
+    },
+    {
+      "id": "pair-S-0427",
+      "hypothesis": "The candidate has demonstrated experience with C#.",
+      "evidence": "Skills: C# syntax, one console exercise, and a .NET tutorial from last winter.",
+      "gold_status": "partial",
+      "gold_quote": "C# syntax"
+    },
+    {
+      "id": "pair-S-0428",
+      "hypothesis": "The candidate has demonstrated experience with .NET.",
+      "evidence": "Managed a 20-person corporate events team, coordinating venue setup and vendor payments.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0429",
+      "hypothesis": "The candidate has demonstrated experience with Visual Studio.",
+      "evidence": "No Visual Studio experience; my coding has been in lightweight text editors only.",
+      "gold_status": "conflicting",
+      "gold_quote": "No Visual Studio experience"
+    },
+    {
+      "id": "pair-S-0430",
+      "hypothesis": "The candidate has demonstrated experience with problem-solving skills.",
+      "evidence": "Completed a problem-solving assessment for a role; results were never shared with me.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0431",
+      "hypothesis": "The candidate has demonstrated experience with attention to detail.",
+      "evidence": "Caught 14 pricing errors in a contract review, preventing $220K in overbilling.",
+      "gold_status": "supported",
+      "gold_quote": "Caught 14 pricing errors"
+    },
+    {
+      "id": "pair-S-0432",
+      "hypothesis": "The candidate has demonstrated experience with write clear, maintainable, and well-documented code.",
+      "evidence": "Wrote documented code for a course project, with comments but no external review.",
+      "gold_status": "partial",
+      "gold_quote": "documented code for a course project"
+    },
+    {
+      "id": "pair-S-0433",
+      "hypothesis": "The candidate has demonstrated experience with Willingness to learn and adapt.",
+      "evidence": "Managed a 30-head sheep farm, handling annual breeding, wool shearing, and sales.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0434",
+      "hypothesis": "The candidate has demonstrated experience with verbal and written communication skills.",
+      "evidence": "I have not demonstrated strong verbal or written communication skills in a work setting.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not demonstrated strong verbal or written communication skills"
+    },
+    {
+      "id": "pair-S-0435",
+      "hypothesis": "The candidate has demonstrated experience with integrating AI capabilities into software solutions.",
+      "evidence": "Joined a pilot team exploring AI integration; I have not integrated a model into software.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0436",
+      "hypothesis": "The candidate has demonstrated experience with designing and implementing intelligent systems that automate manual processes.",
+      "evidence": "Designed an intelligent document-routing system that automated 70% of manual claims triage.",
+      "gold_status": "supported",
+      "gold_quote": "intelligent document-routing system"
+    },
+    {
+      "id": "pair-S-0437",
+      "hypothesis": "The candidate has demonstrated experience with contributing to front end, back end, and AI/ML initiatives.",
+      "evidence": "Contributed a small front-end fix to a class project; no backend or ML work.",
+      "gold_status": "partial",
+      "gold_quote": "small front-end fix"
+    },
+    {
+      "id": "pair-S-0438",
+      "hypothesis": "The candidate has demonstrated experience with participating in architecture discussions, release planning, and company-wide engineering initiatives.",
+      "evidence": "Managed a 40-unit bakery production line, scheduling nightly oven rotations and staff.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0439",
+      "hypothesis": "The candidate has demonstrated experience with Develop full stack features for our AI-powered web application.",
+      "evidence": "No full-stack feature development; I have only fixed isolated CSS bugs in coursework.",
+      "gold_status": "conflicting",
+      "gold_quote": "No full-stack feature development"
+    },
+    {
+      "id": "pair-S-0440",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Our team is standardizing on Python; I have attended two planning meetings but written none.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0441",
+      "hypothesis": "The candidate has demonstrated experience with React.",
+      "evidence": "Built React interfaces for a logistics dashboard used by 400 dispatchers daily.",
+      "gold_status": "supported",
+      "gold_quote": "Built React interfaces"
+    },
+    {
+      "id": "pair-S-0442",
+      "hypothesis": "The candidate has demonstrated experience with PostgreSQL.",
+      "evidence": "Skills: PostgreSQL basics, one SELECT query lab, and a schema tutorial from a course.",
+      "gold_status": "partial",
+      "gold_quote": "PostgreSQL basics"
+    },
+    {
+      "id": "pair-S-0443",
+      "hypothesis": "The candidate has demonstrated experience with Integrate AI models and APIs.",
+      "evidence": "Managed a 25-person warehouse team, coordinating daily shifts and mandatory safety training.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0444",
+      "hypothesis": "The candidate has demonstrated experience with document processing.",
+      "evidence": "No document processing experience; I have not built extraction or OCR workflows.",
+      "gold_status": "conflicting",
+      "gold_quote": "No document processing experience"
+    },
+    {
+      "id": "pair-S-0445",
+      "hypothesis": "The candidate has demonstrated experience with data extraction.",
+      "evidence": "Watched a demo of data extraction software; I have not built or run an extraction pipeline.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0446",
+      "hypothesis": "The candidate has demonstrated experience with recommendation engines.",
+      "evidence": "Built recommendation engines for a retail app, lifting average order value 12% across 1M users.",
+      "gold_status": "supported",
+      "gold_quote": "Built recommendation engines"
+    },
+    {
+      "id": "pair-S-0447",
+      "hypothesis": "The candidate has demonstrated experience with Work closely with Sr.",
+      "evidence": "Paired with a senior developer for two onboarding sessions; no ongoing collaboration.",
+      "gold_status": "partial",
+      "gold_quote": "Paired with a senior developer"
+    },
+    {
+      "id": "pair-S-0448",
+      "hypothesis": "The candidate has demonstrated experience with integrate models into production.",
+      "evidence": "Managed a 20-person hotel front desk, handling daily reservations and guest issues.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0449",
+      "hypothesis": "The candidate has demonstrated experience with Stay current on emerging AI technologies/frameworks.",
+      "evidence": "I do not track emerging AI technologies; my reading focuses on unrelated topics.",
+      "gold_status": "conflicting",
+      "gold_quote": "do not track emerging AI technologies"
+    },
+    {
+      "id": "pair-S-0450",
+      "hypothesis": "The candidate has demonstrated experience with Build scalable, reliable backend services.",
+      "evidence": "Shadowed a backend team for a week; I did not design, build, or operate any service.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    }
+,
+    {
+      "id": "pair-S-0451",
+      "hypothesis": "The candidate has demonstrated experience with Create intuitive user experiences.",
+      "evidence": "Created intuitive user experiences for a booking flow, lifting task completion from 62% to 89%.",
+      "gold_status": "supported",
+      "gold_quote": "Created intuitive user experiences"
+    },
+    {
+      "id": "pair-S-0452",
+      "hypothesis": "The candidate has demonstrated experience with Participate in architecture planning, code reviews, and ideation sessions.",
+      "evidence": "Attended two architecture planning meetings and one ideation session as a silent observer.",
+      "gold_status": "partial",
+      "gold_quote": "one ideation session as a silent observer"
+    },
+    {
+      "id": "pair-S-0453",
+      "hypothesis": "The candidate has demonstrated experience with Take ownership of feature development end-to-end.",
+      "evidence": "Managed a 20-person house painting crew, scheduling weekly jobs and ordering supplies.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0454",
+      "hypothesis": "The candidate has demonstrated experience with Engage in cross-team communication.",
+      "evidence": "I have not engaged in cross-team communication; my work required no coordination outside my group.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not engaged in cross-team communication"
+    },
+    {
+      "id": "pair-S-0455",
+      "hypothesis": "The candidate has demonstrated experience with Share ideas during quarterly planning.",
+      "evidence": "Invited to quarterly planning as a guest; I did not present or submit ideas.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0456",
+      "hypothesis": "The candidate has demonstrated experience with Participate in company-wide initiatives.",
+      "evidence": "Joined three company-wide initiatives, leading the accessibility audit workstream for 400 employees.",
+      "gold_status": "supported",
+      "gold_quote": "Joined three company-wide initiatives"
+    },
+    {
+      "id": "pair-S-0457",
+      "hypothesis": "The candidate has demonstrated experience with full-stack development skills.",
+      "evidence": "Completed a full-stack course with one CRUD project; no production experience or users.",
+      "gold_status": "partial",
+      "gold_quote": "full-stack course"
+    },
+    {
+      "id": "pair-S-0458",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Managed a 30-person large banquet kitchen, overseeing daily prep schedules and food costs.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0459",
+      "hypothesis": "The candidate has demonstrated experience with React.",
+      "evidence": "No React experience; I have not built components in any JavaScript UI library.",
+      "gold_status": "conflicting",
+      "gold_quote": "No React experience"
+    },
+    {
+      "id": "pair-S-0460",
+      "hypothesis": "The candidate has demonstrated experience with PostgreSQL.",
+      "evidence": "Read the PostgreSQL migration plan; I have not administered or queried the database.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0461",
+      "hypothesis": "The candidate has demonstrated experience with AI/ML concepts.",
+      "evidence": "Applied AI/ML concepts to detect equipment failures, reducing downtime by 21% across 60 machines.",
+      "gold_status": "supported",
+      "gold_quote": "Applied AI/ML concepts"
+    },
+    {
+      "id": "pair-S-0462",
+      "hypothesis": "The candidate has demonstrated experience with Passion for building intelligent applications that solve real-world problems.",
+      "evidence": "Enrolled in an intelligent-applications seminar because the topic interests me; no project yet.",
+      "gold_status": "partial",
+      "gold_quote": "intelligent-applications seminar"
+    },
+    {
+      "id": "pair-S-0463",
+      "hypothesis": "The candidate has demonstrated experience with Eagerness to learn, embrace ambiguity, and continually upskill.",
+      "evidence": "Managed a 40-unit apartment maintenance team, scheduling routine repairs and annual inspections.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0464",
+      "hypothesis": "The candidate has demonstrated experience with Hands-on experience or projects interacting with AI APIs/models.",
+      "evidence": "No hands-on experience with AI APIs or models; I have only read about them.",
+      "gold_status": "conflicting",
+      "gold_quote": "No hands-on experience with AI APIs or models"
+    },
+    {
+      "id": "pair-S-0465",
+      "hypothesis": "The candidate has demonstrated experience with prompt engineering.",
+      "evidence": "Completed a prompt engineering workshop; I have not applied it to a work task.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0466",
+      "hypothesis": "The candidate has demonstrated experience with Self-starter with a career-driven mindset who thrives in an environment with autonomy and accountability.",
+      "evidence": "Self-directed a career pivot, completing 6 certifications while delivering all 12 assigned projects on time.",
+      "gold_status": "supported",
+      "gold_quote": "Self-directed a career pivot"
+    },
+    {
+      "id": "pair-S-0467",
+      "hypothesis": "The candidate has demonstrated experience with Collaborative team player with low ego.",
+      "evidence": "Rated as a cooperative teammate in a peer feedback exercise during a course.",
+      "gold_status": "partial",
+      "gold_quote": "cooperative teammate in a peer feedback exercise"
+    },
+    {
+      "id": "pair-S-0468",
+      "hypothesis": "The candidate has demonstrated experience with Detail-oriented approach to problem-solving.",
+      "evidence": "Managed a 15-person security team, coordinating nightly patrol schedules and access badges.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0469",
+      "hypothesis": "The candidate has demonstrated experience with motivated and detail-oriented.",
+      "evidence": "I would not describe myself as motivated or detail-oriented; I prefer routine work with clear instructions.",
+      "gold_status": "conflicting",
+      "gold_quote": "would not describe myself as motivated or detail-oriented"
+    },
+    {
+      "id": "pair-S-0470",
+      "hypothesis": "The candidate has demonstrated experience with participate in the design, development, testing, deployment, and support of enterprise technology solutions.",
+      "evidence": "Joined an enterprise solution delivery team last month; I have only completed orientation.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0471",
+      "hypothesis": "The candidate has demonstrated experience with work closely with software engineers, architects, quality engineering teams, business analysts, and product partners.",
+      "evidence": "Worked closely with 20 engineers, architects, QA analysts, and product partners to deliver a $3M program.",
+      "gold_status": "supported",
+      "gold_quote": "Worked closely with 20 engineers, architects, QA analysts, and product partners"
+    },
+    {
+      "id": "pair-S-0472",
+      "hypothesis": "The candidate has demonstrated experience with deliver secure, scalable, and reliable technology solutions.",
+      "evidence": "Helped deliver one small internal tool with basic security review; no scale targets.",
+      "gold_status": "partial",
+      "gold_quote": "one small internal tool"
+    },
+    {
+      "id": "pair-S-0473",
+      "hypothesis": "The candidate has demonstrated experience with Participate in the development, testing, implementation, and support of software applications, APIs, and technology solutions.",
+      "evidence": "Managed a 25-person retail stockroom, coordinating daily shipments and weekly cycle counts.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0474",
+      "hypothesis": "The candidate has demonstrated experience with Develop and maintain high-quality code.",
+      "evidence": "I have not developed or maintained production code; my coding is limited to exercises.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not developed or maintained production code"
+    },
+    {
+      "id": "pair-S-0475",
+      "hypothesis": "The candidate has demonstrated experience with troubleshooting and resolving application defects, production issues, and performance concerns.",
+      "evidence": "Observed an incident bridge as a shadow; I did not troubleshoot or resolve the defect.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0476",
+      "hypothesis": "The candidate has demonstrated experience with Collaborate with cross-functional Agile teams.",
+      "evidence": "Collaborated with cross-functional Agile teams across 12 sprints to deliver a customer onboarding redesign.",
+      "gold_status": "supported",
+      "gold_quote": "Collaborated with cross-functional Agile teams"
+    },
+    {
+      "id": "pair-S-0477",
+      "hypothesis": "The candidate has demonstrated experience with Participate in requirements analysis, solution design discussions, code reviews, and testing activities.",
+      "evidence": "Took part in one requirements workshop and one code review during a course project.",
+      "gold_status": "partial",
+      "gold_quote": "one requirements workshop"
+    },
+    {
+      "id": "pair-S-0478",
+      "hypothesis": "The candidate has demonstrated experience with Support proof-of-concept initiatives, technical research, and evaluation of new technologies.",
+      "evidence": "Managed a 30-person hotel banquet team, coordinating large event setup and staffing.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0479",
+      "hypothesis": "The candidate has demonstrated experience with Create and maintain technical documentation.",
+      "evidence": "I have not created or maintained technical documentation; my writing has been informal notes.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not created or maintained technical documentation"
+    },
+    {
+      "id": "pair-S-0480",
+      "hypothesis": "The candidate has demonstrated experience with Ensure adherence to security, risk, compliance, and coding standards.",
+      "evidence": "Attended a compliance briefing; I have not audited code or enforced standards.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0481",
+      "hypothesis": "The candidate has demonstrated experience with Proactively identify risks, dependencies, and opportunities for continuous improvement.",
+      "evidence": "Flagged 18 delivery risks early and introduced a dependency tracker that prevented three missed launches.",
+      "gold_status": "supported",
+      "gold_quote": "Flagged 18 delivery risks early"
+    },
+    {
+      "id": "pair-S-0482",
+      "hypothesis": "The candidate has demonstrated experience with Participate in knowledge-sharing activities.",
+      "evidence": "Presented a 10-minute tip at one team lunch-and-learn last year on testing.",
+      "gold_status": "partial",
+      "gold_quote": "one team lunch-and-learn"
+    },
+    {
+      "id": "pair-S-0483",
+      "hypothesis": "The candidate has demonstrated experience with Delivery of assigned development tasks, user stories, and technical deliverables.",
+      "evidence": "Managed a 20-person catering crew, coordinating prep and service for 150 events yearly.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0484",
+      "hypothesis": "The candidate has demonstrated experience with Development of technical proficiency.",
+      "evidence": "I have not developed technical proficiency; my skills remain at an introductory level.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not developed technical proficiency"
+    },
+    {
+      "id": "pair-S-0485",
+      "hypothesis": "The candidate has demonstrated experience with Effective collaboration with team members and stakeholders.",
+      "evidence": "Joined a stakeholder mapping exercise; I have not collaborated on any delivered work.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0486",
+      "hypothesis": "The candidate has demonstrated experience with identify, troubleshoot, and resolve application defects and production issues.",
+      "evidence": "Identified and resolved 90 production defects across three services, cutting incident volume by 45%.",
+      "gold_status": "supported",
+      "gold_quote": "Identified and resolved 90 production defects"
+    },
+    {
+      "id": "pair-S-0487",
+      "hypothesis": "The candidate has demonstrated experience with accountability, ownership.",
+      "evidence": "Took accountability for one late class assignment and submitted a revised version.",
+      "gold_status": "partial",
+      "gold_quote": "Took accountability for one late class assignment"
+    },
+    {
+      "id": "pair-S-0488",
+      "hypothesis": "The candidate has demonstrated experience with commitment to continuous learning and professional development.",
+      "evidence": "Managed a 25-person seasonal landscaping crew, scheduling daily routes and equipment maintenance.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0489",
+      "hypothesis": "The candidate has demonstrated experience with Adherence to security, risk, compliance, and engineering standards.",
+      "evidence": "I have not adhered to formal security or compliance standards; my work was unsupervised.",
+      "gold_status": "conflicting",
+      "gold_quote": "have not adhered to formal security or compliance standards"
+    },
+    {
+      "id": "pair-S-0490",
+      "hypothesis": "The candidate has demonstrated experience with Contribution to a positive engineering culture.",
+      "evidence": "Joined the culture committee's first meeting; I have not led or contributed to any initiative.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0491",
+      "hypothesis": "The candidate has demonstrated experience with Bachelor's degree in Computer Science.",
+      "evidence": "Earned a Bachelor's degree in Computer Science with a 3.8 GPA and a distributed-systems focus.",
+      "gold_status": "supported",
+      "gold_quote": "Bachelor's degree in Computer Science"
+    },
+    {
+      "id": "pair-S-0492",
+      "hypothesis": "The candidate has demonstrated experience with data structures.",
+      "evidence": "Completed a data structures course covering stacks, queues, and basic graph traversal.",
+      "gold_status": "partial",
+      "gold_quote": "data structures course"
+    },
+    {
+      "id": "pair-S-0493",
+      "hypothesis": "The candidate has demonstrated experience with object-oriented programming principles.",
+      "evidence": "Managed a 12-person housekeeping team at a motel, scheduling daily rooms and supplies.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0494",
+      "hypothesis": "The candidate has demonstrated experience with Software Development Lifecycle (SDLC).",
+      "evidence": "No SDLC experience; I have not worked within a formal development process.",
+      "gold_status": "conflicting",
+      "gold_quote": "No SDLC experience"
+    },
+    {
+      "id": "pair-S-0495",
+      "hypothesis": "The candidate has demonstrated experience with Agile delivery methodologies.",
+      "evidence": "Attended Agile delivery methodology training; I have not worked in an Agile delivery team.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0496",
+      "hypothesis": "The candidate has demonstrated experience with programming languages.",
+      "evidence": "Programmed in Python, Java, and Go across six production systems and two internal tools.",
+      "gold_status": "supported",
+      "gold_quote": "Python, Java, and Go"
+    },
+    {
+      "id": "pair-S-0497",
+      "hypothesis": "The candidate has demonstrated experience with Java.",
+      "evidence": "Skills: Java basics, one console assignment, and an object-oriented tutorial from university.",
+      "gold_status": "partial",
+      "gold_quote": "Java basics"
+    },
+    {
+      "id": "pair-S-0498",
+      "hypothesis": "The candidate has demonstrated experience with Python.",
+      "evidence": "Managed a 30-person museum visitor services team, scheduling daily galleries and tours.",
+      "gold_status": "not_evidenced",
+      "gold_quote": null
+    },
+    {
+      "id": "pair-S-0499",
+      "hypothesis": "The candidate has demonstrated experience with C#.",
+      "evidence": "No C# experience; I have not used the .NET platform in any capacity.",
+      "gold_status": "conflicting",
+      "gold_quote": "No C# experience"
+    },
+    {
+      "id": "pair-S-0500",
+      "hypothesis": "The candidate has demonstrated experience with databases.",
+      "evidence": "Enrolled in a database course starting next month; no hands-on database work yet.",
+      "gold_status": "unverifiable",
+      "gold_quote": null
+    }
+  ]
+}
