@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from app.scanner.requirements import RequirementExtraction
 from app.scanner.results import AnalysisStatus, SemanticAnalysis
 from app.scanner.scoring import score_semantic_analysis
+from app.scanner2.constraint_evaluator import DeterministicConstraintEvaluator
 from app.scanner2.contracts import (
     Adjudicator,
     CandidateEvidenceIndex,
@@ -44,7 +45,11 @@ class Scanner2Pipeline:
         self._classifier = classifier
         self._retriever = retriever
         self._adjudicator = adjudicator
-        self._constraint_evaluator = constraint_evaluator
+        self._constraint_evaluator = (
+            constraint_evaluator
+            if constraint_evaluator is not None
+            else DeterministicConstraintEvaluator()
+        )
         self._top_k = top_k
         self._extractor_version = extractor_version
 

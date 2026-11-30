@@ -23,6 +23,7 @@ from app.scanner.requirements import (
     SectionContext,
     SectionPurpose,
 )
+from app.scanner2.constraint_detection import detect_constraint_spans
 from app.scanner2.contracts import (
     ObligationClassification,
     ObligationClassifier,
@@ -294,7 +295,15 @@ class Scanner2Extractor:
                 )
             )
 
-        for constraint_index, span in enumerate(classification.constraint_spans, start=1):
+        # Classifier/teacher spans always win. Deterministic detection only
+        # fills the empty case for candidate-facing classifications.
+        constraint_spans = classification.constraint_spans
+        if classification.candidate_facing and not constraint_spans:
+            constraint_spans = detect_constraint_spans(
+                sentence.text, sentence_start=sentence.start
+            )
+
+        for constraint_index, span in enumerate(constraint_spans, start=1):
             parsed = parse_constraint_span(span, constraint_id=f"{req_id}-c{constraint_index}")
             if parsed is None:
                 warnings.append(f"constraint_unparsed:{span.start}")
