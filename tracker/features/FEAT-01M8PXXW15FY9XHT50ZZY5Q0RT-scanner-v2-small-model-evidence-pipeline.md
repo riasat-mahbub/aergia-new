@@ -44,8 +44,28 @@ Waves W0-W3 complete (subagent-built, orchestrator-gated):
 
 ## Verification
 
-cd api && .venv/bin/pytest -q -> 1365 passed, 1 skipped (baseline 1336 pre-W2; scanner2 suite: 101 tests green). .venv/bin/ruff check . clean. Full suite re-run after each wave gate; existing scanner/openapi suites unaffected by the two additive shared-file diffs (config.py settings, results.py enum value).
+Stage A+B verification as previously recorded. Stage C (training + first live runs, all subagent-built, orchestrator-gated):
+- NLI adjudicator: cross-encoder/nli-deberta-v3-small fine-tuned 5-class on the 7,000-pair corpus (bf16 autocast regime; 95.7% val accuracy, false-supported 1.6%, conflicting 70/70). Checkpoint: models/scanner2/nli.
+- Obligation classifier: deberta-v3-small, multi-head (facing/importance/family/BIO spans) with span class weights, 2x classification loss weight, fully-frozen encoder (full fine-tuning destroyed the trunk on 6.4k samples — catastrophic forgetting observed at epoch 3 of round 4), 60 epochs best-checkpoint. Distillation fidelity on the 515 held-out teacher labels: facing 92.9% (precision 91.3 / recall 95.1), importance 85.4%, family 84.7%, span token F1 65.2%. Checkpoint: models/scanner2/classifier.
+- Inference wiring: app/scanner2/torch_inference.py (lazy, local-only, injectable factories), runtime.py (build_scanner2_pipeline from Settings; classifier auto-availability with content-digest revision pinning), scripts/scanner2_live_scan.py. Integration defects found and fixed at the boundary: fp16-encoder vs fp32-heads dtype casts; sentence-local -> absolute span offsets with adjacent-run merge/clean.
+- First live end-to-end scan (real application, real weights, GPU): 26 requirements extracted with 0 warnings in ~6.5s; 41 evidence bundles; status profile 15 partial / 10 unverifiable / 1 not_evidenced; Job Fit correctly withheld (scorable 0.66 < 0.70 honesty gate). Judge calibration measured on 400 val pairs: correct-prediction confidence p10 = 0.998 (the 0.9 floor is not binding; unverifiables are genuine class predictions).
+- Stack defect documented in-code: torch 2.13.0+cu130 Adam/AdamW corrupts fp32 params at default eps=1e-8 on CUDA; both training scripts pin eps=1e-6.
+- Full scanner2 suite: 161 tests green; ruff clean.
 
 ## Follow-up
 
-W4 (user-approved): distillation corpus generation via offline LLM, fine-tune classifier + NLI on GPU, pin revisions in config, download full ESCO vocabulary to data/esco_skills.json, extend benchmark as promotion gate. W5 (post-W4): wire Scanner2Pipeline behind scanner2_mode, hybrid-fit adaptation, delete legacy ladder + services/relevance.py, version bump, rescan via scanner-backfill, optional frontend additive pass on scannerReport.ts.
+Deferred/observed items: library_entries payloads produce 0 narrative claims (payload keys unrecognized by NARRATIVE_KEYS — inspect actual key names and extend); importance predictions skew "required" (verify against teacher distribution); esco_id enrichment of classifier spans via EscoPivot at extraction time; judge overconfidence (calibration head or temperature) as a later refinement; ESCO official CSV upgrade path ready via build_esco_vocab.py --official-csv (user email-link download).
+
+Stage D (cutover, awaiting user go/no-go): wire Scanner2Pipeline behind scanner2_mode=shadow in ScannerService, hybrid-fit adaptation, delete legacy ladder + services/relevance.py, version bump, rescan via scanner-backfill, optional frontend additive pass on scannerReport.ts.
+
+## Follow-up
+
+W4 Stage A+B progress (subagent-built, orchestrator-gated):
+- Stage A complete: ESCO vocabulary built (13,826 skills) from the TechWolf Synthetic-ESCO corpus (CC-BY-4.0, HF); official ESCO CSV upgrade path exists via scripts/build_esco_vocab.py --official-csv (needs the portal email-link download for authoritative URIs + alt labels). torch 2.13.0+cu130 + sentence-transformers installed; embedding adapter app/scanner2/embeddings.py; skill alias vectors precomputed on CUDA (13,826 vectors, pinned BAAI/bge-small-en-v1.5@5c38ec7c, manifest sha256 dfc2803d...). Adversarial adjudication corpus generated: 3,000 deterministic pairs (8 categories, byte-reproducible).
+- Stage B real-JD tier complete: 54 train / 12 held-out eval JDs exported from applications (raw job_description only — trust boundary enforced in export script); 2,738 train sentences labeled by deepseek-v4.1-flash teacher in 11 batches of ~250; mechanically validated via scripts/validate_sentence_labels.py (substring-span resolution, span-confidence defaulting); 2,722 accepted (99.4%), rejections honest (constraint_unparsed, non_candidate_has_spans). Merged corpus: data/scanner2_corpus/corpus_sentence_labels.json (1,377 candidate-facing / 1,345 non; family+importance distributions in merge summary). Teacher credits spent within the approved 3,000-item cap for this tier.
+
+Remaining:
+- Stage B adjudication pairs: construct (obligation x evidence) pairs from labeled corpus + real CV/library prose via scanner2 retrieval (cap 2,000) and teacher-labeled verdicts; plus 2,000 LLM-synthesized-evidence pairs (cap); 3,000 adversarial pairs already done (free).
+- Stage C: fine-tune DeBERTa-v3-small obligation classifier on corpus_sentence_labels + esco_skill_sentences; fine-tune/calibrate NLI cross-encoder on adjudication pairs; promotion gate = benchmark harness + 12 held-out eval JDs.
+- Stage D (cutover): pin classifier revision in config, flip scanner2_mode, hybrid-fit adaptation, delete legacy ladder + services/relevance.py, rescan via scanner-backfill, optional frontend additive pass on scannerReport.ts.
+- User action available anytime: official ESCO portal download (email-link flow) to upgrade the vocabulary with authoritative URIs and alternative labels.
