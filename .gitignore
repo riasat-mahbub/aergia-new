@@ -21,3 +21,6 @@ api/static/
 api/static/assets/
 .worktrees/
 .omp/
+
+# Trained scanner2 checkpoints: reproducible via api/scripts/train_* + committed corpora
+api/models/
