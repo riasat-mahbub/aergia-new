@@ -115,6 +115,23 @@ def test_obligation_classification_defaults() -> None:
     assert classification.constraint_spans == []
 
 
+def test_non_candidate_family_members() -> None:
+    assert RequirementFamily.BENEFIT.value == "benefit"
+    assert RequirementFamily.COMPANY_INFO.value == "company_info"
+    assert RequirementFamily.PROCESS.value == "process"
+
+    classification = ObligationClassification(
+        sentence=_sentence("Comprehensive health benefits"),
+        candidate_facing=False,
+        confidence=0.9,
+        importance=RequirementImportance.UNKNOWN,
+        family=RequirementFamily.BENEFIT,
+    )
+
+    assert classification.family is RequirementFamily.BENEFIT
+    assert classification.candidate_facing is False
+
+
 def test_reexports_are_shared_types() -> None:
     import app.scanner.requirements as requirements
     import app.scanner.results as results

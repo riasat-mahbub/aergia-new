@@ -32,6 +32,7 @@ IMPORTANCE_LABELS = ["required", "preferred", "unknown"]
 FAMILY_LABELS = [
     "technical_skill", "experience", "education", "certification",
     "responsibility", "behavioral", "language", "eligibility", "other",
+    "benefit", "company_info", "process",
 ]
 SPAN_LABELS = ["O", "B", "I"]
 
@@ -415,7 +416,7 @@ def run_dry_run(args: argparse.Namespace) -> int:
     outputs = model(input_ids=batch["input_ids"], attention_mask=batch["attention_mask"])
     weights = {
         name: torch.ones(size)
-        for name, size in (("facing", 2), ("importance", 3), ("family", 9), ("span", len(SPAN_LABELS)))
+        for name, size in (("facing", 2), ("importance", 3), ("family", len(FAMILY_LABELS)), ("span", len(SPAN_LABELS)))
     }
     loss = compute_loss(outputs, batch, weights)
     loss.backward()
@@ -437,7 +438,7 @@ def run_training(args: argparse.Namespace, device: torch.device) -> dict[str, An
     train_features = [tokenize_example(tokenizer, example) for example in train_examples]
     val_features = [tokenize_example(tokenizer, example) for example in val_examples]
     weights = {name: class_weights([e[name] for e in train_examples if e[name] is not None], size)
-               for name, size in (("facing", 2), ("importance", 3), ("family", 9))}
+               for name, size in (("facing", 2), ("importance", 3), ("family", len(FAMILY_LABELS)))}
     span_labels = [tag for feature in train_features
                    for tag, mask in zip(feature["tags"], feature["span_mask"]) if mask]
     weights["span"] = class_weights(span_labels, len(SPAN_LABELS))

@@ -37,6 +37,8 @@ class CandidateFacingKind(StrEnum):
 
 
 class RequirementFamily(StrEnum):
+    """Requirement families; benefit/company_info/process are non-candidate exclusion reasons."""
+
     TECHNICAL_SKILL = "technical_skill"
     EXPERIENCE = "experience"
     EDUCATION = "education"
@@ -46,6 +48,9 @@ class RequirementFamily(StrEnum):
     LANGUAGE = "language"
     ELIGIBILITY = "eligibility"
     OTHER = "other"
+    BENEFIT = "benefit"
+    COMPANY_INFO = "company_info"
+    PROCESS = "process"
 
 
 class SectionPurpose(StrEnum):

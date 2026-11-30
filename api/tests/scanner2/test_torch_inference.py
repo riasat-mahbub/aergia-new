@@ -35,6 +35,9 @@ _CLASSIFIER_LABELS: dict[str, list[str]] = {
         "language",
         "eligibility",
         "other",
+        "benefit",
+        "company_info",
+        "process",
     ],
     "span": ["O", "B", "I"],
 }
@@ -145,7 +148,7 @@ class _FakeClassifierHeads:
         sequence = int(hidden.shape[1])
         importance = torch.zeros((1, 3))
         importance[0, self.importance_index] = 10.0
-        family = torch.zeros((1, 9))
+        family = torch.zeros((1, len(_CLASSIFIER_LABELS["family"])))
         family[0, self.family_index] = 10.0
         span = torch.zeros((sequence, 3))
         labels = self.span_token_labels or []
