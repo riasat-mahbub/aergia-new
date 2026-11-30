@@ -12,8 +12,11 @@ from app.config import Settings
 from app.db.session import async_session
 from app.db.seed import SEED_TEMPLATES
 from app.scanner.ats_guidance import ATS_GUIDANCE_VERSION
-from app.scanner.extraction import extract_requirements_from_entities
-from app.scanner.freshness import scanner_result_freshness
+from app.scanner.extraction import (
+    configured_scanner_extractor_version,
+    extract_requirements_from_entities,
+)
+from app.scanner.freshness import configured_extractor_version, scanner_result_freshness
 from app.scanner.service import ScannerService
 from app.scanner.service import LEXICAL_VERSION, MATCHER_VERSION, PDF_RENDERER_VERSION, fingerprint_scan_inputs
 from app.scanner.pdf_recovery import PDF_ANALYSIS_VERSION
@@ -29,7 +32,7 @@ from app.scanner.scoring import (
 from app.services import application as application_service_module
 from app.services import pdf as pdf_service_module
 from app.services.pdf import PDFUnavailableError
-from app.scanner2.runtime import scanner2_runtime_version
+from app.scanner2.runtime import artifact_digest, scanner2_runtime_version
 from app.commands import scanner_backfill
 
 
@@ -193,6 +196,34 @@ def test_freshness_compares_scanner2_runtime_content(monkeypatch, tmp_path):
     assert scanner_result_freshness(
         stored(current_runtime, extractor_version="model@revision"), job_description, cv
     )["reasons"] == ["matcher_version_changed"]
+
+
+def test_configured_extractor_version_tracks_scanner2_mode_and_artifact(monkeypatch, tmp_path):
+    classifier_dir = tmp_path / "classifier"
+    classifier_dir.mkdir()
+    (classifier_dir / "metadata.json").write_text("{}", encoding="utf-8")
+    (classifier_dir / "heads.pt").write_bytes(b"current-heads")
+    settings = Settings(
+        scanner2_mode="on",
+        scanner2_classifier_dir=str(classifier_dir),
+    )
+    monkeypatch.setattr(config_module, "get_settings", lambda: settings)
+
+    scanner2_version = configured_extractor_version()
+    assert scanner2_version is not None
+    assert scanner2_version.startswith("scanner2-extractor-v1@")
+    assert scanner2_version.endswith(artifact_digest(classifier_dir))
+
+    legacy_settings = settings.model_copy(update={"scanner2_mode": "off"})
+    monkeypatch.setattr(config_module, "get_settings", lambda: legacy_settings)
+    assert configured_extractor_version() == configured_scanner_extractor_version()
+
+    # A readable mode with an unreadable artifact falls back to the legacy
+    # identity, matching the runtime's auto-availability gate.
+    missing_dir = tmp_path / "missing"
+    unavailable = settings.model_copy(update={"scanner2_classifier_dir": str(missing_dir)})
+    monkeypatch.setattr(config_module, "get_settings", lambda: unavailable)
+    assert configured_extractor_version() == configured_scanner_extractor_version()
 
 
 def test_freshness_can_check_pdf_and_render_input_fingerprints():

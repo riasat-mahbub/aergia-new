@@ -66,6 +66,9 @@ _VERSION_REASON_NAMES = (
 _SCANNER2_MATCHER_PREFIX = "scanner2-runtime"
 
 
+_SCANNER2_EXTRACTOR_IDENTITY = f"{SCANNER2_EXTRACTOR_PREFIX}-v1"
+
+
 def _configured_scanner2_matcher_version() -> str:
     """Return the current scanner2 runtime identity from file digests only.
 
@@ -77,6 +80,41 @@ def _configured_scanner2_matcher_version() -> str:
     from app.scanner2.runtime import scanner2_runtime_version
 
     return scanner2_runtime_version(get_settings())
+
+
+def _scanner2_classifier_available(classifier_dir: str) -> bool:
+    """Mirror the runtime's metadata-readability gate without loading weights."""
+
+    from app.scanner2.torch_inference import load_classifier_metadata
+
+    try:
+        load_classifier_metadata(classifier_dir)
+    except Exception:
+        return False
+    return True
+
+
+def _configured_scanner2_extractor_version() -> str | None:
+    """Return the scanner2 extractor identity when the mode and artifacts allow it.
+
+    Returns ``scanner2-extractor-v1@<digest>`` only when scanner2 mode is ``on``
+    and the configured classifier directory carries readable metadata. Callers
+    keep the legacy identity while the mode is off or the artifact is missing,
+    matching the runtime's auto-availability rule.
+    """
+
+    from app.config import get_settings
+    from app.scanner2.runtime import artifact_digest
+
+    settings = get_settings()
+    if settings.scanner2_mode != "on":
+        return None
+    if not _scanner2_classifier_available(settings.scanner2_classifier_dir):
+        return None
+    return (
+        f"{_SCANNER2_EXTRACTOR_IDENTITY}@"
+        f"{artifact_digest(settings.scanner2_classifier_dir)}"
+    )
 
 
 def _matcher_version_is_stale(stored: object, versions: Mapping[str, object]) -> bool:
@@ -197,7 +235,7 @@ def scanner_result_freshness(
 def configured_extractor_version() -> str | None:
     """Return the current model+normalizer identity without loading inference."""
 
-    return configured_scanner_extractor_version()
+    return _configured_scanner2_extractor_version() or configured_scanner_extractor_version()
 
 
 def application_scanner_status(
