@@ -89,7 +89,7 @@ def _corrections() -> dict[str, Any]:
         "version": "scanner2-corrections-v1",
         "source": "test-fixture",
         "sentence_labels": [
-            {"id": "jd-0014-23", "family": "benefit"},
+            {"id": "jd-0014-23", "family": "benefit", "importance": "required"},
             {
                 "id": "jd-0020-15",
                 "candidate_facing": True,
@@ -259,6 +259,7 @@ def test_family_correction_applied(corpus: tuple[Path, Path]) -> None:
     assert summary["validation"] == "all_passed"
     labels = _by_id(data_dir / "corpus_sentence_labels.json")
     assert labels["jd-0014-23"]["family"] == "benefit"
+    assert labels["jd-0014-23"]["importance"] == "required"
     assert _by_id(data_dir / "accepted_labels_eval_a.json")["jd-0002-33"]["family"] == "benefit"
 
 

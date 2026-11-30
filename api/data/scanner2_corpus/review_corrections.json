@@ -10,12 +10,13 @@
     {"id": "jd-0034-60", "family": "benefit"},
     {"id": "jd-0049-56", "family": "benefit"},
     {"id": "jd-0050-34", "family": "benefit"},
-    {"id": "jd-0050-43", "family": "process"},
+    {"id": "jd-0050-43", "family": "other"},
     {"id": "jd-0002-33", "split": "eval", "family": "benefit"},
     {"id": "jd-0009-01", "split": "eval", "family": "company_info"},
     {"id": "jd-0010-04", "split": "eval", "family": "company_info"},
-    {"id": "jd-0007-10", "family": "behavioral"},
+    {"id": "jd-0007-10", "family": "experience", "importance": "unknown"},
     {"id": "jd-0020-15", "candidate_facing": true, "family": "eligibility", "confidence": 0.6},
+    {"id": "jd-0038-52", "candidate_facing": true, "family": "eligibility", "confidence": 0.6},
     {"id": "jd-0048-14", "remove_concept_spans_matching": ["software delivery lifecycle"]}
   ],
   "adjudication_pairs": [

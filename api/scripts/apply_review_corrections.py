@@ -122,6 +122,8 @@ def _apply_sentence_corrections(
             item["candidate_facing"] = correction["candidate_facing"]
         if "confidence" in correction:
             item["confidence"] = correction["confidence"]
+        if "importance" in correction:
+            item["importance"] = correction["importance"]
         if "remove_concept_spans_matching" in correction:
             targets = {text.strip() for text in correction["remove_concept_spans_matching"]}
             item["concept_spans"] = [
