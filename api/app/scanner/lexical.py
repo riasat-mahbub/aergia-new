@@ -7,7 +7,6 @@ import unicodedata
 from collections import OrderedDict
 from collections.abc import Sequence
 
-from app.scanner.extraction import CandidateTextSegment, candidate_facing_segments
 from app.scanner.cv_text import CVTextField, flatten_cv_text
 from app.scanner.skills import find_skill
 from app.scanner.requirements import (
@@ -18,7 +17,9 @@ from app.scanner.requirements import (
     Requirement,
     RequirementImportance,
     RequirementLeaf,
+    SectionPurpose,
 )
+from app.scanner2.lexical_segments import LexicalSegment, candidate_facing_segments
 from app.scanner.results import (
     AnalysisStatus,
     CVLocation,
@@ -141,15 +142,29 @@ def _display_name(name: str) -> str:
     return special.get(_exact_normalize(name), name[:1].upper() + name[1:])
 
 
-def _segment_importance(segment: CandidateTextSegment) -> RequirementImportance:
-    if segment.section_purpose.value == "candidate_preferences" or _PREFERRED_CUE_RE.search(segment.text):
+_HINT_TO_SECTION_PURPOSE: dict[str, SectionPurpose] = {
+    "qualifications": SectionPurpose.CANDIDATE_QUALIFICATIONS,
+    "responsibilities": SectionPurpose.CANDIDATE_RESPONSIBILITIES,
+    "preferences": SectionPurpose.CANDIDATE_PREFERENCES,
+}
+
+
+def _section_purpose(segment: LexicalSegment) -> SectionPurpose:
+    if segment.section_hint is None:
+        return SectionPurpose.UNKNOWN
+    return _HINT_TO_SECTION_PURPOSE.get(segment.section_hint, SectionPurpose.UNKNOWN)
+
+
+def _segment_importance(segment: LexicalSegment) -> RequirementImportance:
+    purpose = _section_purpose(segment)
+    if purpose is SectionPurpose.CANDIDATE_PREFERENCES or _PREFERRED_CUE_RE.search(segment.text):
         return RequirementImportance.PREFERRED
-    if segment.section_purpose.value in {"candidate_responsibilities", "candidate_qualifications"} or _REQUIRED_CUE_RE.search(segment.text):
+    if purpose in {SectionPurpose.CANDIDATE_RESPONSIBILITIES, SectionPurpose.CANDIDATE_QUALIFICATIONS} or _REQUIRED_CUE_RE.search(segment.text):
         return RequirementImportance.REQUIRED
     return RequirementImportance.UNKNOWN
 
 
-def _term_inventory(segments: Sequence[CandidateTextSegment]) -> list[dict[str, object]]:
+def _term_inventory(segments: Sequence[LexicalSegment]) -> list[dict[str, object]]:
     inventory: OrderedDict[str, dict[str, object]] = OrderedDict()
     candidates: list[tuple[str, str]] = []
     for alias, canonical in ALIAS_TO_CANONICAL.items():
@@ -193,10 +208,10 @@ def _term_inventory(segments: Sequence[CandidateTextSegment]) -> list[dict[str, 
                 importance = _segment_importance(segment)
                 locations.append(
                     JobTextLocation(
-                        source_start=segment.source_start + match.start(),
-                        source_end=segment.source_start + match.end(),
-                        section_title=segment.section_title,
-                        section_purpose=segment.section_purpose.value,
+                        source_start=segment.start + match.start(),
+                        source_end=segment.start + match.end(),
+                        section_title=None,
+                        section_purpose=_section_purpose(segment).value,
                         importance=importance,
                     )
                 )
