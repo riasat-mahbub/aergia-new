@@ -3,8 +3,8 @@
 ## Prerequisites
 
 - A VPS with Docker and Docker Compose installed
-- Recommended: 2+ vCPUs, 8GB RAM, and 20GB SSD for the scanner2
-  classifier/NLI checkpoints plus Chromium/Python headroom
+- Recommended: 2+ vCPUs, 8GB RAM, and 20GB SSD for the scanner
+  engine's classifier/NLI checkpoints plus Chromium/Python headroom
 - Absolute small-model floor: about 3GB RAM and one serialized CPU; this is a
   constrained fallback rather than the recommended production target
 - A domain name and HTTPS termination (required for production auth cookies)
@@ -65,9 +65,9 @@ The limiter uses process-local memory storage and the supplied deployment runs o
 Uvicorn process. Adding workers or API replicas requires choosing shared limiter
 storage before relying on the configured limits across the fleet.
 
-## Scanner2 model artifacts
+## Scanner model artifacts
 
-Requirement scanning uses the trained scanner2 checkpoints under
+Requirement scanning uses the trained scanner engine checkpoints under
 `api/models/scanner2/`: `classifier/` (sentence-obligation classifier) and
 `nli/` (evidence adjudicator). Both are reproducible from the committed corpora
 under `api/data/scanner2_corpus/` with `api/scripts/train_obligation_classifier.py`

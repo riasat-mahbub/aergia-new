@@ -108,7 +108,7 @@ run your own production instance, see [`DEPLOY.md`](DEPLOY.md).
 The production services:
 
 - runs database migrations automatically before starting the app;
-- includes the scanner2 classifier and NLI checkpoints and lazy-loads one
+- includes the scanner's classifier and NLI checkpoints and lazy-loads one
   process-local copy for requirement extraction;
 - serializes model inference; 2+ vCPUs and 8GB RAM are the preferred target
   (`DEPLOY.md` documents the constrained lower bound);
