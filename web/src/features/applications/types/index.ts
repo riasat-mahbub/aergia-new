@@ -284,7 +284,6 @@ export interface ScanResult {
     lexical_score_version?: string | null;
     pdf_score_version?: string | null;
     ats_guidance_version?: string | null;
-    semantic_shadow_version?: string | null;
   };
   requirement_extraction: {
     status: "evaluated" | "partial" | "failed";
