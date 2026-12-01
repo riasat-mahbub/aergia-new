@@ -18,7 +18,6 @@ interface ApplicationState {
   create: (input: ApplicationCreateData) => Promise<Application>;
   update: (id: string, input: ApplicationUpdateData) => Promise<Application>;
   remove: (id: string) => Promise<void>;
-  recompute: (id: string) => Promise<Application>;
   scan: (id: string) => Promise<Application>;
 }
 
@@ -124,15 +123,6 @@ export const useApplicationStore = create<ApplicationState>((set) => ({
       set({ isSaving: false });
       throw error;
     }
-  },
-
-  recompute: async (id) => {
-    const application = await applicationApi.recomputeApplicationRelevance(id);
-    set((state) => ({
-      applications: replaceApplication(state.applications, application),
-      currentApplication: state.currentApplication?.id === id ? application : state.currentApplication,
-    }));
-    return application;
   },
 
   scan: async (id) => {

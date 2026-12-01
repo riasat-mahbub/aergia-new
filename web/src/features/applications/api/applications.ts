@@ -29,11 +29,6 @@ export async function deleteApplication(id: string): Promise<void> {
   await client.delete(`/applications/${id}`);
 }
 
-export async function recomputeApplicationRelevance(id: string): Promise<Application> {
-  const { data } = await client.post(`/applications/${id}/relevance`);
-  return data;
-}
-
 const pendingScans = new Map<string, Promise<Application>>();
 
 export function scanApplication(id: string): Promise<Application> {

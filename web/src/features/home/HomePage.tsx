@@ -49,7 +49,7 @@ export default function HomePage() {
             <div className="atlas" aria-label="Actual Aergia product screens">
               <div className="atlas-card"><img src="/showcase/tailored.webp" alt="A real demo CV in the Aergia builder" /><span className="tag">Application-ready CV</span></div>
               <div className="atlas-card"><img src="/showcase/library.webp" alt="Adding career material from the Library" /><span className="tag">Reuse your work</span></div>
-              <div className="atlas-card"><img src="/showcase/application-detail.webp" alt="Application detail with job relevance" /><span className="tag">Keep role context</span></div>
+              <div className="atlas-card"><img src="/showcase/application-detail.webp" alt="Application detail with role context" /><span className="tag">Keep role context</span></div>
               <div className="atlas-card"><p>One connected workspace</p><strong>CV → Library → application → tailored output</strong></div>
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function HomePage() {
                 <div className="flow-arrow">↓</div>
                 <div className="flow-node"><small>04</small><h3>Output</h3><p>Review quality and export the PDF.</p></div>
                 <div className="flow-arrow">←</div>
-                <div className="flow-node"><small>03</small><h3>Applications</h3><p>Keep roles, relevance, status, and follow-up together.</p></div>
+                <div className="flow-node"><small>03</small><h3>Applications</h3><p>Keep roles, status, and follow-up together.</p></div>
               </div>
             </div>
           </div>

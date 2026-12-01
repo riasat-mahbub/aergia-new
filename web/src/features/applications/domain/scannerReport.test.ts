@@ -154,7 +154,6 @@ function application(result: ScanResult | null, scannerStatus: Application["scan
     status: "draft",
     applied_at: null,
     extracted_keywords: [],
-    relevance: {},
     algorithm_version: "legacy",
     created_at: "2026-09-21T00:00:00Z",
     updated_at: "2026-09-21T00:00:00Z",
