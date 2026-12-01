@@ -74,6 +74,49 @@ const examplesRequirement: ScannerRequirement = {
   contextual_modifiers: [],
 };
 
+const locationLeaf: ScannerExpressionNode = {
+  ...leaf("location", "Toronto or hybrid"),
+  constraints: [{
+    id: "con-loc",
+    kind: "geographic_eligibility",
+    source_text: "Located in Toronto or hybrid from the Toronto office",
+  }],
+};
+
+const locationRequirement: ScannerRequirement = {
+  id: "req-location",
+  source: {
+    original_text: "Located in Toronto or hybrid from the Toronto office",
+    source_start: 100,
+    source_end: 156,
+    section: { title: "Qualifications", purpose: "candidate_qualifications", confidence: 0.96 },
+  },
+  importance: "required",
+  family: "hard_skill",
+  weight: 1,
+  expression: {
+    kind: "all",
+    id: "location-root",
+    children: [locationLeaf],
+  },
+  contextual_modifiers: [],
+};
+
+const excludedBenefitRequirement: ScannerRequirement = {
+  id: "req-benefits",
+  source: {
+    original_text: "Comprehensive health and dental benefits",
+    source_start: 160,
+    source_end: 200,
+    section: { title: "Benefits", purpose: "benefits", confidence: 0.95 },
+  },
+  importance: "required",
+  family: "hard_skill",
+  weight: 1,
+  expression: leaf("benefits", "Health and dental benefits"),
+  contextual_modifiers: [],
+};
+
 function makeResult(): ScanResult {
   const python = leaf("python", "Python");
   const docker = leaf("docker", "Docker");
@@ -90,19 +133,41 @@ function makeResult(): ScanResult {
     "not_evidenced",
     [evaluation(rituals, "not_evidenced"), evaluation(standups, "not_evidenced"), evaluation(demos, "not_evidenced")],
   );
+  const locationEvaluation = evaluation(
+    locationRequirement.expression,
+    "conflicting",
+    [evaluation(locationLeaf, "conflicting", [], ["e-location"])],
+  );
   return {
     schema_version: "scanner-v1",
     created_at: "2026-09-21T00:00:00Z",
     input_fingerprints: { job_description_sha256: "job", cv_content_sha256: "cv", pdf_sha256: null },
     versions: { extractor_version: "extractor", matcher_version: "matcher", lexical_version: "lexical", quality_version: "quality", pdf_analysis_version: "pdf" },
-    requirement_extraction: { status: "evaluated", requirements: [allRequirement, examplesRequirement], warnings: ["concept_spans_not_promoted:1"] },
+    requirement_extraction: { status: "evaluated", requirements: [allRequirement, examplesRequirement, locationRequirement, excludedBenefitRequirement], warnings: ["concept_spans_not_promoted:1"] },
     semantic: {
       status: "evaluated",
       requirements: [
         { requirement_id: allRequirement.id, status: "partial", expression: allEvaluation },
         { requirement_id: examplesRequirement.id, status: "not_evidenced", expression: examplesEvaluation },
+        { requirement_id: locationRequirement.id, status: "conflicting", expression: locationEvaluation },
       ],
-      evidence: [{ id: "e-python", locations: [location("experience[0].description", "Built Python services")], concept_status: "supported", expectation_status: "supported", confidence: 0.95, method: "skill_identity" }],
+      evidence: [
+        { id: "e-python", locations: [location("experience[0].description", "Built Python services")], concept_status: "supported", expectation_status: "supported", confidence: 0.95, method: "skill_identity" },
+        {
+          id: "e-location",
+          locations: [location("experience[0].location", "Remote — Lisbon, Portugal")],
+          concept_status: "conflicting",
+          expectation_status: "conflicting",
+          confidence: 0.92,
+          method: "semantic",
+          constraints: [{
+            constraint_id: "con-loc",
+            status: "conflicting",
+            evidence_text: "Remote — Lisbon, Portugal",
+            observation: "missing_required_location",
+          }],
+        },
+      ],
       summary: {
         status: "available",
         job_fit: 0.51,
@@ -218,10 +283,25 @@ test("keeps employer copy out of Job Fit and buckets candidate-facing classifica
 
   const report = buildScannerReportViewModel(result, application(result));
 
-  assert.deepEqual(report.requirements.map(({ id }) => id), ["req-all", "req-examples", "preferred-req", "responsibility-req"]);
+  assert.deepEqual(report.requirements.map(({ id }) => id), ["req-all", "req-examples", "req-location", "preferred-req", "responsibility-req"]);
   assert.equal(report.requirements.find(({ id }) => id === "preferred-req")?.bucket, "preferred");
   assert.equal(report.requirements.find(({ id }) => id === "responsibility-req")?.bucket, "responsibility");
   assert.equal(report.gaps.some(({ sourceText }) => sourceText.includes("pension") || sourceText.includes("apply")), false);
+});
+
+test("surfaces constraint observations, quote-backed conflicts, and excluded employer passages", () => {
+  const result = makeResult();
+  const report = buildScannerReportViewModel(result, application(result));
+  const location = report.requirements.find(({ id }) => id === "req-location")!;
+
+  assert.equal(location.constraints[0]?.observationLabel, "Required location missing");
+  assert.equal(location.constraints[0]?.kindLabel, "Location eligibility");
+  assert.equal(location.constraints[0]?.sourceText, "Located in Toronto or hybrid from the Toronto office");
+  assert.equal(location.constraints[0]?.evidenceText, "Remote — Lisbon, Portugal");
+  assert.match(location.explanation, /^Your CV says “Remote — Lisbon, Portugal”, which conflicts with this requirement and needs review\.$/);
+
+  assert.equal(report.exclusions.count, 1);
+  assert.deepEqual(report.exclusions.purposeLabels, ["Benefits"]);
 });
 
 test("uses known section purpose to filter legacy rows without classification", () => {

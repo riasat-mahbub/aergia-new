@@ -188,6 +188,23 @@ function RequirementCard({ requirement }: { requirement: ScannerRequirementViewM
           {requirement.components.map((component) => <ComponentRow key={component.id} component={component} />)}
         </ul>
         {requirement.evidence.length > 0 && requirement.components.length === 0 && <div className="mt-4"><EvidenceList evidence={requirement.evidence} /></div>}
+        {requirement.constraints.length > 0 && (
+          <div className="mt-4">
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-app-ink-3">Conditions checked</h4>
+            <ul className="mt-2 space-y-2">
+              {requirement.constraints.map((constraint) => (
+                <li key={constraint.id} className="rounded-md border border-app-rule-soft bg-app-canvas px-3 py-2 text-xs leading-5 text-app-ink-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-medium text-app-ink-2">{constraint.kindLabel}</span>
+                    <StatusMark status={constraint.status} label={constraint.observationLabel} />
+                  </div>
+                  {constraint.sourceText && <p className="mt-1">“{constraint.sourceText}”</p>}
+                  {constraint.evidenceText && <p className="mt-1">CV: “{constraint.evidenceText}”</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <details className="mt-4">
           <summary className="cursor-pointer text-xs font-medium text-app-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-app-primary">Why this result</summary>
           <p className="mt-2 rounded-md bg-app-canvas px-3 py-2 text-xs leading-5 text-app-ink-2">Source requirement: “{requirement.sourceText}”</p>
@@ -300,6 +317,11 @@ function JobFit({ report }: { report: ScannerReportViewModel }) {
   return (
     <div className="space-y-4">
       <PanelSection title="Job Fit" description="Review how the currently linked CV matches each candidate-facing requirement. A missing skill here may still exist in your Library for tailoring.">
+        {report.exclusions.count > 0 && (
+          <p className="mb-3 text-xs text-app-ink-3">
+            {report.exclusions.count} employer-only passage{report.exclusions.count === 1 ? "" : "s"} ({report.exclusions.purposeLabels.join(", ")}) excluded from Job Fit.
+          </p>
+        )}
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Requirement filters">
           {filters.filter((item) => item.id !== "unclassified" || item.count > 0).map((item) => <button key={item.id} type="button" role="tab" aria-selected={filter === item.id} onClick={() => setFilter(item.id)} className={`rounded-full border px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-app-primary ${filter === item.id ? "border-app-primary bg-app-primary-soft text-app-primary" : "border-app-rule-strong text-app-ink-2 hover:bg-app-surface-muted"}`}>{item.label} ({item.count})</button>)}
         </div>

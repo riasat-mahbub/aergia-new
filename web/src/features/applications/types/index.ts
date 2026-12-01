@@ -60,12 +60,19 @@ export interface ScannerCVLocation {
   excerpt: string;
 }
 
+export interface ScannerConstraint {
+  id: string;
+  kind: string;
+  source_text: string;
+}
+
 export interface ScannerExpressionNode {
   kind: "leaf" | "all" | "any" | "examples";
   id: string;
   concept?: { name: string; family: string | null; source_text: string | null };
   expectation?: { kind: string; qualifier: string | null };
   modifiers?: { optional: boolean; list_semantics: string; scope: string | null };
+  constraints?: ScannerConstraint[];
   children?: ScannerExpressionNode[];
   subject?: ScannerExpressionNode;
   examples?: ScannerExpressionNode[];

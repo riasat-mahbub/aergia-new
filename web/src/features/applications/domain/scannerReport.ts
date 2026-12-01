@@ -1,6 +1,7 @@
 import type {
   ScannerAnalysisContext,
   ScanResult,
+  ScannerConstraint,
   ScannerCVLocation,
   ScannerEvidenceStatus,
   ScannerEvidenceStrength,
@@ -53,6 +54,15 @@ export interface ScannerComponentViewModel {
   allEvidence: ScannerEvidenceViewModel[];
 }
 
+export interface ScannerConstraintObservationViewModel {
+  id: string;
+  kindLabel: string;
+  sourceText: string;
+  status: ScannerEvidenceStatus;
+  observationLabel: string;
+  evidenceText: string | null;
+}
+
 export interface ScannerRequirementViewModel {
   id: string;
   title: string;
@@ -68,6 +78,7 @@ export interface ScannerRequirementViewModel {
   coverageSummary: string;
   classificationLabel: string;
   evidence: ScannerEvidenceViewModel[];
+  constraints: ScannerConstraintObservationViewModel[];
   explanation: string;
   unclassified: boolean;
 }
@@ -168,6 +179,10 @@ export interface ScannerReportViewModel {
   requirements: ScannerRequirementViewModel[];
   strengths: ScannerRequirementViewModel[];
   gaps: ScannerRequirementViewModel[];
+  exclusions: {
+    count: number;
+    purposeLabels: string[];
+  };
   keywords: {
     visibilityScore: number | null;
     exactCount: number;
@@ -416,6 +431,65 @@ function isCandidateFacing(requirement: ScannerRequirement): boolean {
   return purpose == null || !NONCANDIDATE_SECTION_PURPOSES.has(purpose);
 }
 
+const CONSTRAINT_KIND_LABELS: Record<string, string> = {
+  minimum_years: "Minimum years",
+  experience_duration: "Experience duration",
+  degree: "Degree",
+  certification: "Certification",
+  language_proficiency: "Language proficiency",
+  work_authorization: "Work authorization",
+  geographic_eligibility: "Location eligibility",
+  numeric_threshold: "Numeric threshold",
+  other: "Other condition",
+};
+
+const OBSERVATION_LABELS: Record<string, string> = {
+  meets_minimum: "Meets the stated minimum",
+  below_minimum: "Below the stated minimum",
+  above_maximum: "Above the stated maximum",
+  within_range: "Within the stated range",
+  above_approximate_range: "Above the approximate range",
+  duration_unknown: "Duration could not be determined",
+  no_recognized_degree: "No recognized degree found",
+  degree_level_below_requirement: "Degree level below the requirement",
+  degree_level_and_field_match: "Degree level and field match",
+  degree_level_match: "Degree level matches",
+  degree_field_mismatch: "Degree field does not match",
+  degree_field_not_documented: "Degree field not documented",
+  certification_found: "Certification found",
+  certification_not_evidenced: "Certification not evidenced",
+  language_not_evidenced: "Language not evidenced",
+  language_level_unqualified: "Language level does not qualify",
+  language_level_met: "Language level met",
+  language_level_below: "Language level below the requirement",
+  authorization_confirmed: "Work authorization confirmed",
+  authorization_unconfirmed: "Work authorization unconfirmed",
+  authorization_denied: "Work authorization not available",
+  sponsorship_required_but_unavailable: "Sponsorship required but unavailable",
+  sponsorship_need_unconfirmed: "Sponsorship need unconfirmed",
+  missing_required_location: "Required location missing",
+  location_confirmed: "Location confirmed",
+  relocation_open: "Open to relocation",
+  location_unconfirmed: "Location unconfirmed",
+  unsupported_constraint_kind: "Constraint kind not supported",
+  evaluation_error: "Constraint evaluation error",
+};
+
+const PURPOSE_LABELS: Record<string, string> = {
+  employer_information: "Company information",
+  team_description: "Team description",
+  employer_value_proposition: "Employer value proposition",
+  company_value_statement: "Company value statement",
+  benefits: "Benefits",
+  logistics: "Logistics",
+  application_process: "Application process",
+  legal: "Legal",
+};
+
+function truncateText(value: string, limit: number): string {
+  return value.length > limit ? `${value.slice(0, limit).trimEnd()}…` : value;
+}
+
 function relationLabel(node: ScannerExpressionNode): string | null {
   if (node.kind === "any") return "At least one alternative is required.";
   if (node.kind === "examples") return "Employer examples; not separate requirements.";
@@ -563,6 +637,7 @@ function requirementExplanation(
   status: ScannerEvidenceStatus,
   components: ScannerComponentViewModel[],
   uncertaintyText: string | null,
+  constraints: ScannerConstraintObservationViewModel[],
 ): string {
   if (status === "supported") return "Your CV provides evidence for this requirement.";
   if (status === "partial") {
@@ -591,13 +666,76 @@ function requirementExplanation(
       ? `Your CV supports some of this requirement, but ${missing.map((component) => component.title).join(", ")} still needs evidence.`
       : "Your CV provides some supporting evidence, but the full expectation is not established.";
   }
-  if (status === "conflicting") return "The available CV evidence conflicts with this requirement and needs review.";
+  if (status === "conflicting") {
+    const conflictingEvidence = constraints.find((constraint) => constraint.status === "conflicting" && constraint.evidenceText !== null)?.evidenceText;
+    if (conflictingEvidence) return `Your CV says “${conflictingEvidence}”, which conflicts with this requirement and needs review.`;
+    return "The available CV evidence conflicts with this requirement and needs review.";
+  }
   if (status === "unverifiable") {
     return uncertaintyText
       ?? components.find((component) => component.status === "unverifiable")?.uncertaintyExplanation
       ?? "The analysis could not determine whether your CV supports this requirement.";
   }
   return "The CV does not show evidence for this requirement.";
+}
+
+function collectConstraintDefinitions(
+  node: ScannerExpressionNode,
+  definitions: Map<string, ScannerConstraint>,
+): void {
+  for (const constraint of node.constraints ?? []) {
+    if (!definitions.has(constraint.id)) definitions.set(constraint.id, constraint);
+  }
+  if (node.kind === "examples") {
+    if (node.subject) collectConstraintDefinitions(node.subject, definitions);
+    for (const child of node.examples ?? []) collectConstraintDefinitions(child, definitions);
+  }
+  for (const child of node.children ?? []) collectConstraintDefinitions(child, definitions);
+}
+
+function evaluationEvidenceIds(evaluation: ScannerExpressionEvaluation): string[] {
+  return [
+    ...evaluation.evidence_ids,
+    ...evaluation.children.flatMap(evaluationEvidenceIds),
+  ];
+}
+
+function buildConstraintObservations(
+  requirement: ScannerRequirement,
+  evaluation: ScannerExpressionEvaluation | undefined,
+  evidenceById: Map<string, ScanResult["semantic"]["evidence"][number]>,
+): ScannerConstraintObservationViewModel[] {
+  const definitions = new Map<string, ScannerConstraint>();
+  collectConstraintDefinitions(requirement.expression, definitions);
+
+  const observations = new Map<string, NonNullable<ScanResult["semantic"]["evidence"][number]["constraints"]>[number]>();
+  if (evaluation) {
+    for (const evidenceId of evaluationEvidenceIds(evaluation)) {
+      const record = evidenceById.get(evidenceId);
+      for (const constraint of record?.constraints ?? []) {
+        if (!observations.has(constraint.constraint_id)) observations.set(constraint.constraint_id, constraint);
+      }
+    }
+  }
+
+  const orderedIds = [
+    ...[...definitions.keys()].filter((id) => observations.has(id)),
+    ...[...observations.keys()].filter((id) => !definitions.has(id)),
+  ];
+  return orderedIds.flatMap((id) => {
+    const observation = observations.get(id);
+    if (!observation) return [];
+    const definition = definitions.get(id);
+    const observationCode = observation.observation ?? "";
+    return [{
+      id,
+      kindLabel: definition ? CONSTRAINT_KIND_LABELS[definition.kind] ?? humanize(definition.kind) : "Constraint",
+      sourceText: definition ? truncateText(definition.source_text.trim(), 140) : "",
+      status: observation.status,
+      observationLabel: OBSERVATION_LABELS[observationCode] ?? humanize(observationCode),
+      evidenceText: observation.evidence_text?.trim() || null,
+    }];
+  });
 }
 
 function buildRequirementViewModel(
@@ -637,6 +775,7 @@ function buildRequirementViewModel(
     };
   });
   const evidence = dedupeEvidence(components.flatMap((component) => component.allEvidence));
+  const constraints = buildConstraintObservations(requirement, evaluation?.expression, evidenceById);
   const status = evaluation?.status ?? "unverifiable";
   const requirementUncertaintyReason = evaluation?.uncertainty_reason
     ?? evaluation?.expression.uncertainty_reason
@@ -665,7 +804,8 @@ function buildRequirementViewModel(
     coverageSummary: coverageSummary(requirement, components),
     classificationLabel: classificationLabel(requirement),
     evidence,
-    explanation: requirementExplanation(status, components, requirementUncertainty),
+    constraints,
+    explanation: requirementExplanation(status, components, requirementUncertainty, constraints),
     unclassified: importance === "unknown" && !expectation,
   };
 }
@@ -842,9 +982,21 @@ export function buildScannerReportViewModel(result: ScanResult, application: Sca
   const summary = result.semantic.summary;
   const evidenceById = new Map(result.semantic.evidence.map((item) => [item.id, item]));
   const evaluationById = new Map(result.semantic.requirements.map((item) => [item.requirement_id, item]));
-  const requirements = result.requirement_extraction.requirements.filter(isCandidateFacing).map((requirement) =>
+  const candidateRequirements = result.requirement_extraction.requirements.filter(isCandidateFacing);
+  const excludedRequirements = result.requirement_extraction.requirements.filter((requirement) => !isCandidateFacing(requirement));
+  const requirements = candidateRequirements.map((requirement) =>
     buildRequirementViewModel(requirement, evaluationById.get(requirement.id), evidenceById, result.semantic),
   );
+  const excludedPurposeLabels = [...new Set(excludedRequirements.flatMap((requirement) => {
+    const purpose = requirement.source.section?.purpose;
+    return purpose != null && NONCANDIDATE_SECTION_PURPOSES.has(purpose) ? [PURPOSE_LABELS[purpose] ?? humanize(purpose)] : [];
+  }))].sort();
+  const exclusions = {
+    count: excludedRequirements.length,
+    purposeLabels: excludedRequirements.length === 0
+      ? []
+      : excludedPurposeLabels.length > 0 ? excludedPurposeLabels : ["Employer-only content"],
+  };
   const sortedNeeds = [...requirements].sort((left, right) => {
     const importanceRank = { required: 0, preferred: 1, unknown: 2 } as const;
     return (importanceRank[left.importance] - importanceRank[right.importance])
@@ -896,6 +1048,7 @@ export function buildScannerReportViewModel(result: ScanResult, application: Sca
     requirements,
     strengths: covered.slice(0, 6),
     gaps,
+    exclusions,
     keywords: {
       visibilityScore: result.lexical.summary?.visibility_score ?? null,
       exactCount: result.lexical.summary?.exact_count ?? 0,
