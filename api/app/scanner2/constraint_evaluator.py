@@ -18,7 +18,7 @@ from app.scanner.constraint_matching import (
     duration_source_is_allowed,
     evaluate_numeric_threshold,
 )
-from app.scanner.matching import CVTextField
+from app.scanner.cv_text import CVTextField
 from app.scanner.requirements import (
     CertificationConstraint,
     DegreeConstraint,

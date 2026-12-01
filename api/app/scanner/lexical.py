@@ -8,7 +8,7 @@ from collections import OrderedDict
 from collections.abc import Sequence
 
 from app.scanner.extraction import CandidateTextSegment, candidate_facing_segments
-from app.scanner.matching import CVTextField, flatten_cv_text
+from app.scanner.cv_text import CVTextField, flatten_cv_text
 from app.scanner.skills import find_skill
 from app.scanner.requirements import (
     AllExpression,

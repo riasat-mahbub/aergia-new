@@ -23,7 +23,7 @@ from urllib.parse import urlsplit
 import httpx
 from pydantic import Field
 
-from app.scanner.matching import CVTextField, flatten_cv_text
+from app.scanner.cv_text import CVTextField, flatten_cv_text
 from app.scanner.requirements import ExpectationKind, Requirement, RequirementLeaf, ScannerModel
 from app.scanner.results import AnalysisStatus, CVLocation, EvidenceStatus, SemanticShadow, ShadowJudgment
 

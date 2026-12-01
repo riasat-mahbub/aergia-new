@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from app.core.safe_url import normalize_url
-from app.scanner.matching import flatten_cv_text
+from app.scanner.cv_text import flatten_cv_text
 from app.scanner.results import (
     PDFCheck,
     PDFRecoveryStatus,

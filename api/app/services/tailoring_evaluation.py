@@ -26,7 +26,7 @@ from app.http_schemas.tailoring_evaluation import (
     TailoringRequirementTransition,
     TailoringSourceComparison,
 )
-from app.scanner.matching import flatten_cv_text
+from app.scanner.cv_text import flatten_cv_text
 from app.scanner.requirements import RequirementExtraction, RequirementImportance
 from app.scanner.results import (
     EvidenceStatus,

@@ -12,7 +12,7 @@ import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
-from app.scanner.matching import flatten_cv_text
+from app.scanner.cv_text import flatten_cv_text
 from app.scanner.requirements import RequirementExtraction
 from app.scanner.results import (
     EvidenceStatus,
