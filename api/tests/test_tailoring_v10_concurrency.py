@@ -18,10 +18,8 @@ from app.models.tailoring_preview_reservation import TailoringPreviewReservation
 from app.models.tailoring_session import TailoringSession
 from app.scanner.extraction import extract_requirements_from_entities
 from app.scanner.service import ScannerService, scanner_versions_for_extraction
-from app.services import application as application_service_module
 from app.services import pdf as pdf_service_module
 from app.services import tailoring as tailoring_service_module
-from app.services.relevance import extract_requirements_v2
 from app.services.tailoring import TailoringService
 
 
@@ -91,7 +89,6 @@ def _use_offline_scanner_context(monkeypatch):
     monkeypatch.setattr(TailoringService, "_freeze_scanner_context", freeze_scanner_context)
     monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: None)
     monkeypatch.setattr(tailoring_service_module, "ScannerService", lambda: ScannerService(extractor=FixtureExtractor()))
-    monkeypatch.setattr(application_service_module, "extract_requirements", extract_requirements_v2)
 
 
 def _candidate(context, title="Synthetic Software Engineer"):

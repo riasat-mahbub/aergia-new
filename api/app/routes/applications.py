@@ -20,11 +20,6 @@ from app.services.application import (
     ApplicationService,
 )
 from app.services.cv import CVService
-from app.services.relevance import (
-    KEYWORD_EXTRACTION_ERROR,
-    REQUIREMENT_EXTRACTION_ERROR,
-    RequirementExtractionError,
-)
 from app.services.quotas import QuotaExceededError, QuotaResource
 
 router = APIRouter()
@@ -89,11 +84,6 @@ async def create_application(
                 detail="Application limit reached",
             ) from exc
         raise
-    except RequirementExtractionError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=REQUIREMENT_EXTRACTION_ERROR,
-        ) from exc
     return await _response(application, db)
 
 
@@ -121,15 +111,6 @@ async def update_application(
         application = await service.update_application(application_id, current_user.id, data)
     except ApplicationCVLinkError as exc:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
-    except RequirementExtractionError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=REQUIREMENT_EXTRACTION_ERROR,
-        ) from exc
-    except ValueError as exc:
-        if str(exc) == KEYWORD_EXTRACTION_ERROR:
-            raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=KEYWORD_EXTRACTION_ERROR) from exc
-        raise
     if application is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=APPLICATION_NOT_FOUND)
     return await _response(application, db)
@@ -145,29 +126,6 @@ async def delete_application(
     if not deleted:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=APPLICATION_NOT_FOUND)
     return None
-
-
-@router.post("/{application_id}/relevance", response_model=ApplicationResponse)
-async def recompute_application_relevance(
-    application_id: str,
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_db),
-):
-    service = ApplicationService(db)
-    try:
-        application = await service.recompute_relevance(application_id, current_user.id)
-    except RequirementExtractionError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=REQUIREMENT_EXTRACTION_ERROR,
-        ) from exc
-    except ValueError as exc:
-        if str(exc) == KEYWORD_EXTRACTION_ERROR:
-            raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=KEYWORD_EXTRACTION_ERROR) from exc
-        raise
-    if application is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=APPLICATION_NOT_FOUND)
-    return await _response(application, db)
 
 
 @router.post("/{application_id}/scan", response_model=ApplicationResponse)

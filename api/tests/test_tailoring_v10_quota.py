@@ -660,11 +660,6 @@ async def test_cv_delete_competes_safely_with_manual_application_link(monkeypatc
         await db.commit()
         cv_id = cv.id
 
-    async def no_recompute(self, application, owner_id):
-        return None
-
-    monkeypatch.setattr(ApplicationService, "_recompute", no_recompute)
-
     async def delete_cv():
         async with async_session() as db:
             try:

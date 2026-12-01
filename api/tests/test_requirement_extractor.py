@@ -11,7 +11,6 @@ from typing import Any
 
 import pytest
 
-from app.services import relevance
 from app.services.requirement_extractor import (
     Gliner2RequirementExtractor,
     GlinerRuntime,
@@ -388,16 +387,3 @@ def test_inference_concurrency_is_serialized() -> None:
         list(pool.map(lambda index: extractor.extract_result("Engineer", f"Python required {index}."), range(4)))
 
     assert state["maximum"] == 1
-
-
-def test_model_failure_is_an_extraction_error_without_old_parser_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
-    class FailingModel:
-        def extract_entities(self, _text: str, _labels: dict[str, str], **_kwargs: Any) -> dict[str, Any]:
-            raise RuntimeError("model unavailable")
-
-    extractor = Gliner2RequirementExtractor(model=FailingModel())
-    monkeypatch.setattr(relevance, "extract_requirements_v2", lambda *_args: pytest.fail("old parser called"))
-    monkeypatch.setattr(relevance._requirement_extractor, "get_requirement_extractor", lambda: extractor)
-
-    with pytest.raises(RequirementExtractionError):
-        relevance.extract_requirements("Engineer", "Python required.")

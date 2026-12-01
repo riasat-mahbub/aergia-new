@@ -1,4 +1,4 @@
-"""Application lifecycle, legacy relevance refresh, and scanner execution."""
+"""Application lifecycle and scanner execution."""
 
 from __future__ import annotations
 
@@ -6,7 +6,6 @@ import asyncio
 import logging
 from copy import deepcopy
 from datetime import datetime, timezone
-from typing import Any
 
 from sqlalchemy import delete, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -26,14 +25,7 @@ from app.http_schemas.application import (
     ApplicationUpdate,
 )
 from app.services.cv import CVService
-from app.services.pdf import PDFService, pdf_page_count
-from app.services.relevance import (
-    REQUIREMENT_ALGORITHM_VERSION,
-    evaluate_requirement_relevance,
-    extract_requirements,
-    not_evaluated_relevance,
-)
-from app.services.quality import evaluate_cv_quality
+from app.services.pdf import PDFService
 from app.services.quotas import QuotaResource, QuotaService
 
 APPLICATION_NOT_FOUND = "Application not found"
@@ -72,9 +64,6 @@ class ApplicationService:
         return application
 
     async def create_application(self, user_id: str, data: ApplicationCreate) -> Application:
-        # Extraction is part of application creation. A model failure must
-        # abort the request rather than creating a row with an empty result.
-        requirements = extract_requirements(data.role, data.job_description)
         application = Application(
             user_id=user_id,
             company=data.company,
@@ -84,10 +73,8 @@ class ApplicationService:
             notes=data.notes,
             status=ApplicationStatus.DRAFT.value,
             next_follow_up_at=data.next_follow_up_at,
-            algorithm_version=REQUIREMENT_ALGORITHM_VERSION,
             status_history=[],
         )
-        application.relevance = not_evaluated_relevance(requirements).model_dump(mode="json")
         await QuotaService(self.db).reserve(user_id, QuotaResource.APPLICATION)
         self.db.add(application)
         await self.db.flush()
@@ -111,7 +98,6 @@ class ApplicationService:
 
         update_data = data.model_dump(exclude_unset=True)
         previous_status = application.status
-        job_changed = False
         cv_changed = "cv_id" in update_data and update_data["cv_id"] != application.cv_id
         job_description_changed = (
             "job_description" in update_data
@@ -121,7 +107,6 @@ class ApplicationService:
         for field in ("company", "role", "job_description"):
             if field in update_data and update_data[field] is not None:
                 setattr(application, field, update_data[field])
-                job_changed = True
         if cv_changed:
             new_cv_id = update_data["cv_id"]
             next_cv = None
@@ -244,9 +229,6 @@ class ApplicationService:
             )
             application.scanner_result = None
         await self.db.flush()
-
-        if job_changed or cv_changed:
-            await self._recompute(application, user_id)
         return application
 
     async def delete_application(self, application_id: str, user_id: str) -> bool:
@@ -318,13 +300,6 @@ class ApplicationService:
         await quota.release(user_id, QuotaResource.APPLICATION)
         return True
 
-    async def recompute_relevance(self, application_id: str, user_id: str) -> Application | None:
-        application = await self.get_application(application_id, user_id)
-        if application is None:
-            return None
-        await self._recompute(application, user_id)
-        return application
-
     async def scan_application(self, application_id: str, user_id: str) -> Application | None:
         """Run the new scanner against an application's linked CV."""
 
@@ -386,37 +361,6 @@ class ApplicationService:
         )
         await self.db.flush()
         return await self.get_application(application_id, user_id)
-
-    async def _recompute(self, application: Application, user_id: str) -> None:
-        requirements = extract_requirements(application.role, application.job_description)
-        cv = await self.cv_service.get_cv(application.cv_id, user_id) if application.cv_id else None
-        if cv is None:
-            relevance = not_evaluated_relevance(requirements)
-            application.quality = {}
-        else:
-            relevance = evaluate_requirement_relevance(requirements, cv.sections or [])
-            application.quality = (
-                await self._quality_for_cv(cv)
-            ).model_dump(mode="json")
-        application.relevance = relevance.model_dump(mode="json")
-        application.extracted_keywords = []
-        application.algorithm_version = REQUIREMENT_ALGORITHM_VERSION
-        application.updated_at = datetime.now(timezone.utc)
-        await self.db.flush()
-
-    async def _quality_for_cv(self, cv) -> Any:
-        """Run static checks and, when possible, reuse the canonical PDF path."""
-        page_count: int | None = None
-        try:
-            pdf_bytes = await self.pdf_service.render_payload(
-                cv.template_id,
-                cv.sections,
-                cv.customizations,
-            )
-            page_count = pdf_page_count(pdf_bytes)
-        except Exception:  # noqa: BLE001 - static quality remains useful if PDF is unavailable
-            pass
-        return evaluate_cv_quality(cv.sections, page_count=page_count)
 
 
 __all__ = [

@@ -12,11 +12,6 @@ from app.models.tailoring_replacement_reservation import (
 )
 from app.document_schema.models import Customizations
 from app.http_schemas.cv import CVCreate, CVUpdate
-from app.services.relevance import (
-    REQUIREMENT_ALGORITHM_VERSION,
-    evaluate_requirement_relevance,
-    extract_requirements,
-)
 from app.services.quotas import (
     QuotaResource,
     QuotaService,
@@ -279,11 +274,11 @@ class CVService:
             cv.updated_at = datetime.now(timezone.utc)
         await self.db.flush()
         if changed_fields & scanner_fields:
-            await self._refresh_linked_application_relevance(cv)
+            await self._invalidate_linked_application_scans(cv)
         return cv
 
-    async def _refresh_linked_application_relevance(self, cv: CV) -> None:
-        """Keep score state in sync for direct CV API edits without rebuilding content."""
+    async def _invalidate_linked_application_scans(self, cv: CV) -> None:
+        """Mark persisted scans stale for direct CV API edits without rebuilding content."""
         result = await self.db.execute(
             select(Application).where(Application.cv_id == cv.id, Application.user_id == cv.user_id)
         )
@@ -294,11 +289,6 @@ class CVService:
                 application.scanner_result is not None or application.scanner_rescan_required
             )
             application.scanner_result = None
-            requirements = extract_requirements(application.role, application.job_description)
-            relevance = evaluate_requirement_relevance(requirements, cv.sections or [])
-            application.relevance = relevance.model_dump(mode="json")
-            application.extracted_keywords = []
-            application.algorithm_version = REQUIREMENT_ALGORITHM_VERSION
             application.updated_at = datetime.now(timezone.utc)
         if applications:
             await self.db.flush()

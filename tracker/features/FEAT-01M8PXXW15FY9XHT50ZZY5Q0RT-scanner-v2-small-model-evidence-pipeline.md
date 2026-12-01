@@ -57,6 +57,7 @@ Stage A+B verification as previously recorded. Stage C (training + first live ru
 Deferred/observed items: library_entries payloads produce 0 narrative claims (payload keys unrecognized by NARRATIVE_KEYS — inspect actual key names and extend); importance predictions skew "required" (verify against teacher distribution); esco_id enrichment of classifier spans via EscoPivot at extraction time; judge overconfidence (calibration head or temperature) as a later refinement; ESCO official CSV upgrade path ready via build_esco_vocab.py --official-csv (user email-link download).
 
 Stage D (cutover, awaiting user go/no-go): wire Scanner2Pipeline behind scanner2_mode=shadow in ScannerService, hybrid-fit adaptation, delete legacy ladder + services/relevance.py, version bump, rescan via scanner-backfill, optional frontend additive pass on scannerReport.ts.
+- Legacy relevance path removed: deleted `api/app/services/relevance.py`, the `/applications/{application_id}/relevance` route, and the application/CV relevance recompute hooks; `Application.relevance` stays as dormant persisted data.
 
 ## Follow-up
 

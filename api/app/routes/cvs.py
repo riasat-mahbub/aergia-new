@@ -16,7 +16,6 @@ from app.services.docx import (
     DOCXManifestLookupError,
     DOCXService,
 )
-from app.services.relevance import REQUIREMENT_EXTRACTION_ERROR, RequirementExtractionError
 from app.services.quotas import QuotaExceededError
 from app.routes.render import strip_anchor_hrefs
 from app.services.renderer.pipeline import prepare_render_source, render_source_html
@@ -124,13 +123,7 @@ async def update_cv(
     db: AsyncSession = Depends(get_db),
 ):
     service = CVService(db)
-    try:
-        cv = await service.update_cv(cv_id, current_user.id, data)
-    except RequirementExtractionError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=REQUIREMENT_EXTRACTION_ERROR,
-        ) from exc
+    cv = await service.update_cv(cv_id, current_user.id, data)
     if not cv:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=NOT_FOUND)
     return CVResponse.model_validate(cv)
