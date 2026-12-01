@@ -90,13 +90,13 @@ def _load_dependencies() -> SimpleNamespace:
         sys.path.insert(0, str(API_ROOT))
 
     from app.scanner.requirements import RequirementFamily, RequirementImportance
-    from app.scanner2.contracts import (
+    from app.scanner.engine.contracts import (
         ConceptSpan,
         ConstraintSpan,
         ObligationClassification,
         SentenceUnit,
     )
-    from app.scanner2.validators import parse_constraint_span, validate_classification
+    from app.scanner.engine.validators import parse_constraint_span, validate_classification
 
     return SimpleNamespace(
         RequirementFamily=RequirementFamily,

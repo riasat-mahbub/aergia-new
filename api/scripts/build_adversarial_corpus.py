@@ -33,7 +33,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if str(API_ROOT) not in sys.path:
         sys.path.insert(0, str(API_ROOT))
 
-    from app.scanner2.adversarial import write_corpus
+    from app.scanner.engine.adversarial import write_corpus
 
     summary = write_corpus(args.out, count=args.count)
     print(summary)

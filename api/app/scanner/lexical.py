@@ -19,7 +19,7 @@ from app.scanner.requirements import (
     RequirementLeaf,
     SectionPurpose,
 )
-from app.scanner2.lexical_segments import LexicalSegment, candidate_facing_segments
+from app.scanner.engine.lexical_segments import LexicalSegment, candidate_facing_segments
 from app.scanner.results import (
     AnalysisStatus,
     CVLocation,

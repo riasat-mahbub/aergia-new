@@ -58,7 +58,7 @@ def _load_segment():
     if str(API_ROOT) not in sys.path:
         sys.path.insert(0, str(API_ROOT))
 
-    from app.scanner2.extractor import segment
+    from app.scanner.engine.extractor import segment
 
     return segment
 

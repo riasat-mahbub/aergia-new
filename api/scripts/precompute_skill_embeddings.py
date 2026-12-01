@@ -44,8 +44,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         sys.path.insert(0, str(API_ROOT))
 
     from app.config import Settings
-    from app.scanner2.embeddings import SentenceTransformerEmbeddingFunction
-    from app.scanner2.esco_pivot import load_skill_vocab, normalize_phrase
+    from app.scanner.engine.embeddings import SentenceTransformerEmbeddingFunction
+    from app.scanner.engine.esco_pivot import load_skill_vocab, normalize_phrase
 
     settings = Settings()
     args = _parser(

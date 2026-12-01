@@ -36,7 +36,7 @@ from app.scanner.scoring import (
 
 if TYPE_CHECKING:
     from app.config import Settings
-    from app.scanner2.pipeline import Scanner2Pipeline
+    from app.scanner.engine.pipeline import Scanner2Pipeline
 
 logger = logging.getLogger(__name__)
 
@@ -50,7 +50,7 @@ PDF_RENDERER_VERSION = "aergia-pdf-render-v10"
 def _scanner2_extractor_version(settings: Settings) -> str:
     """Return the scanner2 extractor identity for the configured artifacts."""
 
-    from app.scanner2.runtime import artifact_digest
+    from app.scanner.engine.runtime import artifact_digest
 
     return (
         f"{SCANNER2_EXTRACTOR_PREFIX}-v1@"
@@ -61,7 +61,7 @@ def _scanner2_extractor_version(settings: Settings) -> str:
 def _scanner2_matcher_version(settings: Settings) -> str:
     """Return the scanner2 runtime identity for the configured artifacts."""
 
-    from app.scanner2.runtime import scanner2_runtime_version
+    from app.scanner.engine.runtime import scanner2_runtime_version
 
     return scanner2_runtime_version(settings)
 
@@ -191,7 +191,7 @@ class ScannerService:
             if self._scanner2_factory is not None:
                 self._scanner2_pipeline_instance = self._scanner2_factory()
             else:
-                from app.scanner2.runtime import build_scanner2_pipeline
+                from app.scanner.engine.runtime import build_scanner2_pipeline
 
                 self._scanner2_pipeline_instance = build_scanner2_pipeline(
                     self._scanner2_settings()
@@ -205,7 +205,7 @@ class ScannerService:
         if not job_description or not job_description.strip():
             raise ValueError("job_description must not be blank")
         pipeline = self._scanner2_pipeline()
-        from app.scanner2.extractor import Scanner2Extractor
+        from app.scanner.engine.extractor import Scanner2Extractor
 
         extractor_version = pipeline.extractor_version or _scanner2_extractor_version(
             self._scanner2_settings()
@@ -230,7 +230,7 @@ class ScannerService:
         """Match a frozen extraction through the pipeline's matcher path."""
 
         pipeline = self._scanner2_pipeline()
-        from app.scanner2.matcher import Scanner2Matcher
+        from app.scanner.engine.matcher import Scanner2Matcher
 
         # Compose the same matcher pipeline.scan builds, so a frozen scanner2
         # extraction follows the identical retrieval/adjudication path.

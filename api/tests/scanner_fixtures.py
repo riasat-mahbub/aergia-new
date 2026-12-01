@@ -1,4 +1,4 @@
-"""Deterministic scanner2 fixtures for tests that never load model weights."""
+"""Deterministic scanner engine fixtures for tests that never load model weights."""
 
 from __future__ import annotations
 
@@ -10,15 +10,15 @@ from app.scanner.requirements import (
     RequirementImportance,
 )
 from app.scanner.skills import SKILL_ALIASES
-from app.scanner2.adjudication import FakeAdjudicator
-from app.scanner2.contracts import (
+from app.scanner.engine.adjudication import FakeAdjudicator
+from app.scanner.engine.contracts import (
     ConceptSpan,
     ObligationClassification,
     SentenceUnit,
 )
-from app.scanner2.extractor import Scanner2Extractor
-from app.scanner2.pipeline import Scanner2Pipeline
-from app.scanner2.retrieval import HybridRetriever
+from app.scanner.engine.extractor import Scanner2Extractor
+from app.scanner.engine.pipeline import Scanner2Pipeline
+from app.scanner.engine.retrieval import HybridRetriever
 
 _PREFERRED_RE = re.compile(r"\b(?:preferred|nice to have|bonus|plus)\b", re.I)
 

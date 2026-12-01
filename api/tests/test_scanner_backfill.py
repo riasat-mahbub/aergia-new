@@ -28,7 +28,7 @@ from app.scanner.scoring import (
 from app.services import application as application_service_module
 from app.services import pdf as pdf_service_module
 from app.services.pdf import PDFUnavailableError
-from app.scanner2.runtime import artifact_digest, scanner2_runtime_version
+from app.scanner.engine.runtime import artifact_digest, scanner2_runtime_version
 from app.commands import scanner_backfill
 from tests.scanner_fixtures import fixture_pipeline
 

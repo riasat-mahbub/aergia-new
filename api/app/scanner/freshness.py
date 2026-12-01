@@ -70,7 +70,7 @@ def _configured_scanner2_matcher_version() -> str:
     """
 
     from app.config import get_settings
-    from app.scanner2.runtime import scanner2_runtime_version
+    from app.scanner.engine.runtime import scanner2_runtime_version
 
     return scanner2_runtime_version(get_settings())
 
@@ -79,7 +79,7 @@ def _configured_scanner2_extractor_version() -> str:
     """Return the scanner2 extractor identity from file digests only."""
 
     from app.config import get_settings
-    from app.scanner2.runtime import artifact_digest
+    from app.scanner.engine.runtime import artifact_digest
 
     settings = get_settings()
     return (

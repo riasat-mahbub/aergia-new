@@ -29,7 +29,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from app.config import Settings
-    from app.scanner2.contracts import (
+    from app.scanner.engine.contracts import (
         CandidateEvidenceIndex,
         EvidenceRetriever,
     )
@@ -253,7 +253,7 @@ def merge_indexes(
 ) -> CandidateEvidenceIndex:
     """Merge document and library indexes with the documented combined hash."""
 
-    from app.scanner2.contracts import CandidateEvidenceIndex
+    from app.scanner.engine.contracts import CandidateEvidenceIndex
 
     combined_hash = hashlib.sha256(
         f"{document.library_hash}:{library.library_hash}".encode("utf-8")
@@ -270,8 +270,8 @@ def build_retriever(
 ) -> tuple[EvidenceRetriever, str, str | None]:
     """Return a HybridRetriever, its backend label, and an optional warning."""
 
-    from app.scanner2.embeddings import configured_embedding_fn
-    from app.scanner2.retrieval import HybridRetriever
+    from app.scanner.engine.embeddings import configured_embedding_fn
+    from app.scanner.engine.retrieval import HybridRetriever
 
     embedding_fn = configured_embedding_fn(settings)
     warning: str | None = None
@@ -299,8 +299,8 @@ def build_index_from_db(
 ) -> tuple[CandidateEvidenceIndex, int, int, str, list[str]]:
     """Build the merged document + library index and its shape metadata."""
 
-    from app.scanner2.evidence_index import build_evidence_index
-    from app.scanner2.matcher import document_index
+    from app.scanner.engine.evidence_index import build_evidence_index
+    from app.scanner.engine.matcher import document_index
 
     entries = load_library_entries(db_path)
     library_result = build_evidence_index(entries)
