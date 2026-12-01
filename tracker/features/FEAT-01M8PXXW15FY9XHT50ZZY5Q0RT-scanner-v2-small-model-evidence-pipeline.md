@@ -3,7 +3,7 @@ SCHEMA: 4
 FORMAT: project-tracker
 ID: FEAT-01M8PXXW15FY9XHT50ZZY5Q0RT
 TYPE: feature
-STATUS: IN_PROGRESS
+STATUS: DONE
 PRIORITY: High
 SEVERITY: null
 EFFORT: XL
@@ -21,6 +21,10 @@ UPDATED_AT: '2026-11-30T19:11:54.917350+00:00'
 ---
 
 # Scanner v2: small-model evidence pipeline
+
+## Cutover complete (2026-11-30)
+
+Full replacement shipped: hybrid-fit removed, legacy relevance path removed, old scanner (extraction.py, matching.py, GLiNER stack) deleted (~10k lines), scanner2 is the sole scan path with content-based freshness. Backfill rescanned all 64 scannable applications on CPU: 0 failures, 0 stale, version census 100% scanner2 (clf digest 60b68f1fa226dabd, nli digest bc5f5b79a0e040c2). Aggregate: 38 numeric / 26 withheld Job Fits (honesty gates), extraction warnings down to 5 total across 64 applications, requirement profile supported=89 / partial=736 / not_evidenced=364 / conflicting=14 / unverifiable=386.
 
 ## Background
 
