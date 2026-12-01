@@ -49,7 +49,6 @@ test = [
     "pip-audit>=2.7",
 ]
 model = [
-    "gliner2[local]==2.0.0",
     "transformers==4.51.3",
     "protobuf>=4.25,<6",
     "sentencepiece>=0.2",
@@ -62,7 +61,7 @@ include = ["app*"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 markers = [
-    "integration: opt-in tests that load the real GLiNER2 model",
+    "integration: opt-in tests that load real model artifacts or external services",
 ]
 
 [tool.ruff]

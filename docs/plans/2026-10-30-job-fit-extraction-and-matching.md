@@ -11,7 +11,7 @@ the coordinator owns anonymized fixtures, integration, freshness, report
 explanations and release verification.
 
 - P01 baseline reproduced seven failing cross-layer judgments before changes.
-- Captured the cached pinned GLiNER model offline once: long-document path,
+- Captured the cached pinned extraction model offline once: long-document path,
   23 spans. Ordinary tests replay these spans without model/network access.
 - Frozen-context upgrade tests pass: extractor or matcher changes reject
   continued authoring while leaving the old snapshot/hash intact.

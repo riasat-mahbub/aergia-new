@@ -32,7 +32,7 @@ class Application(Base):
     scanner_rescan_required: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     relevance: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
     quality: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
-    algorithm_version: Mapped[str] = mapped_column(String(64), nullable=False, default="gliner2.5-small-v1")
+    algorithm_version: Mapped[str] = mapped_column(String(64), nullable=False, default="scanner2-runtime-v1")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )

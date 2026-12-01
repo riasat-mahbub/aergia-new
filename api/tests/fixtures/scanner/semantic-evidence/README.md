@@ -11,7 +11,7 @@ Each criterion has a job-source sentence, a candidate-evidence hypothesis, a
 gold status, and exact entry-local reference excerpts where evidence exists.
 The `scanner_concepts` field retains the initial concept annotations for
 inspection. The rule-path baseline now runs full source clauses through the
-production normalizer and matcher without learned GLiNER spans; it preserves
+production normalizer and matcher without learned model spans; it preserves
 qualifiers and expression structure. It is a deterministic rule-path baseline,
 not a complete extraction-model benchmark. Local semantic judges assess the
 hand-written full hypothesis directly. `excluded_job_text` records employer/benefit boilerplate that should
