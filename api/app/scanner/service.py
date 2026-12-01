@@ -16,7 +16,6 @@ from app.scanner.ats_guidance import ATS_GUIDANCE_VERSION, analyze_ats_guidance
 from app.scanner.extraction import ScannerRequirementExtractor
 from app.scanner.lexical import analyze_lexical_visibility
 from app.scanner.matching import evaluate_semantic_coverage
-from app.scanner.semantic_evidence import EvidenceJudge, configured_shadow_judge, evaluate_shadow, shadow_version
 from app.scanner.pdf_recovery import PDF_ANALYSIS_VERSION, analyze_pdf_recovery
 from app.scanner.quality import QUALITY_VERSION, analyze_presentation_quality
 from app.scanner.requirements import RequirementExtraction
@@ -118,7 +117,6 @@ def scanner_versions_for_extraction(extraction: RequirementExtraction) -> Scanne
         pdf_score_version=PDF_SCORE_VERSION,
         classification_warning_version=CLASSIFICATION_WARNING_VERSION,
         ats_guidance_version=ATS_GUIDANCE_VERSION,
-        semantic_shadow_version=shadow_version(configured_shadow_judge()),
     )
 
 
@@ -162,11 +160,9 @@ class ScannerService:
         self,
         extractor: RequirementExtractor | None = None,
         *,
-        shadow_judge: EvidenceJudge | None = None,
         scanner2_factory: Callable[[], Scanner2Pipeline] | None = None,
     ) -> None:
         self.extractor = extractor or ScannerRequirementExtractor()
-        self.shadow_judge = shadow_judge or configured_shadow_judge()
         self._scanner2_factory = scanner2_factory
         self._scanner2_pipeline_instance: Scanner2Pipeline | None = None
         self._scanner2_pipeline_resolved = False
@@ -392,13 +388,7 @@ class ScannerService:
             pdf_recovery=pdf_recovery,
             render_manifest=render_manifest,
         )
-        shadow = (
-            evaluate_shadow(extraction.requirements, cv, judge=self.shadow_judge)
-            if self.shadow_judge is not None and extraction.status != "failed" else None
-        )
-        versions = scanner_versions_for_extraction(extraction).model_copy(update={
-            "semantic_shadow_version": shadow_version(self.shadow_judge),
-        })
+        versions = scanner_versions_for_extraction(extraction)
         if scanner2_extraction and scanner2_mode == "on":
             from app.scanner2.runtime import scanner2_runtime_version
 
@@ -420,7 +410,6 @@ class ScannerService:
             presentation_quality=presentation,
             pdf_recovery=pdf_recovery,
             ats_guidance=ats_guidance,
-            semantic_shadow=shadow,
         )
         if scanner2_mode == "shadow" and not scanner2_extraction:
             result = result.model_copy(update={

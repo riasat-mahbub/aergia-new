@@ -6,7 +6,7 @@ import re
 from collections.abc import Mapping, Sequence
 
 from app.scanner.results import EvidenceStatus
-from app.scanner.semantic_evidence import EvidenceJudge, Judgment, ModelUnavailable
+from app.scanner2.judges import EvidenceJudge, Judgment, ModelUnavailable
 from app.scanner2.contracts import (
     AdjudicationVerdict,
     CandidateEvidenceIndex,

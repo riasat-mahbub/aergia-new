@@ -13,7 +13,7 @@ import torch
 
 from app.scanner.requirements import RequirementFamily, RequirementImportance
 from app.scanner.results import EvidenceStatus
-from app.scanner.semantic_evidence import Judgment
+from app.scanner2.judges import Judgment
 from app.scanner2.contracts import ModelDescriptor, SentenceUnit
 from app.scanner2.torch_inference import (
     CrossEncoderJudge,

@@ -34,8 +34,8 @@ def embedding_descriptor(settings: Settings) -> ModelDescriptor | None:
 def nli_descriptor(settings: Settings) -> ModelDescriptor:
     """Return the always-present NLI adjudication descriptor."""
     return ModelDescriptor(
-        name=settings.scanner_nli_model,
-        revision=settings.scanner_nli_revision,
+        name=settings.scanner2_nli_model,
+        revision=settings.scanner2_nli_revision,
         kind="nli",
     )
 
@@ -77,7 +77,7 @@ def scanner2_version_string(settings: Settings) -> str:
         revision = settings.scanner2_embedding_revision or "unpinned"
         embedding = f"{settings.scanner2_embedding_model}@{revision}"
 
-    nli = f"{settings.scanner_nli_model}@{settings.scanner_nli_revision}"
+    nli = f"{settings.scanner2_nli_model}@{settings.scanner2_nli_revision}"
 
     return (
         f"scanner2-v1;mode={settings.scanner2_mode};clf={classifier};"

@@ -22,19 +22,10 @@ class Settings(BaseSettings):
     gliner2_model_revision: str = "cab1bddfd30fda7b803a4691c41f90378a2d517a"
     gliner2_chunk_size: int = 384
     gliner2_chunk_overlap: int = 64
-    # Experimental local inference is diagnostic only. Enabling it never
-    # changes official matching, constraints, score thresholds or CV content.
-    scanner_semantic_mode: Literal["off", "shadow"] = "off"
-    scanner_semantic_backend: Literal["nli", "local_json"] = "nli"
-    scanner_nli_model: str = "cross-encoder/nli-deberta-v3-small"
-    scanner_nli_revision: str = "fa2804872c3b4bd748f38c0185cc85775361e735"
-    scanner_nli_threshold: float = Field(default=0.9, gt=0.5, le=1)
-    scanner_local_json_endpoint: str = "http://127.0.0.1:11434"
-    scanner_local_json_model: str = ""
-    scanner_local_json_digest: str = ""
-    scanner_semantic_timeout_seconds: float = Field(default=10, ge=0.1, le=30)
     # --- Scanner v2 (small-model evidence pipeline) ------------------------
     scanner2_mode: Literal["off", "shadow", "on"] = "off"
+    scanner2_nli_model: str = "cross-encoder/nli-deberta-v3-small"
+    scanner2_nli_revision: str = "fa2804872c3b4bd748f38c0185cc85775361e735"
     scanner2_classifier_model: str = ""   # empty until trained weights exist
     scanner2_classifier_revision: str = ""
     scanner2_embedding_model: str = "BAAI/bge-small-en-v1.5"

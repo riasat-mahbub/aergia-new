@@ -98,7 +98,7 @@ def _select_assessor(args: argparse.Namespace) -> tuple[Any, str]:
             raise ValueError("--backend plugin requires --assessor package.module:callable")
         return load_assessor(args.assessor), args.assessor
 
-    from app.scanner.semantic_evidence import LocalJSONJudge, LocalNLIJudge
+    from app.scanner2.judges import LocalJSONJudge, LocalNLIJudge
 
     if args.backend == "nli":
         # The judge uses local_files_only. These settings also prevent optional

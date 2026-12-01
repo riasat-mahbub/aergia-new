@@ -23,7 +23,7 @@ from app.scanner.results import (
     EvidenceStrength,
     SemanticAnalysis,
 )
-from app.scanner.semantic_evidence import leaf_hypothesis
+from app.scanner2.judges import leaf_hypothesis
 from app.scanner2.contracts import (
     Adjudicator,
     CandidateEvidenceIndex,

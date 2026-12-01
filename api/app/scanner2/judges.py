@@ -1,8 +1,8 @@
-"""Local, evidence-grounded semantic experiments, isolated from scored matching.
+"""Local judge adapters shared by scanner2 adjudication and the benchmark.
 
-Models receive one quoted CV field at a time. All returned quotations are
-checked against that original field. No runtime model downloads or remote CV
-transport are permitted. The bounded in-memory cache holds no disk artifacts.
+Models receive one quoted CV field at a time. No runtime model downloads or
+remote CV transport are permitted. The bounded request checks hold no disk
+artifacts.
 """
 
 from __future__ import annotations
@@ -12,29 +12,17 @@ import ipaddress
 import json
 import re
 import threading
-import time
-from collections import OrderedDict
-from collections.abc import Sequence
-from dataclasses import asdict, dataclass
-from functools import lru_cache
+from dataclasses import dataclass
 from typing import Literal, Protocol
 from urllib.parse import urlsplit
 
 import httpx
 from pydantic import Field
 
-from app.scanner.cv_text import CVTextField, flatten_cv_text
-from app.scanner.requirements import ExpectationKind, Requirement, RequirementLeaf, ScannerModel
-from app.scanner.results import AnalysisStatus, CVLocation, EvidenceStatus, SemanticShadow, ShadowJudgment
+from app.scanner.requirements import ExpectationKind, RequirementLeaf, ScannerModel
+from app.scanner.results import EvidenceStatus
 
-POLICY_VERSION = "semantic-shadow-v1"
-_MAX_LEAVES = 100
-_MAX_FIELDS = 500
-_MAX_SNIPPETS = 6
 _MAX_TEXT = 1_500
-_CACHE_SIZE = 64
-_cache: OrderedDict[str, SemanticShadow] = OrderedDict()
-_cache_lock = threading.Lock()
 
 
 @dataclass(frozen=True)
@@ -201,14 +189,6 @@ class LocalJSONJudge:
             raise ModelUnavailable("Local structured inference unavailable") from exc
 
 
-def _leaves(node: object) -> list[RequirementLeaf]:
-    if isinstance(node, RequirementLeaf):
-        return [node]
-    if getattr(node, "kind", None) == "examples":
-        return [*_leaves(node.subject), *[leaf for child in node.examples for leaf in _leaves(child)]]
-    return [leaf for child in getattr(node, "children", []) for leaf in _leaves(child)]
-
-
 def leaf_hypothesis(leaf: RequirementLeaf) -> str:
     prefixes = {
         ExpectationKind.ABILITY_TO_PERFORM: "The candidate can perform work involving",
@@ -222,146 +202,11 @@ def leaf_hypothesis(leaf: RequirementLeaf) -> str:
     return f"{prefix} {leaf.concept.name}{qualifier}."[:2_000]
 
 
-def _snippets(fields: Sequence[CVTextField], hypothesis: str) -> tuple[list[tuple[CVTextField, str]], bool]:
-    terms = set(re.findall(r"\w{3,}", hypothesis.casefold())) - {"the", "candidate", "has", "with", "and", "experience"}
-    candidates: list[tuple[int, int, CVTextField, str]] = []
-    limited = len(fields) > _MAX_FIELDS
-    for index, field in enumerate(fields[:_MAX_FIELDS]):
-        # Fixed identity and contact details are not evidence for job skills.
-        if field.section_type == "profile" and field.field_key not in {"summary", "about", "bio"}:
-            continue
-        parts = [field.text] if len(field.text) <= _MAX_TEXT else re.split(r"(?<=[.!?])\s+|\n+", field.text)
-        for part in parts:
-            if not part.strip():
-                continue
-            if len(part) > _MAX_TEXT:
-                limited = True
-                continue
-            score = len(terms & set(re.findall(r"\w{3,}", part.casefold())))
-            candidates.append((score, index, field, part))
-    candidates.sort(key=lambda item: (-item[0], item[1]))
-    limited |= len(candidates) > _MAX_SNIPPETS
-    return [(field, part) for _score, _index, field, part in candidates[:_MAX_SNIPPETS]], limited
-
-
-def evaluate_shadow(
-    requirements: Sequence[Requirement], cv: object, *, judge: EvidenceJudge, max_seconds: float = 15,
-) -> SemanticShadow:
-    """Run bounded local judgments with validated provenance; scores stay separate."""
-
-    fields = flatten_cv_text(cv)
-    identity = f"{POLICY_VERSION}:{_digest(judge.identity)[:24]}"
-    key = _digest([identity, max_seconds, [item.model_dump(mode="json") for item in requirements], [asdict(item) for item in fields]])
-    with _cache_lock:
-        cached = _cache.get(key)
-        if cached is not None:
-            _cache.move_to_end(key)
-            return cached.model_copy(deep=True, update={"cache_hit": True, "elapsed_ms": 0})
-    start = time.monotonic()
-    judgments: list[ShadowJudgment] = []
-    failed = False
-    total_leaf_count = sum(len(_leaves(item.expression)) for item in requirements)
-    processing_limited = total_leaf_count > _MAX_LEAVES
-    deadline_limited = False
-    for requirement in requirements:
-        for leaf in _leaves(requirement.expression):
-            if len(judgments) >= _MAX_LEAVES:
-                break
-            hypothesis = leaf_hypothesis(leaf)
-            snippets, limited = _snippets(fields, hypothesis)
-            processing_limited |= limited
-            status = EvidenceStatus.UNVERIFIABLE
-            reason = "no_retrieved_evidence"
-            locations: list[CVLocation] = []
-            observed: list[tuple[Judgment, CVTextField]] = []
-            if leaf.constraints:
-                reason = "constraints_require_deterministic_check"
-            elif failed:
-                reason = "model_unavailable"
-            else:
-                try:
-                    for field, snippet in snippets:
-                        if time.monotonic() - start >= max_seconds:
-                            limited = processing_limited = True
-                            deadline_limited = True
-                            reason = "processing_limit"
-                            break
-                        result = judge.assess(snippet, hypothesis)
-                        if result.status in {EvidenceStatus.SUPPORTED, EvidenceStatus.PARTIAL, EvidenceStatus.CONFLICTING}:
-                            if not result.quote or not result.quote.strip() or result.quote not in snippet:
-                                observed.append((Judgment(EvidenceStatus.UNVERIFIABLE), field))
-                                reason = "invalid_evidence"
-                                continue
-                        observed.append((result, field))
-                except ModelUnavailable:
-                    failed = True
-                    reason = "model_unavailable"
-                if not failed and observed:
-                    states = {item.status for item, _field in observed}
-                    if EvidenceStatus.SUPPORTED in states and EvidenceStatus.CONFLICTING in states:
-                        reason = "ambiguous_evidence"
-                    else:
-                        status = next((value for value in (
-                            EvidenceStatus.SUPPORTED, EvidenceStatus.PARTIAL, EvidenceStatus.CONFLICTING,
-                        ) if value in states), EvidenceStatus.UNVERIFIABLE)
-                        if status is EvidenceStatus.UNVERIFIABLE:
-                            if limited:
-                                reason = "processing_limit"
-                            elif states == {EvidenceStatus.NOT_EVIDENCED}:
-                                status, reason = EvidenceStatus.NOT_EVIDENCED, "model_assessment"
-                            elif reason != "invalid_evidence":
-                                reason = "ambiguous_evidence"
-                        else:
-                            reason = "model_assessment"
-                    locations = [CVLocation(
-                        section_id=field.section_id, section_type=field.section_type, entry_id=field.entry_id,
-                        field_path=field.field_path, excerpt=item.quote,
-                    ) for item, field in observed if item.quote and item.status in {
-                        EvidenceStatus.SUPPORTED, EvidenceStatus.PARTIAL, EvidenceStatus.CONFLICTING,
-                    }][:8]
-            judgments.append(ShadowJudgment(
-                requirement_id=requirement.id, node_id=leaf.id, hypothesis=hypothesis,
-                status=status, locations=locations, reason=reason,
-            ))
-    result = SemanticShadow(
-        status=AnalysisStatus.FAILED if failed else AnalysisStatus.EVALUATED,
-        version=identity, judgments=judgments, elapsed_ms=(time.monotonic() - start) * 1_000,
-        total_leaf_count=total_leaf_count, processing_limited=processing_limited,
-    )
-    # Retry transient/model-unavailable failures; never cache an outage.
-    if not failed and not deadline_limited:
-        with _cache_lock:
-            _cache[key] = result.model_copy(deep=True)
-            _cache.move_to_end(key)
-            while len(_cache) > _CACHE_SIZE:
-                _cache.popitem(last=False)
-    return result
-
-
-@lru_cache(maxsize=4)
-def _configured_judge(backend: str, model: str, revision: str, threshold: float, endpoint: str, timeout: float) -> EvidenceJudge:
-    if backend == "nli":
-        return LocalNLIJudge(model, revision, threshold=threshold)
-    return LocalJSONJudge(endpoint, model, revision, timeout=timeout)
-
-
-def configured_shadow_judge() -> EvidenceJudge | None:
-    """Resolve opt-in settings without loading a model or contacting a runtime."""
-    from app.config import get_settings
-
-    settings = get_settings()
-    if settings.scanner_semantic_mode == "off":
-        return None
-    nli = settings.scanner_semantic_backend == "nli"
-    return _configured_judge(
-        settings.scanner_semantic_backend,
-        settings.scanner_nli_model if nli else settings.scanner_local_json_model,
-        settings.scanner_nli_revision if nli else settings.scanner_local_json_digest,
-        settings.scanner_nli_threshold,
-        settings.scanner_local_json_endpoint,
-        settings.scanner_semantic_timeout_seconds,
-    )
-
-
-def shadow_version(judge: EvidenceJudge | None) -> str:
-    return f"{POLICY_VERSION}:{_digest(judge.identity)[:24]}" if judge else "off"
+__all__ = [
+    "EvidenceJudge",
+    "Judgment",
+    "LocalJSONJudge",
+    "LocalNLIJudge",
+    "ModelUnavailable",
+    "leaf_hypothesis",
+]

@@ -10,7 +10,7 @@ from typing import Any
 
 from app.scanner.requirements import RequirementFamily, RequirementImportance
 from app.scanner.results import EvidenceStatus
-from app.scanner.semantic_evidence import Judgment, ModelUnavailable
+from app.scanner2.judges import Judgment, ModelUnavailable
 from app.scanner2.contracts import (
     ConceptSpan,
     ModelDescriptor,

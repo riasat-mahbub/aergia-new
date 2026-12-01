@@ -48,13 +48,13 @@ def test_classifier_descriptor_when_configured() -> None:
     ]
 
 
-def test_nli_descriptor_uses_existing_settings() -> None:
+def test_nli_descriptor_uses_scanner2_settings() -> None:
     settings = Settings()
 
     descriptor = nli_descriptor(settings)
 
     assert descriptor.name == "cross-encoder/nli-deberta-v3-small"
-    assert descriptor.revision == settings.scanner_nli_revision
+    assert descriptor.revision == settings.scanner2_nli_revision
     assert descriptor.kind == "nli"
 
 

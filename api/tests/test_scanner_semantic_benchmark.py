@@ -7,7 +7,7 @@ from app.scanner.benchmark import (
     AssessorOutput, Citation, CriterionJudgment, EVIDENCE_STATUSES,
     existing_scanner_assessor, judge_assessor, load_cases, run_benchmark,
 )
-from app.scanner.semantic_evidence import Judgment, ModelUnavailable
+from app.scanner2.judges import Judgment, ModelUnavailable
 from app.scanner.results import EvidenceStatus
 
 

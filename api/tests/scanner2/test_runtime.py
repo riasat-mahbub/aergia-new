@@ -9,7 +9,7 @@ from typing import Any
 from app.config import Settings
 from app.scanner.requirements import RequirementFamily, RequirementImportance
 from app.scanner.results import EvidenceStatus
-from app.scanner.semantic_evidence import Judgment
+from app.scanner2.judges import Judgment
 from app.scanner2.classifier import FakeObligationClassifier
 from app.scanner2.contracts import ConceptSpan, ModelDescriptor
 from app.scanner2.pipeline import PipelineResult

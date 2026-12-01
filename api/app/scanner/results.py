@@ -307,7 +307,6 @@ class ScannerVersions(ScannerModel):
     pdf_score_version: str | None = Field(default=None, max_length=100)
     classification_warning_version: str | None = Field(default=None, max_length=100)
     ats_guidance_version: str | None = Field(default=None, max_length=100)
-    semantic_shadow_version: str | None = Field(default=None, max_length=100)
 
 
 class ScanInputFingerprints(ScannerModel):
@@ -315,30 +314,6 @@ class ScanInputFingerprints(ScannerModel):
     cv_content_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     pdf_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     render_input_sha256: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
-
-
-class ShadowJudgment(ScannerModel):
-    requirement_id: str = Field(min_length=1, max_length=128)
-    node_id: str = Field(min_length=1, max_length=128)
-    status: EvidenceStatus
-    hypothesis: str = Field(min_length=1, max_length=2_000)
-    locations: list[CVLocation] = Field(default_factory=list, max_length=8)
-    reason: Literal[
-        "model_assessment", "no_retrieved_evidence", "invalid_evidence", "model_unavailable",
-        "processing_limit", "constraints_require_deterministic_check", "ambiguous_evidence",
-    ]
-
-
-class SemanticShadow(ScannerModel):
-    """Experimental evidence judgments; never an input to the official score."""
-
-    status: AnalysisStatus
-    version: str = Field(min_length=1, max_length=100)
-    judgments: list[ShadowJudgment] = Field(default_factory=list, max_length=500)
-    elapsed_ms: float = Field(ge=0)
-    cache_hit: bool = False
-    total_leaf_count: int = Field(default=0, ge=0)
-    processing_limited: bool = False
 
 
 class Scanner2ShadowSummary(ScannerModel):
@@ -363,7 +338,6 @@ class ScanResult(ScannerModel):
     # New scans always populate this branch.  It remains optional so existing
     # scanner-v1 snapshots can still be read until their next forced scan.
     ats_guidance: AtsGuidance | None = None
-    semantic_shadow: SemanticShadow | None = None
     scanner2_shadow: Scanner2ShadowSummary | None = None
 
 

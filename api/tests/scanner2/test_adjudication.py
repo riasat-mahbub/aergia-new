@@ -1,11 +1,11 @@
 from app.scanner.results import EvidenceStatus
-from app.scanner.semantic_evidence import Judgment, ModelUnavailable
 from app.scanner2.adjudication import FakeAdjudicator, GuardedAdjudicator
 from app.scanner2.contracts import (
     AdjudicationVerdict,
     CandidateEvidenceIndex,
     EvidenceClaim,
 )
+from app.scanner2.judges import Judgment, ModelUnavailable
 
 _INDEX = CandidateEvidenceIndex(library_hash="0" * 8)
 _FLOOR = 0.9
