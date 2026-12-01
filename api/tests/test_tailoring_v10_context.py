@@ -18,8 +18,8 @@ from app.models.cv import CV
 from app.models.library import Library, LibraryEntry
 from app.models.template import Template
 from app.models.user import User
-from app.scanner.extraction import SCANNER_EXTRACTOR_VERSION, extract_requirements_from_entities
 from app.scanner.service import ScannerService
+from tests.scanner_fixtures import fixture_pipeline
 from app.services import pdf as pdf_service_module
 from app.services import tailoring as tailoring_service_module
 from app.services.pdf import PDFService
@@ -27,14 +27,9 @@ from app.services.tailoring import TailoringService, TailoringStaleError
 from app.core.auth import hash_token
 
 
-class _FixtureExtractor:
-    def extract(self, job_description: str):
-        return extract_requirements_from_entities(job_description, {"entities": {}})
-
-
 class _FixtureScanner(ScannerService):
     def __init__(self):
-        super().__init__(extractor=_FixtureExtractor())
+        super().__init__(scanner2_factory=fixture_pipeline)
 
 
 async def _no_pdf(self, _cv, _manifest=None):
@@ -47,7 +42,7 @@ async def _context_case(*, monkeypatch, include_source_cv: bool = True):
     monkeypatch.setattr(
         tailoring_service_module,
         "configured_extractor_version",
-        lambda: SCANNER_EXTRACTOR_VERSION,
+        lambda: "fixture-extractor-v1",
     )
     suffix = uuid4().hex
     capability = f"v10-context-{suffix}"
@@ -245,7 +240,7 @@ async def test_scanner_upgrade_requires_new_session_without_rewriting_snapshot(m
         if changed_contract == "extractor":
             monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "upgraded-extractor")
         else:
-            monkeypatch.setattr("app.scanner.service.MATCHER_VERSION", "upgraded-matcher")
+            monkeypatch.setattr("app.scanner.service._scanner2_matcher_version", lambda _settings: "upgraded-matcher")
 
         with pytest.raises(TailoringStaleError, match="scanner contract changed"):
             await TailoringService(db).context(case["capability"])

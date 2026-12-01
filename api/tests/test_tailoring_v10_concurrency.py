@@ -16,8 +16,8 @@ from app.models.application import Application
 from app.models.tailoring_evaluation import TailoringEvaluationRecord
 from app.models.tailoring_preview_reservation import TailoringPreviewReservation
 from app.models.tailoring_session import TailoringSession
-from app.scanner.extraction import extract_requirements_from_entities
 from app.scanner.service import ScannerService, scanner_versions_for_extraction
+from tests.scanner_fixtures import fixture_extractor, fixture_pipeline
 from app.services import pdf as pdf_service_module
 from app.services import tailoring as tailoring_service_module
 from app.services.tailoring import TailoringService
@@ -71,14 +71,9 @@ async def _new_session(client, *, monkeypatch=None):
 
 @pytest.fixture(autouse=True)
 def _use_offline_scanner_context(monkeypatch):
-    class FixtureExtractor:
-        def extract(self, job_description):
-            return extract_requirements_from_entities(job_description, {"entities": {}})
-
     async def freeze_scanner_context(self, resources):
-        extraction = extract_requirements_from_entities(
+        extraction = fixture_extractor().extract(
             resources["application"].job_description,
-            {"entities": {}},
         )
         return TailoringScannerContext(
             versions=scanner_versions_for_extraction(extraction),
@@ -87,8 +82,12 @@ def _use_offline_scanner_context(monkeypatch):
         )
 
     monkeypatch.setattr(TailoringService, "_freeze_scanner_context", freeze_scanner_context)
-    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: None)
-    monkeypatch.setattr(tailoring_service_module, "ScannerService", lambda: ScannerService(extractor=FixtureExtractor()))
+    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "fixture-extractor-v1")
+    monkeypatch.setattr(
+        tailoring_service_module,
+        "ScannerService",
+        lambda: ScannerService(scanner2_factory=fixture_pipeline),
+    )
 
 
 def _candidate(context, title="Synthetic Software Engineer"):

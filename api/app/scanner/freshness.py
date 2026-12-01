@@ -7,7 +7,6 @@ from typing import Literal, TypedDict
 
 from pydantic import ValidationError
 
-from app.scanner.extraction import configured_scanner_extractor_version
 from app.scanner.pdf_recovery import PDF_ANALYSIS_VERSION
 from app.scanner.ats_guidance import ATS_GUIDANCE_VERSION
 from app.scanner.quality import QUALITY_VERSION
@@ -19,7 +18,6 @@ from app.scanner.scoring import (
 )
 from app.scanner.service import (
     LEXICAL_VERSION,
-    MATCHER_VERSION,
     SCANNER2_EXTRACTOR_PREFIX,
     fingerprint_scan_inputs,
 )
@@ -61,9 +59,6 @@ _VERSION_REASON_NAMES = (
 )
 
 
-_SCANNER2_MATCHER_PREFIX = "scanner2-runtime"
-
-
 _SCANNER2_EXTRACTOR_IDENTITY = f"{SCANNER2_EXTRACTOR_PREFIX}-v1"
 
 
@@ -80,61 +75,23 @@ def _configured_scanner2_matcher_version() -> str:
     return scanner2_runtime_version(get_settings())
 
 
-def _scanner2_classifier_available(classifier_dir: str) -> bool:
-    """Mirror the runtime's metadata-readability gate without loading weights."""
-
-    from app.scanner2.torch_inference import load_classifier_metadata
-
-    try:
-        load_classifier_metadata(classifier_dir)
-    except Exception:
-        return False
-    return True
-
-
-def _configured_scanner2_extractor_version() -> str | None:
-    """Return the scanner2 extractor identity when the mode and artifacts allow it.
-
-    Returns ``scanner2-extractor-v1@<digest>`` only when scanner2 mode is ``on``
-    and the configured classifier directory carries readable metadata. Callers
-    keep the legacy identity while the mode is off or the artifact is missing,
-    matching the runtime's auto-availability rule.
-    """
+def _configured_scanner2_extractor_version() -> str:
+    """Return the scanner2 extractor identity from file digests only."""
 
     from app.config import get_settings
     from app.scanner2.runtime import artifact_digest
 
     settings = get_settings()
-    if settings.scanner2_mode != "on":
-        return None
-    if not _scanner2_classifier_available(settings.scanner2_classifier_dir):
-        return None
     return (
         f"{_SCANNER2_EXTRACTOR_IDENTITY}@"
-        f"{artifact_digest(settings.scanner2_classifier_dir)}"
+        f"{artifact_digest(settings.scanner2_classifier_dir) or 'unknown00'}"
     )
 
 
-def _matcher_version_is_stale(stored: object, versions: Mapping[str, object]) -> bool:
-    """Compare a stored matcher version within its extraction mode.
+def _matcher_version_is_stale(stored: object) -> bool:
+    """Compare a stored matcher version with the current scanner2 runtime."""
 
-    Scanner2 scans stamp the runtime artifact identity in ``matcher_version``;
-    legacy scans stamp the static matcher constant. The two identities are not
-    interchangeable, so a mode switch on either side forces a rescan.
-    """
-
-    extractor = versions.get("extractor_version")
-    scanner2_extraction = isinstance(extractor, str) and extractor.startswith(
-        SCANNER2_EXTRACTOR_PREFIX
-    )
-    scanner2_matcher = isinstance(stored, str) and stored.startswith(
-        _SCANNER2_MATCHER_PREFIX
-    )
-    if scanner2_extraction != scanner2_matcher:
-        return True
-    if scanner2_matcher:
-        return stored != _configured_scanner2_matcher_version()
-    return stored != MATCHER_VERSION
+    return stored != _configured_scanner2_matcher_version()
 
 
 def scanner_result_freshness(
@@ -210,7 +167,7 @@ def scanner_result_freshness(
 
     for name, reason in _VERSION_REASON_NAMES:
         if name == "matcher_version":
-            if _matcher_version_is_stale(versions.get(name), versions):
+            if _matcher_version_is_stale(versions.get(name)):
                 reasons.append(reason)
             continue
         expected = expected_versions.get(name)
@@ -225,10 +182,10 @@ def scanner_result_freshness(
     return {"current": not reasons, "reasons": reasons}
 
 
-def configured_extractor_version() -> str | None:
-    """Return the current model+normalizer identity without loading inference."""
+def configured_extractor_version() -> str:
+    """Return the current scanner2 extractor identity without loading inference."""
 
-    return _configured_scanner2_extractor_version() or configured_scanner_extractor_version()
+    return _configured_scanner2_extractor_version()
 
 
 def application_scanner_status(

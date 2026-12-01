@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from app.config import Settings
-from app.scanner.matching import CVTextField
+from app.scanner.cv_text import CVTextField
 from app.scanner.requirements import (
     CertificationConstraint,
     Concept,

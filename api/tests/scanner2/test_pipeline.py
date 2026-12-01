@@ -4,7 +4,7 @@ import hashlib
 from collections.abc import Sequence
 from typing import Any
 
-from app.scanner.matching import flatten_cv_text
+from app.scanner.cv_text import flatten_cv_text
 from app.scanner.requirements import RequirementFamily, RequirementImportance
 from app.scanner.results import (
     AnalysisStatus,

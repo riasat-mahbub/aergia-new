@@ -3,17 +3,12 @@ import asyncio
 
 import pytest
 
-from app.scanner.extraction import extract_requirements_from_entities
 from app.scanner.service import ScannerService
+from tests.scanner_fixtures import fixture_pipeline
 from app.routes import applications as application_routes_module
 from app.services import application as application_service_module
 from app.services import pdf as pdf_service_module
 from app.services.pdf import PDFUnavailableError
-
-
-class _FixtureExtractor:
-    def extract(self, job_description: str):
-        return extract_requirements_from_entities(job_description, {"entities": {}})
 
 
 async def _auth_headers(client) -> dict[str, str]:
@@ -86,13 +81,13 @@ async def test_scanner_endpoint_persists_new_result_separately_from_legacy_relev
     assert linked.json()["scanner_status"] == "not_scanned"
 
     def scanner_factory():
-        return ScannerService(extractor=_FixtureExtractor())
+        return ScannerService(scanner2_factory=fixture_pipeline)
 
     monkeypatch.setattr(application_service_module, "ScannerService", scanner_factory)
     monkeypatch.setattr(
         application_routes_module,
         "configured_extractor_version",
-        lambda: "gliner2.5-structured-v16",
+        lambda: "fixture-extractor-v1",
     )
 
     scanned = await client.post(f"/api/v1/applications/{application_id}/scan", headers=headers)
@@ -214,8 +209,8 @@ async def test_scanner_endpoint_persists_new_result_separately_from_legacy_relev
 @pytest.mark.parametrize("change", ["cv", "job", "link", "notes"])
 async def test_scan_cannot_overwrite_newer_inputs(client, monkeypatch, change):
     headers = await _auth_headers(client)
-    monkeypatch.setattr(application_service_module, "ScannerService", lambda: ScannerService(extractor=_FixtureExtractor()))
-    monkeypatch.setattr(application_routes_module, "configured_extractor_version", lambda: "gliner2.5-structured-v16")
+    monkeypatch.setattr(application_service_module, "ScannerService", lambda: ScannerService(scanner2_factory=fixture_pipeline))
+    monkeypatch.setattr(application_routes_module, "configured_extractor_version", lambda: "fixture-extractor-v1")
     cv = await client.post("/api/v1/cvs", headers=headers, json={
         "title": "Concurrent CV", "sections": [{
             "id": "work", "type": "experience", "title": "Experience", "data": [

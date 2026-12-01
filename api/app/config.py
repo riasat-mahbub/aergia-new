@@ -1,5 +1,4 @@
 from ipaddress import ip_network
-from typing import Literal
 
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings
@@ -16,14 +15,7 @@ class Settings(BaseSettings):
     uploads_path: str = "./uploads"
     environment: str = "development"
     parser_backend: str = "pdfplumber"
-    # GLiNER2.5-small is intentionally fixed as the production model. The
-    # revision is configurable only so a pinned artifact can be promoted in a
-    # controlled deployment; the extractor rejects other model families.
-    gliner2_model_revision: str = "cab1bddfd30fda7b803a4691c41f90378a2d517a"
-    gliner2_chunk_size: int = 384
-    gliner2_chunk_overlap: int = 64
     # --- Scanner v2 (small-model evidence pipeline) ------------------------
-    scanner2_mode: Literal["off", "shadow", "on"] = "off"
     scanner2_nli_model: str = "cross-encoder/nli-deberta-v3-small"
     scanner2_nli_revision: str = "fa2804872c3b4bd748f38c0185cc85775361e735"
     scanner2_classifier_model: str = ""   # empty until trained weights exist

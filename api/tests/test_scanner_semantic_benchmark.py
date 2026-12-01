@@ -1,11 +1,10 @@
 import json
-from dataclasses import replace
 
 import pytest
 
 from app.scanner.benchmark import (
     AssessorOutput, Citation, CriterionJudgment, EVIDENCE_STATUSES,
-    existing_scanner_assessor, judge_assessor, load_cases, run_benchmark,
+    judge_assessor, load_cases, run_benchmark,
 )
 from app.scanner2.judges import Judgment, ModelUnavailable
 from app.scanner.results import EvidenceStatus
@@ -83,20 +82,4 @@ def test_local_judge_adapter_abstains_on_invented_quotes_and_model_outages():
     assert all(item.status == "unverifiable" for item in result.judgments.values())
 
 
-def test_scanner_baseline_never_reads_gold_labels_or_drops_production_qualifier():
-    case = next(case for case in load_cases() if case.id == "software-ai-04-data-engineer")
-    original = existing_scanner_assessor(case)
-    changed_gold = replace(case, criteria=tuple(replace(item, expected_status="supported") for item in case.criteria))
-    assert existing_scanner_assessor(changed_gold) == original
-    assert original.judgments["sw4-kafka-production"].status != "supported"
 
-
-def test_corpus_employer_disclosures_are_excluded_by_production_normalizer():
-    from app.scanner.extraction import extract_requirements_from_entities
-
-    for case in load_cases():
-        extraction = extract_requirements_from_entities(case.job_text, {})
-        assert not any(
-            excluded in requirement.source.original_text or requirement.source.original_text in excluded
-            for requirement in extraction.requirements for excluded in case.excluded_job_text
-        )

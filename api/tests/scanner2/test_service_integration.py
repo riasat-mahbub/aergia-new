@@ -1,17 +1,15 @@
-"""CPU-only integration tests for ScannerService's scanner2 mode switch."""
+"""CPU-only integration tests for ScannerService's unconditional scanner2 path."""
 
 from __future__ import annotations
 
-from types import SimpleNamespace
 from typing import Any
 
 import app.config as config_module
 
 from app.config import Settings
-from app.scanner.extraction import extract_requirements_from_entities
 from app.scanner.requirements import RequirementFamily, RequirementImportance
 from app.scanner.results import AnalysisStatus, EvidenceStatus, ScoreStatus
-from app.scanner.service import MATCHER_VERSION, ScannerService
+from app.scanner.service import ScannerService
 from app.scanner2.adjudication import FakeAdjudicator
 from app.scanner2.classifier import FakeObligationClassifier
 from app.scanner2.contracts import ConceptSpan
@@ -22,12 +20,6 @@ from app.scanner2.runtime import scanner2_runtime_version
 
 _SCANNER2_JD = "Requirements:\n- Experience with Python and Docker\n"
 _SCANNER2_TWO_JD = "Requirements:\n- Experience with Python\n- Experience with Docker\n"
-_LEGACY_JD = "What You Bring\nFamiliarity with Python."
-
-
-class _LegacyExtractor:
-    def extract(self, job_description: str):
-        return extract_requirements_from_entities(job_description, {"entities": {}})
 
 
 def _find(text: str, substring: str) -> int:
@@ -103,73 +95,25 @@ def _cv() -> dict[str, Any]:
     }
 
 
-def _settings(mode: str) -> Settings:
-    return Settings(scanner2_mode=mode)
-
-
-def _use_settings(monkeypatch, settings: Settings) -> None:
+def _use_settings(monkeypatch) -> Settings:
+    settings = Settings()
     monkeypatch.setattr(config_module, "get_settings", lambda: settings)
+    return settings
 
 
-class _ShadowStub:
-    def __init__(self, extraction, statuses, *, job_fit: float, scorable_fraction: float) -> None:
-        self.extraction = extraction
-        self.statuses = statuses
-        self.job_fit = job_fit
-        self.scorable_fraction = scorable_fraction
-        self.calls = 0
-
-    def scan(self, job_description: str, cv: object) -> SimpleNamespace:
-        self.calls += 1
-        evaluations = [SimpleNamespace(status=status) for status in self.statuses]
-        return SimpleNamespace(
-            extraction=self.extraction,
-            semantic=SimpleNamespace(
-                summary=SimpleNamespace(
-                    job_fit=self.job_fit,
-                    scorable_fraction=self.scorable_fraction,
-                ),
-                requirements=evaluations,
-            ),
-        )
-
-
-class _FailingPipeline:
-    def scan(self, job_description: str, cv: object) -> SimpleNamespace:
-        raise RuntimeError("scanner2 unavailable")
-
-
-def test_off_mode_unchanged(monkeypatch) -> None:
-    settings = _settings("off")
-    _use_settings(monkeypatch, settings)
-
-    def factory():
-        raise AssertionError("scanner2 factory must not be called in off mode")
-
-    service = ScannerService(extractor=_LegacyExtractor(), scanner2_factory=factory)
-    extraction = service.extract_requirements(_LEGACY_JD)
-
-    result = service.scan_with_extraction(_LEGACY_JD, _cv(), extraction)
-
-    assert result.scanner2_shadow is None
-    assert result.versions.matcher_version == MATCHER_VERSION
-    assert result.semantic.status is AnalysisStatus.EVALUATED
-
-
-def test_on_mode_uses_scanner2(monkeypatch) -> None:
-    settings = _settings("on")
-    _use_settings(monkeypatch, settings)
+def test_scan_uses_scanner2_extraction_and_matcher(monkeypatch) -> None:
+    settings = _use_settings(monkeypatch)
     pipeline = _fake_pipeline(_SCANNER2_JD)
-    service = ScannerService(
-        extractor=_LegacyExtractor(), scanner2_factory=lambda: pipeline
+    service = ScannerService(scanner2_factory=lambda: pipeline)
+
+    result = service.scan(_SCANNER2_JD, _cv())
+
+    assert result.requirement_extraction.extractor_version.startswith(
+        "scanner2-extractor"
     )
-    extraction = _scanner2_extraction(_SCANNER2_JD)
-
-    result = service.scan_with_extraction(_SCANNER2_JD, _cv(), extraction)
-
     assert result.semantic.status is AnalysisStatus.EVALUATED
     assert [item.requirement_id for item in result.semantic.requirements] == [
-        requirement.id for requirement in extraction.requirements
+        requirement.id for requirement in result.requirement_extraction.requirements
     ]
     assert all(
         item.status is EvidenceStatus.NOT_EVIDENCED
@@ -179,66 +123,27 @@ def test_on_mode_uses_scanner2(monkeypatch) -> None:
     assert result.lexical.terms
     assert result.lexical.summary is not None
     assert result.presentation_quality.status is AnalysisStatus.EVALUATED
-    assert result.scanner2_shadow is None
 
 
-def test_on_mode_scan_uses_scanner2_extraction(monkeypatch) -> None:
-    settings = _settings("on")
-    _use_settings(monkeypatch, settings)
+def test_frozen_scanner2_extraction_uses_scanner2_matcher(monkeypatch) -> None:
+    settings = _use_settings(monkeypatch)
     pipeline = _fake_pipeline(_SCANNER2_JD)
-    service = ScannerService(
-        extractor=_LegacyExtractor(), scanner2_factory=lambda: pipeline
-    )
+    service = ScannerService(scanner2_factory=lambda: pipeline)
+    extraction = _scanner2_extraction(_SCANNER2_JD)
 
-    result = service.scan(_SCANNER2_JD, _cv())
+    result = service.scan_with_extraction(_SCANNER2_JD, _cv(), extraction)
 
-    assert result.requirement_extraction.extractor_version.startswith(
-        "scanner2-extractor"
-    )
-    assert result.versions.matcher_version == scanner2_runtime_version(settings)
-
-
-def test_shadow_mode_populates_summary(monkeypatch) -> None:
-    settings = _settings("shadow")
-    _use_settings(monkeypatch, settings)
-    shadow_extraction = _scanner2_extraction(_SCANNER2_TWO_JD)
-    stub = _ShadowStub(
-        shadow_extraction,
-        [EvidenceStatus.SUPPORTED, EvidenceStatus.PARTIAL],
-        job_fit=0.61,
-        scorable_fraction=0.8,
-    )
-    service = ScannerService(
-        extractor=_LegacyExtractor(), scanner2_factory=lambda: stub
-    )
-    extraction = service.extract_requirements(_LEGACY_JD)
-
-    result = service.scan_with_extraction(_LEGACY_JD, _cv(), extraction)
-
-    assert stub.calls == 1
-    assert result.scanner2_shadow is not None
-    shadow = result.scanner2_shadow
-    assert shadow.versions == scanner2_runtime_version(settings)
-    assert shadow.requirement_count == len(shadow_extraction.requirements) == 2
-    assert shadow.status_counts == {"supported": 1, "partial": 1}
-    assert shadow.job_fit == 0.61
-    assert shadow.scorable_fraction == 0.8
-    assert shadow.elapsed_ms >= 0
-
-    # The primary semantic branch still comes from the legacy matcher.
-    assert result.versions.matcher_version == MATCHER_VERSION
+    assert result.semantic.status is AnalysisStatus.EVALUATED
     assert [item.requirement_id for item in result.semantic.requirements] == [
         requirement.id for requirement in extraction.requirements
     ]
+    assert result.versions.matcher_version == scanner2_runtime_version(settings)
 
 
-def test_partial_extraction_withholds_score_on_scanner2_path(monkeypatch) -> None:
-    settings = _settings("on")
-    _use_settings(monkeypatch, settings)
+def test_partial_extraction_withholds_score(monkeypatch) -> None:
+    _use_settings(monkeypatch)
     pipeline = _fake_pipeline(_SCANNER2_TWO_JD)
-    service = ScannerService(
-        extractor=_LegacyExtractor(), scanner2_factory=lambda: pipeline
-    )
+    service = ScannerService(scanner2_factory=lambda: pipeline)
     extraction = _scanner2_extraction(_SCANNER2_TWO_JD, max_requirements=1)
 
     assert extraction.status == "partial"
@@ -250,16 +155,15 @@ def test_partial_extraction_withholds_score_on_scanner2_path(monkeypatch) -> Non
     assert result.semantic.uncertainty_reason == "processing_limit"
 
 
-def test_shadow_failure_is_silent(monkeypatch) -> None:
-    settings = _settings("shadow")
-    _use_settings(monkeypatch, settings)
-    service = ScannerService(
-        extractor=_LegacyExtractor(), scanner2_factory=_FailingPipeline
+def test_failed_extraction_yields_failed_semantic(monkeypatch) -> None:
+    _use_settings(monkeypatch)
+    pipeline = _fake_pipeline(_SCANNER2_JD)
+    service = ScannerService(scanner2_factory=lambda: pipeline)
+    extraction = _scanner2_extraction(_SCANNER2_JD).model_copy(
+        update={"status": "failed", "requirements": []}
     )
-    extraction = service.extract_requirements(_LEGACY_JD)
 
-    result = service.scan_with_extraction(_LEGACY_JD, _cv(), extraction)
+    result = service.scan_with_extraction(_SCANNER2_JD, _cv(), extraction)
 
-    assert result.scanner2_shadow is None
-    assert result.semantic.status is AnalysisStatus.EVALUATED
-    assert result.versions.matcher_version == MATCHER_VERSION
+    assert result.semantic.status is AnalysisStatus.FAILED
+    assert result.semantic.uncertainty_reason == "processing_failed"

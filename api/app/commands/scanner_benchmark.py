@@ -11,7 +11,6 @@ from typing import Any
 
 from app.scanner.benchmark import (
     DEFAULT_CORPUS,
-    existing_scanner_assessor,
     format_benchmark_report,
     judge_assessor,
     lexical_overlap_assessor,
@@ -31,9 +30,9 @@ def _parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--backend",
-        choices=("scanner", "lexical", "nli", "local-json", "plugin"),
-        default="scanner",
-        help="Deterministic production scanner, lexical comparison, local NLI, local JSON, or plugin.",
+        choices=("lexical", "nli", "local-json", "plugin"),
+        default="lexical",
+        help="Lexical comparison, local NLI, local JSON, or plugin assessor.",
     )
     parser.add_argument(
         "--assessor",
@@ -85,10 +84,6 @@ def _parser() -> argparse.ArgumentParser:
 def _select_assessor(args: argparse.Namespace) -> tuple[Any, str]:
     if args.max_seconds_per_case <= 0:
         raise ValueError("--max-seconds-per-case must be positive")
-    if args.backend == "scanner":
-        if args.assessor:
-            raise ValueError("--assessor is only valid with --backend plugin")
-        return existing_scanner_assessor, "existing-scanner"
     if args.backend == "lexical":
         if args.assessor:
             raise ValueError("--assessor is only valid with --backend plugin")

@@ -1,7 +1,6 @@
 from pathlib import Path
 from typing import Any
 
-from app.scanner.extraction import extract_requirements_from_entities
 from app.scanner.lexical import analyze_lexical_visibility
 from app.scanner.pdf_recovery import (
     MAX_PDF_INPUT_BYTES,
@@ -9,18 +8,16 @@ from app.scanner.pdf_recovery import (
     analyze_pdf_recovery,
 )
 from app.scanner.quality import analyze_presentation_quality
-from app.scanner.scoring import score_lexical_analysis
 from app.scanner.results import (
     BulletEvidenceClass,
-    EvidenceStatus,
     LexicalVisibility,
     PDFRecoveryStatus,
 )
 from app.scanner.service import ScannerService, fingerprint_scan_inputs
 from app.services.parser._extract_pdfplumber import extract_with_pdfplumber
+from tests.scanner_fixtures import fixture_extractor, fixture_pipeline
 
 
-FIXTURE_DIR = Path(__file__).parent / "fixtures" / "scanner" / "alayacare"
 SAMPLE_PDF = Path(__file__).parent / "fixtures" / "sample.pdf"
 
 
@@ -60,27 +57,6 @@ def _cv_fixture() -> dict[str, Any]:
     }
 
 
-def test_lexical_inventory_does_not_promote_semantic_aliases() -> None:
-    job = (FIXTURE_DIR / "job_description.txt").read_text(encoding="utf-8")
-    cv = _cv_fixture()
-
-    result = analyze_lexical_visibility(job, cv)
-    terms = {term.term.casefold(): term for term in result.terms}
-
-    assert terms["python"].visibility is LexicalVisibility.EXACT
-    assert terms["genai"].visibility is LexicalVisibility.ABSENT
-    assert terms["automated testing"].visibility is LexicalVisibility.ABSENT
-    assert terms["containerization"].visibility is LexicalVisibility.ABSENT
-    assert terms["monitoring"].visibility is LexicalVisibility.ABSENT
-    assert terms["ci/cd"].visibility is LexicalVisibility.EXACT
-    assert "coding agent" not in terms["genai"].variants
-    assert "unit tests" not in terms["automated testing"].variants
-    assert "docker" not in terms["containerization"].variants
-    assert terms["ai tools"].source_locations
-    hiring_start = job.index("AlayaCare uses AI tools during our hiring process")
-    assert all(location.source_start < hiring_start for location in terms["ai tools"].source_locations)
-
-
 def test_lexical_variants_are_surface_forms_not_semantic_equivalents() -> None:
     result = analyze_lexical_visibility(
         "Qualifications\nGenAI, containerization, automated testing, and Front-End.\n",
@@ -102,78 +78,6 @@ def test_lexical_variants_are_surface_forms_not_semantic_equivalents() -> None:
     assert terms["front-end development"].visibility is LexicalVisibility.VARIANT
     assert terms["containerization"].visibility is LexicalVisibility.ABSENT
     assert terms["automated testing"].visibility is LexicalVisibility.ABSENT
-
-
-def test_illustrative_examples_remain_visible_but_do_not_lower_term_visibility() -> None:
-    job = "What You’ll Do\nParticipate in team rituals such as standups, demos, and retrospectives.\n"
-    extraction = extract_requirements_from_entities(job, {"entities": {}})
-
-    result = analyze_lexical_visibility(job, {"sections": []}, requirements=extraction.requirements)
-    terms = {term.term.casefold(): term for term in result.terms}
-    summary = score_lexical_analysis(result)
-
-    assert terms["team rituals"].visibility is LexicalVisibility.ABSENT
-    assert terms["team rituals"].illustrative_example is False
-    for example in ("standups", "demos", "retrospectives"):
-        assert terms[example].visibility is LexicalVisibility.ABSENT
-        assert terms[example].illustrative_example is True
-    assert summary.absent_count == 1
-    assert summary.scorable_fraction == 1.0
-    assert summary.visibility_score == 0.0
-
-
-def test_exhaustive_lists_and_explicit_any_alternatives_remain_scored_terms() -> None:
-    exhaustive_job = "Qualifications\nMust know Python, JavaScript, and SQL.\n"
-    exhaustive = extract_requirements_from_entities(exhaustive_job, {"entities": {}})
-    exhaustive_lexical = analyze_lexical_visibility(
-        exhaustive_job,
-        {"sections": []},
-        requirements=exhaustive.requirements,
-    )
-    exhaustive_terms = {term.term.casefold(): term for term in exhaustive_lexical.terms}
-    for term in ("python", "javascript", "sql"):
-        assert exhaustive_terms[term].illustrative_example is False
-        assert exhaustive_terms[term].visibility is LexicalVisibility.ABSENT
-    assert score_lexical_analysis(exhaustive_lexical).absent_count == 3
-
-    any_job = "Qualifications\nFamiliarity with at least one of Python, Java, or C#.\n"
-    any_extraction = extract_requirements_from_entities(any_job, {"entities": {}})
-    any_lexical = analyze_lexical_visibility(any_job, {"sections": []}, requirements=any_extraction.requirements)
-    any_terms = {term.term.casefold(): term for term in any_lexical.terms}
-    for term in ("python", "java", "c#"):
-        assert any_terms[term].illustrative_example is False
-    assert score_lexical_analysis(any_lexical).absent_count == 3
-
-
-def test_required_occurrence_of_an_example_term_keeps_it_in_the_score() -> None:
-    job = "Qualifications\nAWS experience is required. Cloud platforms such as AWS and Azure are useful.\n"
-    example_sentence = "Cloud platforms such as AWS and Azure are useful."
-    example_start = job.index(example_sentence)
-    extraction = extract_requirements_from_entities(
-        job,
-        {
-            "entities": {
-                "candidate_requirement": [
-                    {
-                        "text": example_sentence,
-                        "start": example_start,
-                        "end": example_start + len(example_sentence),
-                        "confidence": 0.95,
-                    }
-                ]
-            }
-        },
-    )
-
-    result = analyze_lexical_visibility(job, {"sections": []}, requirements=extraction.requirements)
-    aws = next(term for term in result.terms if term.term.casefold() == "aws")
-
-    assert len(aws.source_locations) == 2
-    assert sorted(location.illustrative_example for location in aws.source_locations) == [False, True]
-    assert aws.illustrative_example is False
-    assert score_lexical_analysis(result).absent_count == sum(
-        not term.illustrative_example for term in result.terms
-    )
 
 
 def test_presentation_classifies_bullets_without_requiring_metrics() -> None:
@@ -273,14 +177,13 @@ def test_pdf_parser_applies_text_limit_while_building_extracted_document() -> No
     assert extracted.page_count == 1
 
 
-class _FixtureExtractor:
-    def extract(self, job_description: str):
-        return extract_requirements_from_entities(job_description, {"entities": {}})
-
-
 def test_scanner_service_keeps_four_independent_branches_and_versions_them() -> None:
-    job = (FIXTURE_DIR / "job_description.txt").read_text(encoding="utf-8")
-    result = ScannerService(extractor=_FixtureExtractor()).scan(job, _cv_fixture())
+    job = (
+        "Qualifications\n"
+        "Python, Docker, CI/CD, automated testing, and containerization experience. "
+        "GenAI and monitoring familiarity preferred.\n"
+    )
+    result = ScannerService(scanner2_factory=fixture_pipeline).scan(job, _cv_fixture())
 
     assert result.schema_version == "scanner-v1"
     assert result.requirement_extraction.requirements
@@ -288,8 +191,8 @@ def test_scanner_service_keeps_four_independent_branches_and_versions_them() -> 
     assert result.lexical.status.value == "evaluated"
     assert result.presentation_quality.status.value == "evaluated"
     assert result.pdf_recovery.status is PDFRecoveryStatus.UNAVAILABLE
-    assert result.versions.extractor_version == "gliner2.5-structured-v16"
-    assert result.versions.matcher_version == "job-fit-v8"
+    assert result.versions.extractor_version == "fixture-extractor-v1"
+    assert result.versions.matcher_version.startswith("scanner2-runtime-v1")
     assert result.versions.lexical_version == "ats-lexical-v7"
     assert result.versions.quality_version == "resume-presentation-v4"
     assert result.versions.semantic_score_version == "job-fit-v5"
@@ -301,25 +204,17 @@ def test_scanner_service_keeps_four_independent_branches_and_versions_them() -> 
     assert result.pdf_recovery.summary.recovery_score is None
     terms = {term.term.casefold(): term for term in result.lexical.terms}
     assert terms["genai"].visibility is LexicalVisibility.ABSENT
-    assert terms["genai"].semantic_support is EvidenceStatus.PARTIAL
     assert terms["automated testing"].visibility is LexicalVisibility.ABSENT
-    assert terms["automated testing"].semantic_support is EvidenceStatus.SUPPORTED
     assert terms["containerization"].visibility is LexicalVisibility.ABSENT
-    assert terms["containerization"].semantic_support is EvidenceStatus.SUPPORTED
     assert terms["monitoring"].visibility is LexicalVisibility.ABSENT
-    assert terms["monitoring"].semantic_support is EvidenceStatus.NOT_EVIDENCED
     assert len(result.input_fingerprints.cv_content_sha256) == 64
 
 
 def test_scanner_can_evaluate_against_frozen_extraction_without_reextracting() -> None:
     job = "Qualifications\nPython experience."
-    extraction = extract_requirements_from_entities(job, {"entities": {}})
+    extraction = fixture_extractor().extract(job)
 
-    class _ExplodingExtractor:
-        def extract(self, _job: str):
-            raise AssertionError("frozen evaluation must not invoke the extractor")
-
-    result = ScannerService(extractor=_ExplodingExtractor()).scan_with_extraction(
+    result = ScannerService(scanner2_factory=fixture_pipeline).scan_with_extraction(
         job,
         _cv_fixture(),
         extraction,

@@ -8,17 +8,13 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 import app.config as config_module
-from app.config import Settings
+from app.config import Settings, get_settings
 from app.db.session import async_session
 from app.db.seed import SEED_TEMPLATES
 from app.scanner.ats_guidance import ATS_GUIDANCE_VERSION
-from app.scanner.extraction import (
-    configured_scanner_extractor_version,
-    extract_requirements_from_entities,
-)
 from app.scanner.freshness import configured_extractor_version, scanner_result_freshness
 from app.scanner.service import ScannerService
-from app.scanner.service import LEXICAL_VERSION, MATCHER_VERSION, PDF_RENDERER_VERSION, fingerprint_scan_inputs
+from app.scanner.service import LEXICAL_VERSION, PDF_RENDERER_VERSION, fingerprint_scan_inputs
 from app.scanner.pdf_recovery import PDF_ANALYSIS_VERSION
 from app.scanner.quality import QUALITY_VERSION
 from app.scanner.results import PDFCheck, PDFRecoveryStatus, PDFTextRecoveryAnalysis
@@ -34,6 +30,11 @@ from app.services import pdf as pdf_service_module
 from app.services.pdf import PDFUnavailableError
 from app.scanner2.runtime import artifact_digest, scanner2_runtime_version
 from app.commands import scanner_backfill
+from tests.scanner_fixtures import fixture_pipeline
+
+
+def _current_matcher_version() -> str:
+    return scanner2_runtime_version(get_settings())
 
 
 def test_current_result_requires_matching_inputs_and_installed_versions():
@@ -45,7 +46,7 @@ def test_current_result_requires_matching_inputs_and_installed_versions():
         "input_fingerprints": fingerprints,
         "versions": {
             "extractor_version": "model@revision",
-            "matcher_version": MATCHER_VERSION,
+            "matcher_version": _current_matcher_version(),
             "lexical_version": LEXICAL_VERSION,
             "quality_version": QUALITY_VERSION,
             "pdf_analysis_version": PDF_ANALYSIS_VERSION,
@@ -87,7 +88,7 @@ def test_freshness_diagnostics_identify_changed_inputs_and_subsystems():
         "input_fingerprints": fingerprints,
         "versions": {
             "extractor_version": "model@revision",
-            "matcher_version": MATCHER_VERSION,
+            "matcher_version": _current_matcher_version(),
             "lexical_version": LEXICAL_VERSION,
             "quality_version": QUALITY_VERSION,
             "pdf_analysis_version": PDF_ANALYSIS_VERSION,
@@ -143,7 +144,6 @@ def test_freshness_compares_scanner2_runtime_content(monkeypatch, tmp_path):
     (nli_dir / "metadata.json").write_text("{}", encoding="utf-8")
     (nli_dir / "heads.pt").write_bytes(b"current-nli-heads")
     settings = Settings(
-        scanner2_mode="on",
         scanner2_classifier_dir=str(classifier_dir),
         scanner2_nli_dir=str(nli_dir),
         scanner2_embedding_revision="abcdef1234567890",
@@ -208,41 +208,32 @@ def test_freshness_compares_scanner2_runtime_content(monkeypatch, tmp_path):
         extractor_version=current_extractor,
     )["reasons"] == ["matcher_version_changed"]
 
-    # Mode switches in either direction force a rescan.
+    # A pre-cutover static matcher identity forces a rescan.
     assert scanner_result_freshness(
-        stored(MATCHER_VERSION), job_description, cv
-    )["reasons"] == ["matcher_version_changed"]
-    assert scanner_result_freshness(
-        stored(current_runtime, extractor_version="model@revision"), job_description, cv
+        stored("job-fit-v8"), job_description, cv
     )["reasons"] == ["matcher_version_changed"]
 
 
-def test_configured_extractor_version_tracks_scanner2_mode_and_artifact(monkeypatch, tmp_path):
+def test_configured_extractor_version_tracks_scanner2_artifact(monkeypatch, tmp_path):
     classifier_dir = tmp_path / "classifier"
     classifier_dir.mkdir()
     (classifier_dir / "metadata.json").write_text("{}", encoding="utf-8")
     (classifier_dir / "heads.pt").write_bytes(b"current-heads")
     settings = Settings(
-        scanner2_mode="on",
         scanner2_classifier_dir=str(classifier_dir),
     )
     monkeypatch.setattr(config_module, "get_settings", lambda: settings)
 
     scanner2_version = configured_extractor_version()
-    assert scanner2_version is not None
     assert scanner2_version.startswith("scanner2-extractor-v1@")
     assert scanner2_version.endswith(artifact_digest(classifier_dir))
 
-    legacy_settings = settings.model_copy(update={"scanner2_mode": "off"})
-    monkeypatch.setattr(config_module, "get_settings", lambda: legacy_settings)
-    assert configured_extractor_version() == configured_scanner_extractor_version()
-
-    # A readable mode with an unreadable artifact falls back to the legacy
-    # identity, matching the runtime's auto-availability gate.
+    # A missing artifact keeps the scanner2 identity with a stable placeholder
+    # digest instead of falling back to a retired extractor.
     missing_dir = tmp_path / "missing"
     unavailable = settings.model_copy(update={"scanner2_classifier_dir": str(missing_dir)})
     monkeypatch.setattr(config_module, "get_settings", lambda: unavailable)
-    assert configured_extractor_version() == configured_scanner_extractor_version()
+    assert configured_extractor_version() == "scanner2-extractor-v1@unknown00"
 
 
 def test_freshness_can_check_pdf_and_render_input_fingerprints():
@@ -260,7 +251,7 @@ def test_freshness_can_check_pdf_and_render_input_fingerprints():
         "input_fingerprints": fingerprints,
         "versions": {
             "extractor_version": "model@revision",
-            "matcher_version": MATCHER_VERSION,
+            "matcher_version": _current_matcher_version(),
             "lexical_version": LEXICAL_VERSION,
             "quality_version": QUALITY_VERSION,
             "pdf_analysis_version": PDF_ANALYSIS_VERSION,
@@ -309,7 +300,7 @@ def test_freshness_marks_pre_render_provenance_results_stale_when_manifest_is_av
         "input_fingerprints": fingerprints,
         "versions": {
             "extractor_version": "model@revision",
-            "matcher_version": MATCHER_VERSION,
+            "matcher_version": _current_matcher_version(),
             "lexical_version": LEXICAL_VERSION,
             "quality_version": QUALITY_VERSION,
             "pdf_analysis_version": PDF_ANALYSIS_VERSION,
@@ -362,7 +353,7 @@ def test_minimal_manifest_and_renderer_updates_stale_stored_scan_results(monkeyp
 
     versions = {
         "extractor_version": "model@revision",
-        "matcher_version": MATCHER_VERSION,
+        "matcher_version": _current_matcher_version(),
         "lexical_version": LEXICAL_VERSION,
         "quality_version": QUALITY_VERSION,
         "pdf_analysis_version": PDF_ANALYSIS_VERSION,
@@ -428,11 +419,6 @@ def test_minimal_manifest_and_renderer_updates_stale_stored_scan_results(monkeyp
         extractor_version="model@revision",
         render_manifest=current_manifest,
     ) == {"current": True, "reasons": []}
-
-
-class _FixtureExtractor:
-    def extract(self, job_description: str):
-        return extract_requirements_from_entities(job_description, {"entities": {}})
 
 
 async def _auth_headers(client) -> dict[str, str]:
@@ -512,9 +498,9 @@ async def test_backfill_is_idempotent_and_leaves_legacy_fields_untouched(client,
     monkeypatch.setattr(
         application_service_module,
         "ScannerService",
-        lambda: ScannerService(extractor=_FixtureExtractor()),
+        lambda: ScannerService(scanner2_factory=fixture_pipeline),
     )
-    monkeypatch.setattr(scanner_backfill, "_configured_extractor_version", lambda: "gliner2.5-structured-v16")
+    monkeypatch.setattr(scanner_backfill, "_configured_extractor_version", lambda: "fixture-extractor-v1")
 
     dry_run = await scanner_backfill.run_backfill(
         session_factory=async_session,
@@ -587,7 +573,7 @@ async def test_forced_backfill_replaces_pre_fix_pdf_values(client, monkeypatch):
             .where(application_service_module.Application.id == application_id)
         )
         assert application is not None and application.cv is not None
-        baseline = RealScannerService(extractor=_FixtureExtractor()).scan(
+        baseline = RealScannerService(scanner2_factory=fixture_pipeline).scan(
             application.job_description,
             application.cv,
         )
@@ -607,7 +593,7 @@ async def test_forced_backfill_replaces_pre_fix_pdf_values(client, monkeypatch):
         def scan(self, job_description, cv, *, pdf_bytes=None, render_manifest=None):
             nonlocal calls
             calls += 1
-            corrected = RealScannerService(extractor=_FixtureExtractor()).scan(
+            corrected = RealScannerService(scanner2_factory=fixture_pipeline).scan(
                 job_description,
                 cv,
                 pdf_bytes=pdf_bytes,
@@ -666,7 +652,7 @@ async def test_backfill_continues_after_one_application_fails(client, monkeypatc
         def scan(self, job_description, cv, *, pdf_bytes=None, render_manifest=None):
             if "Docker" in job_description:
                 raise RuntimeError("fixture failure")
-            return ScannerService(extractor=_FixtureExtractor()).scan(
+            return ScannerService(scanner2_factory=fixture_pipeline).scan(
                 job_description,
                 cv,
                 pdf_bytes=pdf_bytes,

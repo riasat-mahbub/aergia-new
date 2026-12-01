@@ -12,8 +12,8 @@ from app.services import tailoring as tailoring_service_module
 from app.db.session import async_session
 from app.models.tailoring_session import TailoringSession
 from app.services.tailoring_skill import build_tailoring_skill_bundle
-from app.scanner.extraction import extract_requirements_from_entities
 from app.scanner.service import ScannerService
+from tests.scanner_fixtures import fixture_pipeline
 from app.http_schemas.tailoring import PROTOCOL_VERSION
 from app.http_schemas.tailoring_evaluation import TAILORING_EVALUATION_VERSION
 
@@ -54,17 +54,13 @@ async def _preview(client, headers, context_hash, candidate):
 def offline_scanner(monkeypatch):
     from app.services import application as application_service_module
 
-    class Extractor:
-        def extract(self, description):
-            return extract_requirements_from_entities(description, {"entities": {}})
-
     class Scanner(ScannerService):
         def __init__(self):
-            super().__init__(extractor=Extractor())
+            super().__init__(scanner2_factory=fixture_pipeline)
 
     monkeypatch.setattr(application_service_module, "ScannerService", Scanner)
     monkeypatch.setattr(tailoring_service_module, "ScannerService", Scanner)
-    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "gliner2.5-structured-v16")
+    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "fixture-extractor-v1")
 
 
 @pytest.mark.asyncio
@@ -78,17 +74,13 @@ async def test_tailoring_skill_download_advertises_protocol_version(client):
 async def test_protocol_v10_exposes_every_library_entry_and_preserves_frozen_dossier(client, monkeypatch):
     from app.services import application as application_service_module
 
-    class _FixtureExtractor:
-        def extract(self, job_description):
-            return extract_requirements_from_entities(job_description, {"entities": {}})
-
     class _FixtureScanner(ScannerService):
         def __init__(self):
-            super().__init__(extractor=_FixtureExtractor())
+            super().__init__(scanner2_factory=fixture_pipeline)
 
     monkeypatch.setattr(application_service_module, "ScannerService", _FixtureScanner)
     monkeypatch.setattr(tailoring_service_module, "ScannerService", _FixtureScanner)
-    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "gliner2.5-structured-v16")
+    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "fixture-extractor-v1")
 
     email = f"full-dossier-tailoring-{uuid4().hex}@example.com"
     await client.post("/api/v1/auth/register", json={"email": email, "password": "testpass123"})
@@ -413,16 +405,12 @@ async def test_tailoring_submit_creates_owned_review_draft_without_promoting_it(
         for key in ("relevance", "quality", "extracted_keywords", "algorithm_version")
     }
 
-    class _FixtureExtractor:
-        def extract(self, job_description):
-            return extract_requirements_from_entities(job_description, {"entities": {}})
-
     class _FixtureScanner(ScannerService):
         def __init__(self):
-            super().__init__(extractor=_FixtureExtractor())
+            super().__init__(scanner2_factory=fixture_pipeline)
 
     monkeypatch.setattr(tailoring_service_module, "ScannerService", _FixtureScanner)
-    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "gliner2.5-structured-v16")
+    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "fixture-extractor-v1")
     evaluation_calls = 0
     original_evaluate = tailoring_service_module.evaluate_tailoring
 

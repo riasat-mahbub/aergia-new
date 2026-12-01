@@ -1,8 +1,8 @@
 """Deterministic constraint evaluation for scanner2 requirement leaves.
 
-This module reimplements the constraint verdicts formerly produced inside
-``app.scanner.matching`` without importing its private helpers.  Shared,
-source-grounded utilities stay in ``app.scanner.constraint_matching``.
+This module owns the scanner2 constraint verdicts without importing private
+helpers from the shared matcher seam.  Shared, source-grounded utilities stay
+in ``app.scanner.constraint_matching``.
 """
 
 from __future__ import annotations

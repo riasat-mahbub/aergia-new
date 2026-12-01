@@ -26,6 +26,7 @@ from app.scanner.results import (
 )
 from app.scanner.service import ScannerService
 from app.services.tailoring_evaluation import evaluate_tailoring
+from tests.scanner_fixtures import fixture_pipeline
 
 
 JOB = "Python"
@@ -93,14 +94,6 @@ def _extraction(*, importance: RequirementImportance = RequirementImportance.REQ
     )
 
 
-class _FixedExtractor:
-    def __init__(self, extraction: RequirementExtraction):
-        self.extraction = extraction
-
-    def extract(self, _job_description: str) -> RequirementExtraction:
-        return self.extraction
-
-
 def _scan(
     extraction: RequirementExtraction,
     *,
@@ -114,8 +107,8 @@ def _scan(
     pdf_status: PDFRecoveryStatus = PDFRecoveryStatus.PASS,
     ats_guidance: AtsGuidance | None = None,
 ) -> object:
-    scanner = ScannerService(extractor=_FixedExtractor(extraction))
-    result = scanner.scan(JOB, CANDIDATE)
+    scanner = ScannerService(scanner2_factory=fixture_pipeline)
+    result = scanner.scan_with_extraction(JOB, CANDIDATE, extraction)
     semantic_item = result.semantic.requirements[0].model_copy(
         update={
             "status": semantic_status,

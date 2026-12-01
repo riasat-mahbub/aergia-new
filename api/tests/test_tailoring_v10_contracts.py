@@ -34,8 +34,8 @@ from app.http_schemas.tailoring_fit_review import (
     FitReviewSkippedExplicitly,
     FitReviewUnavailable,
 )
-from app.scanner.extraction import extract_requirements_from_entities
 from app.scanner.service import ScannerService
+from tests.scanner_fixtures import fixture_pipeline
 from app.services.tailoring_evaluation import evaluate_tailoring
 
 
@@ -81,14 +81,9 @@ def _candidate() -> TailoringCandidateCV:
     )
 
 
-class _FixtureExtractor:
-    def extract(self, job_description: str):
-        return extract_requirements_from_entities(job_description, {"entities": {}})
-
-
 def _scan_and_evaluate():
     candidate = _candidate()
-    scanner = ScannerService(extractor=_FixtureExtractor())
+    scanner = ScannerService(scanner2_factory=fixture_pipeline)
     scan = scanner.scan("Build Python APIs", candidate)
     evaluation = evaluate_tailoring(scan.requirement_extraction, scan, _CANDIDATE_HASH)
     return scan, evaluation

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from app.scanner.analysis_links import link_lexical_semantic_support
 from app.scanner.requirements import (
     AllExpression,
     AnyExpression,
@@ -659,33 +658,6 @@ def test_illustrative_example_terms_are_excluded_from_lexical_score_and_counts()
     assert summary.absent_count == 1
     assert summary.scorable_fraction == 1.0
     assert summary.visibility_score == 0.0
-
-
-def test_lexical_term_can_show_semantic_support_without_changing_visibility() -> None:
-    requirement = _requirement("ai-tools", _leaf("ai-tools-leaf", "AI tools"))
-    evaluation = _leaf_result(requirement.expression, EvidenceStatus.PARTIAL)
-    semantic = _semantic([requirement], [evaluation])
-    lexical = LexicalAnalysis(
-        status=AnalysisStatus.EVALUATED,
-        terms=[
-            LexicalTerm(
-                id="genai",
-                term="GenAI",
-                canonical_concept_id="scanner:genai",
-                importance=RequirementImportance.REQUIRED,
-                source_locations=[
-                    JobTextLocation(source_start=0, source_end=5, section_purpose="candidate_qualifications")
-                ],
-                visibility=LexicalVisibility.ABSENT,
-            )
-        ],
-    )
-
-    linked = link_lexical_semantic_support(lexical, [requirement], semantic)
-
-    assert linked.terms[0].visibility is LexicalVisibility.ABSENT
-    assert linked.terms[0].semantic_support is EvidenceStatus.PARTIAL
-    assert score_lexical_analysis(linked).visibility_score == score_lexical_analysis(lexical).visibility_score
 
 
 def test_preferred_terms_receive_lower_weight_than_qualification_terms() -> None:

@@ -57,7 +57,7 @@ def scanner2_version_string(settings: Settings) -> str:
 
     Exact format (binding):
 
-        scanner2-v1;mode=<off|shadow|on>;clf=<segment>;emb=<segment>;nli=<model>@<revision>;k=<top_k>
+        scanner2-v1;clf=<segment>;emb=<segment>;nli=<model>@<revision>;k=<top_k>
 
     The ``clf`` segment is ``<model>@<revision>`` when ``scanner2_classifier_model``
     is set, using the full revision; a blank revision falls back to the literal
@@ -80,7 +80,7 @@ def scanner2_version_string(settings: Settings) -> str:
     nli = f"{settings.scanner2_nli_model}@{settings.scanner2_nli_revision}"
 
     return (
-        f"scanner2-v1;mode={settings.scanner2_mode};clf={classifier};"
+        f"scanner2-v1;clf={classifier};"
         f"emb={embedding};nli={nli};k={settings.scanner2_top_k_claims}"
     )
 

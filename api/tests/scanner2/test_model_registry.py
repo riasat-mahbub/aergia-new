@@ -8,10 +8,9 @@ from app.scanner2.model_registry import (
 )
 
 
-def test_default_settings_off() -> None:
+def test_default_settings() -> None:
     settings = Settings()
 
-    assert settings.scanner2_mode == "off"
     assert settings.scanner2_top_k_claims == 3
     assert settings.scanner2_classifier_model == ""
 
@@ -58,13 +57,11 @@ def test_nli_descriptor_uses_scanner2_settings() -> None:
     assert descriptor.kind == "nli"
 
 
-def test_version_string_changes_with_mode() -> None:
-    off = scanner2_version_string(Settings(scanner2_mode="off"))
-    shadow = scanner2_version_string(Settings(scanner2_mode="shadow"))
+def test_version_string_is_stable_and_mode_free() -> None:
+    version = scanner2_version_string(Settings())
 
-    assert off != shadow
-    assert "scanner2-v1" in off
-    assert "scanner2-v1" in shadow
+    assert version.startswith("scanner2-v1;clf=")
+    assert "mode=" not in version
 
 
 def test_version_string_untrained_marker() -> None:

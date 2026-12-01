@@ -8,8 +8,8 @@ from pydantic import ValidationError
 
 from app.document_schema.capabilities import capabilities_hash, renderer_capabilities
 from app.http_schemas.profile import UserProfile
-from app.scanner.extraction import extract_requirements_from_entities
 from app.scanner.service import ScannerService
+from tests.scanner_fixtures import fixture_pipeline
 from app.http_schemas.tailoring import (
     PROTOCOL_VERSION,
     TailoringCandidateCV,
@@ -56,13 +56,8 @@ def _candidate() -> TailoringCandidateCV:
     )
 
 
-class _FixtureExtractor:
-    def extract(self, job_description: str):
-        return extract_requirements_from_entities(job_description, {"entities": {}})
-
-
 def _scanner_result() -> tuple[dict, object]:
-    scanner = ScannerService(extractor=_FixtureExtractor())
+    scanner = ScannerService(scanner2_factory=fixture_pipeline)
     result = scanner.scan("Build Python APIs", _candidate())
     return result.model_dump(mode="json"), result
 

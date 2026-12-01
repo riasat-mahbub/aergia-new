@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any
 
-from app.scanner.matching import CVTextField, flatten_cv_text
+from app.scanner.cv_text import CVTextField, flatten_cv_text
 from app.scanner.requirements import (
     AnyExpression,
     Concept,

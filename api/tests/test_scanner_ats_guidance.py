@@ -1,15 +1,8 @@
 import pytest
 
-from app.scanner.extraction import extract_requirements_from_entities
 from app.scanner.service import ScannerService
 from app.scanner.ats_guidance import ATS_RULES, ATS_SOURCES, SUPPORTED_ATS_PLATFORMS
-
-
-class _FixtureExtractor:
-    extractor_version = "fixture-extractor-v1"
-
-    def extract(self, job_description: str):
-        return extract_requirements_from_entities(job_description, {"entities": {}})
+from tests.scanner_fixtures import fixture_pipeline
 
 
 def _cv(*sections):
@@ -21,7 +14,7 @@ def _section(section_id, section_type, title, data):
 
 
 def _scan(job, cv):
-    return ScannerService(extractor=_FixtureExtractor()).scan(job, cv)
+    return ScannerService(scanner2_factory=fixture_pipeline).scan(job, cv)
 
 
 def test_every_scan_generates_all_supported_ats_platforms():

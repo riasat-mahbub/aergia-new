@@ -1,8 +1,8 @@
 """Deterministic candidate-facing segments for the lexical term inventory.
 
-This source is intentionally more inclusive than
-:func:`app.scanner.extraction.candidate_facing_segments` for non-cue sentences
-that fall under qualifications, responsibilities, or preferences headings.
+This source is intentionally more inclusive than obligation extraction for
+non-cue sentences that fall under qualifications, responsibilities, or
+preferences headings.
 The lexical inventory measures literal visibility of terms, so recall of
 candidate-facing text matters more than precision of obligation detection.
 Boilerplate sections (benefits, about, process) still only contribute when a

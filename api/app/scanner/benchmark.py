@@ -376,44 +376,6 @@ def lexical_overlap_assessor(case: BenchmarkCase) -> AssessorOutput:
     return AssessorOutput(judgments)
 
 
-def existing_scanner_assessor(case: BenchmarkCase) -> AssessorOutput:
-    """Run the production normalizer and matcher without learned model spans.
-
-    Full source clauses pass through the normalizer, preserving obligations,
-    qualifiers and ALL/ANY structure. This is a reproducible rule-path baseline,
-    not a benchmark of the GLiNER span model or the complete extraction pipeline.
-    """
-    from app.scanner.extraction import extract_requirements_from_entities
-    from app.scanner.matching import evaluate_semantic_coverage
-
-    judgments: dict[str, CriterionJudgment] = {}
-    for criterion in case.criteria:
-        extraction = extract_requirements_from_entities(
-            f"Required Qualifications\n{criterion.source_text}", {},
-        )
-        if not extraction.requirements:
-            judgments[criterion.id] = CriterionJudgment("unverifiable")
-            continue
-        analysis = evaluate_semantic_coverage(extraction.requirements, case.cv)
-        states = {str(item.status) for item in analysis.requirements}
-        if states == {"supported"}:
-            status = "supported"
-        elif "conflicting" in states:
-            status = "conflicting"
-        elif states.intersection({"supported", "partial"}):
-            status = "partial"
-        elif "unverifiable" in states:
-            status = "unverifiable"
-        else:
-            status = "not_evidenced"
-        citations = tuple(dict.fromkeys(
-            Citation(location.entry_id or "", location.field_path, location.excerpt)
-            for evidence in analysis.evidence for location in evidence.locations
-        ))
-        judgments[criterion.id] = CriterionJudgment(status, citations)
-    return AssessorOutput(judgments)
-
-
 def judge_assessor(judge: Any, *, max_seconds_per_case: float = 15.0) -> Assessor:
     """Adapt a local premise/hypothesis judge over isolated CV fields.
 

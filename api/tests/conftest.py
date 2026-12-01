@@ -44,7 +44,6 @@ if sys.platform.startswith("linux"):
 from app.app import app  # noqa: E402
 from app.db.seed import seed_templates  # noqa: E402
 from app.db.session import async_session  # noqa: E402
-from app.services import requirement_extractor as requirement_extractor_module  # noqa: E402
 
 
 # Ensure the test DB has the schema applied. ASGITransport doesn't run app
@@ -75,23 +74,6 @@ def _seed_templates():
 
 
 _seed_templates()
-
-
-class _ModelFreeRequirementExtractor:
-    """Keep request tests model-free; production never selects this parser."""
-
-    def extract(self, role: str, job_description: str):
-        del role, job_description
-        return []
-
-
-@pytest.fixture(autouse=True)
-def model_free_requirement_extractor(monkeypatch):
-    monkeypatch.setattr(
-        requirement_extractor_module,
-        "get_requirement_extractor",
-        lambda: _ModelFreeRequirementExtractor(),
-    )
 
 
 @pytest.fixture

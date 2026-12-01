@@ -29,24 +29,17 @@ from app.models.tailoring_replacement_reservation import (
 from app.models.tailoring_session import TailoringSession
 from app.models.template import Template
 from app.models.user import User
-from app.scanner.extraction import extract_requirements_from_entities
 from app.scanner.service import ScannerService
+from tests.scanner_fixtures import fixture_pipeline
 from app.services import pdf as pdf_service_module
 from app.services import tailoring as tailoring_service_module
 from app.services.cv import CVService
 from app.services.tailoring import TailoringService
 
 
-class _FixtureExtractor:
-    extractor_version = "gliner2.5-structured-v16"
-
-    def extract(self, description: str):
-        return extract_requirements_from_entities(description, {"entities": {}})
-
-
 class _FixtureScanner(ScannerService):
     def __init__(self):
-        super().__init__(extractor=_FixtureExtractor())
+        super().__init__(scanner2_factory=fixture_pipeline)
 
 
 @pytest.fixture(autouse=True)
@@ -55,7 +48,7 @@ def offline_tailoring_and_pdf(monkeypatch):
 
     monkeypatch.setattr(application_service_module, "ScannerService", _FixtureScanner)
     monkeypatch.setattr(tailoring_service_module, "ScannerService", _FixtureScanner)
-    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "gliner2.5-structured-v16")
+    monkeypatch.setattr(tailoring_service_module, "configured_extractor_version", lambda: "fixture-extractor-v1")
     rendered: list[bytes] = []
 
     async def render_manifest_payload(self, manifest, sections, customizations):
