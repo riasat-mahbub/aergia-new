@@ -44,19 +44,20 @@ Waves W0-W3 complete (subagent-built, orchestrator-gated):
 
 ## Verification
 
-Stage A+B verification as previously recorded. Stage C (training + first live runs, all subagent-built, orchestrator-gated):
-- NLI adjudicator: cross-encoder/nli-deberta-v3-small fine-tuned 5-class on the 7,000-pair corpus (bf16 autocast regime; 95.7% val accuracy, false-supported 1.6%, conflicting 70/70). Checkpoint: models/scanner2/nli.
-- Obligation classifier: deberta-v3-small, multi-head (facing/importance/family/BIO spans) with span class weights, 2x classification loss weight, fully-frozen encoder (full fine-tuning destroyed the trunk on 6.4k samples — catastrophic forgetting observed at epoch 3 of round 4), 60 epochs best-checkpoint. Distillation fidelity on the 515 held-out teacher labels: facing 92.9% (precision 91.3 / recall 95.1), importance 85.4%, family 84.7%, span token F1 65.2%. Checkpoint: models/scanner2/classifier.
-- Inference wiring: app/scanner2/torch_inference.py (lazy, local-only, injectable factories), runtime.py (build_scanner2_pipeline from Settings; classifier auto-availability with content-digest revision pinning), scripts/scanner2_live_scan.py. Integration defects found and fixed at the boundary: fp16-encoder vs fp32-heads dtype casts; sentence-local -> absolute span offsets with adjacent-run merge/clean.
-- First live end-to-end scan (real application, real weights, GPU): 26 requirements extracted with 0 warnings in ~6.5s; 41 evidence bundles; status profile 15 partial / 10 unverifiable / 1 not_evidenced; Job Fit correctly withheld (scorable 0.66 < 0.70 honesty gate). Judge calibration measured on 400 val pairs: correct-prediction confidence p10 = 0.998 (the 0.9 floor is not binding; unverifiables are genuine class predictions).
-- Stack defect documented in-code: torch 2.13.0+cu130 Adam/AdamW corrupts fp32 params at default eps=1e-8 on CUDA; both training scripts pin eps=1e-6.
-- Full scanner2 suite: 161 tests green; ruff clean.
+Stage A+B+C as previously recorded, plus the review-driven correction pass: corpus corrections applied from two user review rounds (16 sentence labels, 2 pairs, plus the 220-item benefit/company_info/process sweep), classifier retrained on the corrected corpus at 93.2% facing fidelity, corrections re-review 25/29 agree with the 4 disputes resolved per user notes.
+
+Stage D (cutover plumbing, all subagent-built, each step committed):
+- ScannerService mode-gated integration (off/shadow/on): scanner2 owns extraction+matching when on, with weights-content runtime version pinning and digest-stamped extractor identity; shadow mode attaches a side-band scanner2 summary to legacy scans; off is byte-identical with zero scanner2 imports at module load.
+- Freshness made content-aware for scanner2 results (mode mixes are stale by design, forcing rescans at cutover).
+- Deterministic constraint engine ported into the scanner2 path: constraint-span detection at extraction (rules locate typed constraints inside model-classified sentences), years/duration/degree/certification/language/work-auth/geographic/numeric evaluation with the B.Sc. and bare-year date fixes. Live-verified: years constraints flow end-to-end.
+- Legacy relevance path deleted end-to-end: services/relevance.py (2,248 lines) + route + DTOs + tests + the frontend API surface (no component ever rendered it). DB columns dormant, no schema change. Old matcher/extraction retained as hybrid-fit dependencies.
+- Full suite 1447 passed; web lint/typecheck/architecture/codegen gates green; ./dev.sh --smoke SMOKE OK.
 
 ## Follow-up
 
-Deferred/observed items: library_entries payloads produce 0 narrative claims (payload keys unrecognized by NARRATIVE_KEYS — inspect actual key names and extend); importance predictions skew "required" (verify against teacher distribution); esco_id enrichment of classifier spans via EscoPivot at extraction time; judge overconfidence (calibration head or temperature) as a later refinement; ESCO official CSV upgrade path ready via build_esco_vocab.py --official-csv (user email-link download).
+Cutover activation (user): set SCANNER2_MODE=on (or shadow first for side-band comparison), then rescan existing applications via the scanner-backfill command. Default remains off.
 
-Stage D (cutover, awaiting user go/no-go): wire Scanner2Pipeline behind scanner2_mode=shadow in ScannerService, hybrid-fit adaptation, delete legacy ladder + services/relevance.py, version bump, rescan via scanner-backfill, optional frontend additive pass on scannerReport.ts.
+Deferred: hybrid-fit migration off the old matcher (evaluate_semantic_coverage + rule-only extraction are its blocking dependencies; old ladder deletable after); bare "Degree in X" detection (parity with old system); negated-preference marker in the labeling schema; reduced scoring weight for ultra-common-tool requirements; ESCO official CSV upgrade (portal email-link, build_esco_vocab --official-csv); judge overconfidence calibration; library payload narrative-key coverage; span-level family for compound sentences; EscoPivot enrichment of classifier spans.
 - Legacy relevance path removed: deleted `api/app/services/relevance.py`, the `/applications/{application_id}/relevance` route, and the application/CV relevance recompute hooks; `Application.relevance` stays as dormant persisted data.
 
 ## Follow-up
