@@ -56,6 +56,7 @@ _WORD_FONT_FAMILIES: Final[dict[str, str]] = {
     "Georgia": "Georgia",
     "Crimson": "Crimson",
     "Georgia, Crimson, serif": "Georgia",
+    "Georgia, Crimson, Times New Roman, serif": "Georgia",
     "mono": "Consolas",
     "ui-monospace, SFMono-Regular, Menlo, monospace": "Consolas",
 }
