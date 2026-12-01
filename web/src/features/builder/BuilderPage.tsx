@@ -25,7 +25,6 @@ import {
 } from "./domain/documentCommands";
 import { useBuilderApplicationContext } from "./hooks/useBuilderApplicationContext";
 import { reevaluateTailoringDraft } from "@/features/tailoring";
-import { HybridFitPanel } from "@/features/hybrid-fit";
 
 interface PageActionResource {
   key: string;
@@ -423,15 +422,6 @@ export default function BuilderPage({ cvId, applicationId }: BuilderPageProps) {
           saveError={saveError}
           formatLastSaved={formatLastSaved}
         />
-        {applicationContext && !pendingDraftContext && (
-          <HybridFitPanel
-            applicationId={applicationContext.id}
-            inputRevision={`${applicationContext.updated_at}:${currentCV.revision}:${currentCV.updated_at}`}
-            originalScannerScore={applicationContext.scanner_result?.semantic?.summary?.job_fit ?? applicationContext.scanner_summary?.job_fit ?? null}
-            canStart={Boolean(applicationContext.job_description.trim()) && isLoaded && !hasUnsavedChanges && !isSaving}
-            compact
-          />
-        )}
         <BuilderWorkspace
           cv={currentCV}
           cvId={id}

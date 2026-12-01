@@ -6,7 +6,6 @@ import ScannerAnalysisDrawer from "../ScannerAnalysisDrawer";
 import ScannerJobFitBadge from "../ScannerJobFitBadge";
 import { buildScannerReportViewModel, scannerStatusLabel } from "../../domain/scannerReport";
 import { useAutomaticScanner } from "../../hooks/useAutomaticScanner";
-import { HybridFitPanel } from "@/features/hybrid-fit";
 
 interface ApplicationScannerPanelProps {
   application: Application;
@@ -18,7 +17,6 @@ interface ApplicationScannerPanelProps {
   onOpenAnalysis: () => void;
   onCloseAnalysis: () => void;
   onTailor?: () => void;
-  hybridFitInputRevision: string;
 }
 
 export default function ApplicationScannerPanel({
@@ -31,7 +29,6 @@ export default function ApplicationScannerPanel({
   onOpenAnalysis,
   onCloseAnalysis,
   onTailor,
-  hybridFitInputRevision,
 }: ApplicationScannerPanelProps) {
   const [isScanning, setIsScanning] = useState(false);
   const [isLinkingCV, setIsLinkingCV] = useState(false);
@@ -115,12 +112,6 @@ export default function ApplicationScannerPanel({
         )}
         {report?.score.unavailableReason && <p className="mt-3 text-sm text-app-warning">{report.score.unavailableReason}</p>}
       </section>
-      <HybridFitPanel
-        applicationId={application.id}
-        inputRevision={hybridFitInputRevision}
-        originalScannerScore={application.scanner_result?.semantic?.summary?.job_fit ?? application.scanner_summary?.job_fit ?? null}
-        canStart={Boolean(application.cv_id && application.job_description.trim()) && !isLinkingCV}
-      />
       <ScannerAnalysisDrawer open={analysisOpen} application={application} onClose={onCloseAnalysis} onScan={handleScan} onTailor={onTailor} scanning={isScanning} scanError={error} />
     </>
   );

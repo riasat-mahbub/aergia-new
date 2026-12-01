@@ -217,47 +217,4 @@ grep -q 'aergia_access_token=.*Path=/' "$login_headers"
 grep -q 'aergia_refresh_token=.*Path=/' "$login_headers"
 curl -fsS -b "$cookie_jar" "$WEB_URL/dashboard" | grep -q 'authenticated:!0'
 
-# Application creation runs GLiNER requirement extraction. Seed only the owned
-# row needed by the status GET so this smoke check stays independent of models.
-hybrid_fit_application_id="$(
-  cd "$API_DIR"
-  PYTHONPATH="$API_DIR" "$VENV/bin/python" - "$TMP_DIR/aergia-smoke.db" "$smoke_email" <<'PY'
-import sys
-
-from sqlalchemy import create_engine, select
-from sqlalchemy.orm import Session
-
-from app.models.application import Application
-from app.models.user import User
-
-database_path, email = sys.argv[1:]
-engine = create_engine(f"sqlite:///{database_path}")
-with Session(engine) as session:
-    user = session.scalar(select(User).where(User.email == email))
-    if user is None:
-        raise SystemExit("Smoke account was not found in the isolated database")
-    application = Application(
-        user_id=user.id,
-        company="Smoke test",
-        role="Smoke test",
-        job_description="Smoke test fixture",
-    )
-    session.add(application)
-    session.commit()
-    print(application.id)
-PY
-)"
-hybrid_fit_headers="$TMP_DIR/hybrid-fit.headers"
-hybrid_fit_body="$TMP_DIR/hybrid-fit.json"
-hybrid_fit_status="$(curl -sS -o "$hybrid_fit_body" -D "$hybrid_fit_headers" \
-  -w '%{http_code}' -b "$cookie_jar" \
-  "$WEB_URL/api/v1/applications/${hybrid_fit_application_id}/hybrid-fit")"
-[[ "$hybrid_fit_status" == "200" ]]
-"$VENV/bin/python" -c \
-  'import json, sys; assert json.load(open(sys.argv[1])) == {"status": "not_reviewed", "report_status": "not_reviewed", "report": None, "session": None}' \
-  "$hybrid_fit_body"
-grep -qi '^x-ratelimit-limit: 30' "$hybrid_fit_headers"
-grep -qi '^x-ratelimit-remaining: [0-9]' "$hybrid_fit_headers"
-grep -qi '^x-ratelimit-reset:' "$hybrid_fit_headers"
-
-echo "SMOKE OK: TanStack Start SSR + nonce CSP + FastAPI gateway + root-scoped auth cookies + rate-limited hybrid-fit GET headers"
+echo "SMOKE OK: TanStack Start SSR + nonce CSP + FastAPI gateway + root-scoped auth cookies"
