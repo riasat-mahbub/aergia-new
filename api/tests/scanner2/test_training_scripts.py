@@ -151,6 +151,28 @@ def test_nli_label_order() -> None:
     assert nli.LABEL_TO_INDEX == {label: index for index, label in enumerate(nli.NLI_LABELS)}
 
 
+def test_sanitize_tokenizer_config_drops_list_field(tmp_path: Path) -> None:
+    for module in (classifier, nli):
+        out = tmp_path / module.__name__
+        out.mkdir()
+        path = out / "tokenizer_config.json"
+        path.write_text(
+            json.dumps(
+                {
+                    "pad_token": "[PAD]",
+                    "extra_special_tokens": ["[PAD]", "[CLS]", "[SEP]"],
+                    "tokenizer_class": "DebertaV2Tokenizer",
+                }
+            ),
+            encoding="utf-8",
+        )
+        module.sanitize_tokenizer_config(out)
+        config = json.loads(path.read_text(encoding="utf-8"))
+        assert "extra_special_tokens" not in config
+        assert config["pad_token"] == "[PAD]"
+        assert config["tokenizer_class"] == "DebertaV2Tokenizer"
+
+
 def test_dry_run_classifier(tmp_path: Path) -> None:
     paths = _classifier_fixture(tmp_path)
     out = tmp_path / "classifier"

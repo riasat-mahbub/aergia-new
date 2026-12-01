@@ -50,6 +50,7 @@ test = [
 ]
 model = [
     "transformers==4.51.3",
+    "sentence-transformers>=3.4",
     "protobuf>=4.25,<6",
     "sentencepiece>=0.2",
 ]

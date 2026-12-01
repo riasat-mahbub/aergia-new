@@ -134,6 +134,44 @@ def test_freshness_diagnostics_identify_changed_inputs_and_subsystems():
     assert scanner_result_freshness({}, job_description, cv)["reasons"] == ["malformed_result"]
 
 
+def test_failed_extraction_is_never_fresh():
+    job_description = "Python developer"
+    cv = {"sections": [{"type": "experience", "description": "Built APIs."}]}
+    fingerprints = fingerprint_scan_inputs(job_description, cv).model_dump(mode="json")
+    fingerprints.pop("render_input_sha256", None)
+    result = {
+        "schema_version": "scanner-v1",
+        "input_fingerprints": fingerprints,
+        "versions": {
+            "extractor_version": "model@revision",
+            "matcher_version": _current_matcher_version(),
+            "lexical_version": LEXICAL_VERSION,
+            "quality_version": QUALITY_VERSION,
+            "pdf_analysis_version": PDF_ANALYSIS_VERSION,
+            "semantic_score_version": SEMANTIC_SCORE_VERSION,
+            "lexical_score_version": LEXICAL_SCORE_VERSION,
+            "pdf_score_version": PDF_SCORE_VERSION,
+            "classification_warning_version": CLASSIFICATION_WARNING_VERSION,
+        },
+    }
+
+    failed = {
+        **result,
+        "requirement_extraction": {
+            "status": "failed",
+            "warnings": ["requirement_extraction_failed:RuntimeError"],
+        },
+    }
+    assert scanner_result_freshness(
+        failed, job_description, cv, extractor_version="model@revision"
+    ) == {"current": False, "reasons": ["failed_extraction"]}
+
+    evaluated = {**result, "requirement_extraction": {"status": "evaluated"}}
+    assert scanner_result_freshness(
+        evaluated, job_description, cv, extractor_version="model@revision"
+    ) == {"current": True, "reasons": []}
+
+
 def test_freshness_compares_scanner2_runtime_content(monkeypatch, tmp_path):
     classifier_dir = tmp_path / "classifier"
     classifier_dir.mkdir()

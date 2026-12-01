@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 from collections.abc import Callable, Mapping
 from datetime import date, datetime, timezone
 from typing import TYPE_CHECKING
@@ -36,6 +37,8 @@ from app.scanner.scoring import (
 if TYPE_CHECKING:
     from app.config import Settings
     from app.scanner2.pipeline import Scanner2Pipeline
+
+logger = logging.getLogger(__name__)
 
 LEXICAL_VERSION = "ats-lexical-v7"
 SCANNER2_EXTRACTOR_PREFIX = "scanner2-extractor"
@@ -214,12 +217,13 @@ class ScannerService:
         )
         try:
             return extractor.extract(job_description)
-        except (RuntimeError, ValidationError):
+        except (RuntimeError, ValidationError) as error:
+            logger.exception("scanner2 extraction failed")
             return RequirementExtraction(
                 status="failed",
                 source_hash=_sha256(job_description.encode("utf-8")),
                 extractor_version=extractor_version,
-                warnings=["requirement_extraction_failed"],
+                warnings=[f"requirement_extraction_failed:{type(error).__name__}"],
             )
 
     def _scanner2_semantic(self, extraction: RequirementExtraction, cv: object) -> SemanticAnalysis:

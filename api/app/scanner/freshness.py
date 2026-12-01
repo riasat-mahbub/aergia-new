@@ -120,6 +120,11 @@ def scanner_result_freshness(
         return {"current": False, "reasons": ["malformed_result"]}
 
     reasons: list[str] = []
+    extraction = result.get("requirement_extraction")
+    if isinstance(extraction, Mapping) and extraction.get("status") == "failed":
+        # A failed extraction carries current version strings, but it has no
+        # usable requirement interpretation and must be retried.
+        reasons.append("failed_extraction")
     if not isinstance(job_description, str) or not job_description.strip():
         reasons.append("job_changed")
     if cv is None:

@@ -368,6 +368,25 @@ def save_checkpoint(model: ObligationClassifier, out: str | Path, metadata: dict
     (target / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def sanitize_tokenizer_config(out_dir: str | Path) -> None:
+    """Drop ``extra_special_tokens`` from a saved tokenizer config.
+
+    Recent transformers writes ``extra_special_tokens`` as a list of token
+    strings during ``save_pretrained``, but installed loaders expect a mapping
+    and fail with ``'list' object has no attribute 'keys'``. The standard
+    ``pad_token``/``cls_token``/``sep_token`` fields already cover those
+    tokens, so the redundant key is removed before the model ships.
+    """
+
+    path = Path(out_dir) / "tokenizer_config.json"
+    if not path.is_file():
+        return
+    config = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(config, dict) and "extra_special_tokens" in config:
+        del config["extra_special_tokens"]
+        path.write_text(json.dumps(config, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def build_real_model(device: torch.device) -> tuple[Any, ObligationClassifier]:
     from transformers import AutoModel, AutoTokenizer
 
@@ -493,6 +512,7 @@ def run_training(args: argparse.Namespace, device: torch.device) -> dict[str, An
     save_checkpoint(model, args.out, metadata_payload(val_metrics))
     model.encoder.save_pretrained(args.out)
     tokenizer.save_pretrained(args.out)
+    sanitize_tokenizer_config(args.out)
     return val_metrics
 
 
